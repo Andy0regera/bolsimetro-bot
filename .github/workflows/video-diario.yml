@@ -1,0 +1,58 @@
+name: Video diario
+
+on:
+  schedule:
+    - cron: "47 11 * * *"   # todos los días ~6:47 a.m. Nueva York (7:47 en horario de verano)
+  workflow_dispatch:         # botón "Run workflow" para probar cuando quieras
+    inputs:
+      idioma:
+        description: "es = Bolsímetro, en = WalletMeter"
+        default: "es"
+
+permissions:
+  contents: write
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ffmpeg y librerías
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+
+      - name: Crear el video y mandarlo a Telegram
+        env:
+          BOT_LANG: ${{ github.event.inputs.idioma || 'es' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python -m bot.main
+
+      - name: Guardar historial de temas (para no repetir)
+        if: success()
+        run: |
+          git config user.name "bolsimetro-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/
+          git commit -m "Historial $(date -u +%F)" || echo "sin cambios"
+          git push
+
+      - name: Guardar el video como respaldo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_number }}
+          path: output/**/*.mp4
+          retention-days: 14
+          if-no-files-found: ignore
