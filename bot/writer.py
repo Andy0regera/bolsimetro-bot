@@ -47,6 +47,27 @@ FORMAT = """Responde SOLO con un objeto JSON válido, sin texto antes ni despué
 }"""
 
 
+TOOL = {
+    "name": "entregar_video",
+    "description": "Entrega el guion y los datos del video del día.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "headline_index": {"type": "integer", "description": "Número del titular elegido"},
+            "hook_title": {"type": "string", "description": "Titular corto para la pantalla, máx 70 caracteres"},
+            "script": {"type": "string", "description": "Guion hablado completo, 120-150 palabras"},
+            "verdict": {"type": "string", "enum": ["golpea", "neutral", "ayuda"]},
+            "verdict_reason": {"type": "string", "description": "Una frase corta que explica el veredicto"},
+            "video_title": {"type": "string", "description": "Título para YouTube/TikTok, máx 90 caracteres, con #shorts"},
+            "description": {"type": "string", "description": "2-3 frases para la descripción"},
+            "hashtags": {"type": "array", "items": {"type": "string"}},
+            "broll_query": {"type": "string", "description": "2-4 palabras en inglés para buscar un clip de fondo"},
+        },
+        "required": ["headline_index", "hook_title", "script", "verdict", "verdict_reason", "video_title", "description", "hashtags", "broll_query"],
+    },
+}
+
+
 def _extract_json(text: str) -> dict:
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
@@ -64,17 +85,24 @@ def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
     recent = "\n".join(f"- {t}" for t in recent_topics[-15:]) or "- (ninguno)"
     user = (
         f"Titulares de hoy:\n{listing}\n\nTemas recientes (no repetir):\n{recent}\n\n"
-        "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video.\n\n"
-        + FORMAT
+        "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. Entrégalo con la herramienta entregar_video."
     )
     msg = client.messages.create(
         model=config.CLAUDE_MODEL,
-        max_tokens=2000,
+        max_tokens=4000,
         system=SYSTEM[lang],
+        tools=[TOOL],
+        tool_choice={"type": "tool", "name": TOOL["name"]},
         messages=[{"role": "user", "content": user}],
     )
-    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
-    data = _extract_json(text)
+    data = None
+    for b in msg.content:
+        if getattr(b, "type", "") == "tool_use":
+            data = dict(b.input)
+    if data is None:  # respaldo: buscar JSON en el texto
+        text = "".join(getattr(b, "text", "") for b in msg.content)
+        print("[writer] respuesta sin tool_use:", msg.stop_reason, text[:500])
+        data = _extract_json(text)
     idx = int(data.get("headline_index", 0))
     data["source_headline"] = headlines[idx] if 0 <= idx < len(headlines) else headlines[0]
     if data.get("verdict") not in ("golpea", "neutral", "ayuda"):
