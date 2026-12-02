@@ -85,14 +85,13 @@ def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
     recent = "\n".join(f"- {t}" for t in recent_topics[-15:]) or "- (ninguno)"
     user = (
         f"Titulares de hoy:\n{listing}\n\nTemas recientes (no repetir):\n{recent}\n\n"
-        "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. Entrégalo con la herramienta entregar_video."
+        "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
     )
     msg = client.messages.create(
         model=config.CLAUDE_MODEL,
-        max_tokens=4000,
+        max_tokens=12000,
         system=SYSTEM[lang],
         tools=[TOOL],
-        tool_choice={"type": "tool", "name": TOOL["name"]},
         messages=[{"role": "user", "content": user}],
     )
     data = None
