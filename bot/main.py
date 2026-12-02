@@ -12,6 +12,7 @@ from .broll import fetch_broll
 from .news import fetch_headlines
 from .render import build_video
 from .telegram import send_text, send_video
+from . import voice
 from .voice import caption_chunks, synthesize
 from .writer import write_script
 
@@ -78,6 +79,8 @@ def run():
         f"{tags}"
     )
     save_history(hist, script.get("hook_title", src.get("title", "")))
+    if voice.LAST_WARNING:
+        send_text("⚠️ " + voice.LAST_WARNING)
     print("✅ Listo:", video)
 
 

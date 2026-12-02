@@ -41,7 +41,8 @@ def _elevenlabs(text: str, out_mp3: Path) -> list[dict]:
         },
         timeout=180,
     )
-    r.raise_for_status()
+    if r.status_code != 200:
+        raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:300]}")
     data = r.json()
     out_mp3.write_bytes(base64.b64decode(data["audio_base64"]))
     al = data["alignment"]
@@ -67,9 +68,18 @@ async def _edge_async(text: str, out_mp3: Path) -> list[dict]:
     return words
 
 
+LAST_WARNING = ""
+
+
 def synthesize(text: str, out_mp3: Path) -> list[dict]:
+    """Usa tu voz clonada; si falla, usa la voz de prueba y deja un aviso."""
+    global LAST_WARNING
     if config.ELEVENLABS_API_KEY and config.ELEVENLABS_VOICE_ID:
-        return _elevenlabs(text, out_mp3)
+        try:
+            return _elevenlabs(text, out_mp3)
+        except Exception as e:
+            LAST_WARNING = f"No pude usar tu voz de ElevenLabs ({e}). Usé la voz de prueba."
+            print("[voz]", LAST_WARNING)
     return asyncio.run(_edge_async(text, out_mp3))
 
 
