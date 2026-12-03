@@ -57,8 +57,10 @@ def run():
     (out / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2))
 
     print("3/5 Generando voz…")
-    audio = out / "voz.mp3"
-    words = synthesize(script["script"], audio)
+    raw = out / "voz.mp3"
+    words = synthesize(script["script"], raw)
+    audio = out / "voz_pausas.wav"
+    words = voice.add_pauses(raw, words, audio)
     captions = caption_chunks(words)
 
     print("4/5 Armando video…")

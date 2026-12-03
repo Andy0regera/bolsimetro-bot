@@ -180,6 +180,34 @@ def audio_duration(path: Path) -> float:
     return float(out.stdout.strip())
 
 
+def build_audio(narration: Path, narr: float, total: float, out_wav: Path):
+    """Voz + efecto de revelación (whoosh + campanita, generados aquí: sin derechos de autor),
+    con el volumen normalizado al nivel de TikTok/Reels (-14 LUFS)."""
+    t0 = narr + 0.05
+    whoosh = (
+        "anoisesrc=d=0.6:c=pink:a=0.6,highpass=f=400,lowpass=f=4000,"
+        "afade=t=in:d=0.35,afade=t=out:st=0.35:d=0.25,"
+        f"adelay={int(t0*1000)}|{int(t0*1000)},aformat=channel_layouts=mono"
+    )
+    t1 = narr + 0.62
+    ding = (
+        "aevalsrc='0.35*sin(2*PI*1046*t)*exp(-3*t)+0.25*sin(2*PI*1568*t)*exp(-4*t)+0.15*sin(2*PI*2093*t)*exp(-5*t)':d=1.8:s=44100,"
+        f"adelay={int(t1*1000)}|{int(t1*1000)},aformat=channel_layouts=mono"
+    )
+    fc = (
+        f"[0:a]aformat=sample_rates=44100:channel_layouts=mono,apad=whole_dur={total:.2f}[v];"
+        f"{whoosh}[w];{ding}[d];"
+        f"[v][w][d]amix=inputs=3:duration=first:normalize=0,"
+        "loudnorm=I=-12:TP=-1:LRA=9,aresample=44100[out]"
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(narration), "-filter_complex", fc,
+         "-map", "[out]", "-t", f"{total:.2f}", str(out_wav)],
+        check=True,
+    )
+    return out_wav
+
+
 def build_video(script: dict, captions: list[dict], audio: Path, out_mp4: Path, broll: Path | None = None):
     work = out_mp4.parent / "frames"
     work.mkdir(parents=True, exist_ok=True)
@@ -227,13 +255,15 @@ def build_video(script: dict, captions: list[dict], audio: Path, out_mp4: Path, 
     final = lay.frame(reason, target, verdict, brand["labels"][verdict])
     add(final, total - narr - steps / FPS)
 
+    mixed = build_audio(audio, narr, total, out_mp4.parent / "audio_final.wav")
+
     lst = work / "list.txt"
     with open(lst, "w") as fh:
         for p, dur in entries:
             fh.write(f"file '{p.name}'\nduration {dur:.4f}\n")
         fh.write(f"file '{entries[-1][0].name}'\n")
 
-    cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio)]
+    cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(mixed)]
     if broll:
         x0, y0, x1, y1 = [int(v) for v in lay.clip_box]
         bw, bh = x1 - x0, y1 - y0
@@ -249,7 +279,7 @@ def build_video(script: dict, captions: list[dict], audio: Path, out_mp4: Path, 
         fc = f"[0:v]fps={FPS},format=yuv420p[v]"
     cmd += [
         "-filter_complex", fc, "-map", "[v]", "-map", "1:a",
-        "-af", "apad", "-t", f"{total:.2f}",
+        "-t", f"{total:.2f}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS),
         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out_mp4),
     ]

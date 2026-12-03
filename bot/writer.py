@@ -16,7 +16,7 @@ Reglas:
 - Sin opiniones políticas ni de partidos. Habla del efecto en el bolsillo, no de quién tiene la culpa.
 - No des asesoría financiera personal ("compra esta acción"). Puedes dar consejos generales y prudentes (comparar precios, revisar gastos).
 - El gancho (primera frase) debe atrapar en 2 segundos: una pregunta o una afirmación directa a "tú".
-- Guion hablado de 100 a 125 palabras (unos 60 segundos a ritmo tranquilo).
+- Guion hablado de 150 a 170 palabras (el video DEBE pasar de 1 minuto para que TikTok lo monetice).
 - Tono CONVERSACIONAL de latino en Estados Unidos, como un amigo que te cuenta algo importante: relajado, con energía, sin sonar a noticiero ni a lectura.
 - Usa muletillas naturales del habla latina para enlazar ideas: "Mira,", "Fíjate,", "O sea,", "La cosa es esta:", "Y aquí viene lo bueno:", "Ojo con esto:".
 - El GANCHO inicial debe ser impactante: una afirmación directa y sorprendente que te hable a ti (ej: "Esto le va a pegar a tu bolsillo este mes." o "Hay algo que tu banco no te está contando.").
@@ -24,6 +24,7 @@ Reglas:
 - No uses puntos suspensivos (…). Crea las pausas con puntos y comas. Frases cortas, una idea por frase.
 - Escribe los números con palabras, como se dicen en voz alta.
 - Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien.
+- Estructura: gancho (1 frase) → qué pasó (2-3 frases) → por qué te importa a TI, con un ejemplo de la vida diaria (3-4 frases) → qué puedes hacer (2-3 frases) → cierre.
 - Termina con: "Y el Bolsímetro dice:" (sin decir el veredicto en voz; el video lo muestra).
 - No repitas temas recientes de la lista que te doy.""",
     "en": """You write scripts for "WalletMeter", a short-video channel (TikTok, YouTube Shorts, Reels) for working families in the United States.
@@ -35,7 +36,7 @@ Rules:
 - No political or partisan opinions. Talk about the effect on wallets, not who is to blame.
 - No personal financial advice ("buy this stock"). General, prudent tips are fine (compare prices, review expenses).
 - The hook (first sentence) must grab attention in 2 seconds: a question or a direct statement to "you".
-- Spoken script of 100 to 125 words (about 60 seconds at a relaxed pace).
+- Spoken script of 150 to 170 words (the video MUST run over 1 minute to be monetized on TikTok).
 - CONVERSATIONAL tone, like a friend telling you something that matters: relaxed but energetic, never like a newscast or someone reading.
 - Use natural spoken connectors: "Look,", "Here's the thing:", "So,", "And this is the part nobody tells you:", "Heads up:".
 - The opening HOOK must hit hard: a direct, surprising statement aimed at "you" (e.g. "This is about to hit your wallet this month.").
@@ -43,6 +44,7 @@ Rules:
 - Do not use ellipses (…). Create pauses with periods and commas. Short sentences, one idea each.
 - Write numbers as words, the way they are said aloud.
 - No rapid lists or piled-up data: explain ONE thing well.
+- Structure: hook (1 sentence) → what happened (2-3 sentences) → why it matters to YOU, with an everyday example (3-4 sentences) → what you can do (2-3 sentences) → close.
 - End with: "And the WalletMeter says:" (do not say the verdict aloud; the video shows it).
 - Do not repeat recent topics from the list provided.""",
 }
@@ -69,7 +71,7 @@ TOOL = {
         "properties": {
             "headline_index": {"type": "integer", "description": "Número del titular elegido"},
             "hook_title": {"type": "string", "description": "Titular corto para la pantalla, máx 70 caracteres"},
-            "script": {"type": "string", "description": "Guion hablado completo, 100-125 palabras, conversacional, gancho impactante, máximo una pregunta corta"},
+            "script": {"type": "string", "description": "Guion hablado completo, 150-170 palabras, conversacional, gancho impactante, máximo una pregunta corta"},
             "verdict": {"type": "string", "enum": ["golpea", "neutral", "ayuda"]},
             "verdict_reason": {"type": "string", "description": "Una frase corta que explica el veredicto"},
             "video_title": {"type": "string", "description": "Título para YouTube/TikTok, máx 90 caracteres, con #shorts"},
