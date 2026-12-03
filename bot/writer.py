@@ -16,7 +16,11 @@ Reglas:
 - Sin opiniones políticas ni de partidos. Habla del efecto en el bolsillo, no de quién tiene la culpa.
 - No des asesoría financiera personal ("compra esta acción"). Puedes dar consejos generales y prudentes (comparar precios, revisar gastos).
 - El gancho (primera frase) debe atrapar en 2 segundos: una pregunta o una afirmación directa a "tú".
-- Guion hablado de 120 a 150 palabras (unos 55-65 segundos), frases cortas, tono de amigo que sabe de dinero.
+- Guion hablado de 100 a 125 palabras (unos 60 segundos a ritmo tranquilo).
+- Tono CONVERSACIONAL, como si se lo contaras a un amigo tomando un café: relajado, cercano, sin prisa.
+- Una sola idea por frase. Frases cortas. Usa puntos, comas y puntos suspensivos (…) para crear pausas naturales donde respirarías.
+- Incluye 1 o 2 preguntas al oyente ("¿Te ha pasado?", "¿Y sabes qué significa eso?") seguidas de una pausa con "…".
+- Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien.
 - Termina con: "Y el Bolsímetro dice…" (sin decir el veredicto en voz; el video lo muestra).
 - No repitas temas recientes de la lista que te doy.""",
     "en": """You write scripts for "WalletMeter", a short-video channel (TikTok, YouTube Shorts, Reels) for working families in the United States.
@@ -28,7 +32,11 @@ Rules:
 - No political or partisan opinions. Talk about the effect on wallets, not who is to blame.
 - No personal financial advice ("buy this stock"). General, prudent tips are fine (compare prices, review expenses).
 - The hook (first sentence) must grab attention in 2 seconds: a question or a direct statement to "you".
-- Spoken script of 120 to 150 words (about 55-65 seconds), short sentences, the tone of a friend who knows about money.
+- Spoken script of 100 to 125 words (about 60 seconds at a relaxed pace).
+- CONVERSATIONAL tone, like chatting with a friend over coffee: relaxed, warm, unhurried.
+- One idea per sentence. Short sentences. Use periods, commas and ellipses (…) to create natural pauses where you would breathe.
+- Include 1 or 2 questions to the listener ("Has this happened to you?") followed by a pause with "…".
+- No rapid lists or piled-up data: explain ONE thing well.
 - End with: "And the WalletMeter says…" (do not say the verdict aloud; the video shows it).
 - Do not repeat recent topics from the list provided.""",
 }
@@ -55,7 +63,7 @@ TOOL = {
         "properties": {
             "headline_index": {"type": "integer", "description": "Número del titular elegido"},
             "hook_title": {"type": "string", "description": "Titular corto para la pantalla, máx 70 caracteres"},
-            "script": {"type": "string", "description": "Guion hablado completo, 120-150 palabras"},
+            "script": {"type": "string", "description": "Guion hablado completo, 100-125 palabras, conversacional y con pausas"},
             "verdict": {"type": "string", "enum": ["golpea", "neutral", "ayuda"]},
             "verdict_reason": {"type": "string", "description": "Una frase corta que explica el veredicto"},
             "video_title": {"type": "string", "description": "Título para YouTube/TikTok, máx 90 caracteres, con #shorts"},

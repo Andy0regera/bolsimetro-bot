@@ -37,7 +37,7 @@ def _elevenlabs(text: str, out_mp3: Path) -> list[dict]:
         json={
             "text": text,
             "model_id": "eleven_multilingual_v2",
-            "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.2},
+            "voice_settings": {"stability": 0.6, "similarity_boost": 0.8, "style": 0.15, "speed": config.VOICE_SPEED},
         },
         timeout=180,
     )
@@ -54,7 +54,7 @@ def _elevenlabs(text: str, out_mp3: Path) -> list[dict]:
 async def _edge_async(text: str, out_mp3: Path) -> list[dict]:
     import edge_tts
 
-    comm = edge_tts.Communicate(text, config.EDGE_VOICE[config.LANG], rate="+8%", boundary="WordBoundary")
+    comm = edge_tts.Communicate(text, config.EDGE_VOICE[config.LANG], rate="-6%", boundary="WordBoundary")
     words = []
     with open(out_mp3, "wb") as f:
         async for chunk in comm.stream():
