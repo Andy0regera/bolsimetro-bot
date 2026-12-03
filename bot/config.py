@@ -19,7 +19,7 @@ ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "").strip()
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "").strip()  # opcional: clips de fondo gratis
 
 # Velocidad de tu voz en ElevenLabs: 0.7 (lento) a 1.2 (rápido). 1.0 = normal.
-VOICE_SPEED = float(os.getenv("VOICE_SPEED", "0.85"))
+VOICE_SPEED = float(os.getenv("VOICE_SPEED", "0.88"))
 
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
 

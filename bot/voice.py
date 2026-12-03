@@ -37,7 +37,7 @@ def _elevenlabs(text: str, out_mp3: Path) -> list[dict]:
         json={
             "text": text,
             "model_id": "eleven_multilingual_v2",
-            "voice_settings": {"stability": 0.6, "similarity_boost": 0.8, "style": 0.15, "speed": config.VOICE_SPEED},
+            "voice_settings": {"stability": 0.4, "similarity_boost": 0.85, "style": 0.35, "use_speaker_boost": True, "speed": config.VOICE_SPEED},
         },
         timeout=180,
     )
