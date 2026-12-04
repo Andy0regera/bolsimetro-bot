@@ -37,7 +37,7 @@ def _elevenlabs(text: str, out_mp3: Path) -> list[dict]:
         json={
             "text": text,
             "model_id": "eleven_multilingual_v2",
-            "voice_settings": {"stability": 0.4, "similarity_boost": 0.85, "style": 0.35, "use_speaker_boost": True, "speed": config.VOICE_SPEED},
+            "voice_settings": {"stability": config.VOICE_STABILITY, "similarity_boost": 0.85, "style": config.VOICE_STYLE, "use_speaker_boost": True, "speed": config.VOICE_SPEED},
         },
         timeout=180,
     )
@@ -54,7 +54,7 @@ def _elevenlabs(text: str, out_mp3: Path) -> list[dict]:
 async def _edge_async(text: str, out_mp3: Path) -> list[dict]:
     import edge_tts
 
-    comm = edge_tts.Communicate(text, config.EDGE_VOICE[config.LANG], rate="-6%", boundary="WordBoundary")
+    comm = edge_tts.Communicate(text, config.EDGE_VOICE[config.LANG], rate="+4%", boundary="WordBoundary")
     words = []
     with open(out_mp3, "wb") as f:
         async for chunk in comm.stream():
@@ -158,7 +158,7 @@ FUNCTION_WORDS = {
 
 
 def add_pauses(audio_in: Path, words: list[dict], audio_out: Path,
-               sentence_pause: float = 0.45, colon_pause: float = 0.25) -> list[dict]:
+               sentence_pause: float = 0.28, colon_pause: float = 0.15) -> list[dict]:
     """Inserta silencios después de cada frase y corre los tiempos de las palabras."""
     cuts = []  # (tiempo_de_corte, duración_silencio)
     for i, w in enumerate(words[:-1]):

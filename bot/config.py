@@ -24,7 +24,10 @@ REPLICATE_API_TOKEN = os.getenv("REPLICATE_API_TOKEN", "").strip()  # escenas co
 HOOK_HD = os.getenv("HOOK_HD", "no").strip().lower() in ("si", "sí", "yes", "true", "1")
 
 # Velocidad de tu voz en ElevenLabs: 0.7 (lento) a 1.2 (rápido). 1.0 = normal.
-VOICE_SPEED = float(os.getenv("VOICE_SPEED", "0.88"))
+VOICE_SPEED = float(os.getenv("VOICE_SPEED", "1.02"))
+# Energía de la voz: estabilidad baja = más emoción y variación; style alto = más expresiva
+VOICE_STABILITY = float(os.getenv("VOICE_STABILITY", "0.30"))
+VOICE_STYLE = float(os.getenv("VOICE_STYLE", "0.65"))
 
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
 

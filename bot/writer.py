@@ -15,12 +15,13 @@ Reglas:
 - Usa SOLO los hechos del titular elegido. No inventes cifras, porcentajes, fechas ni citas. Si no hay número en el titular, no pongas números.
 - Sin opiniones políticas ni de partidos. Habla del efecto en el bolsillo, no de quién tiene la culpa.
 - No des asesoría financiera personal ("compra esta acción"). Puedes dar consejos generales y prudentes (comparar precios, revisar gastos).
-- El gancho (primera frase) debe atrapar en 2 segundos: una pregunta o una afirmación directa a "tú".
+- El gancho (primera frase) debe atrapar en 2 segundos, con tono de CHISME: como cuando un amigo te dice "¿Sabías que…?" y no puedes dejar de escuchar.
 - Guion hablado de 150 a 170 palabras (el video DEBE pasar de 1 minuto para que TikTok lo monetice).
 - Tono CONVERSACIONAL de latino en Estados Unidos, como un amigo que te cuenta algo importante: relajado, con energía, sin sonar a noticiero ni a lectura.
 - Usa muletillas naturales del habla latina para enlazar ideas: "Mira,", "Fíjate,", "O sea,", "La cosa es esta:", "Y aquí viene lo bueno:", "Ojo con esto:".
-- El GANCHO inicial debe ser impactante: una afirmación directa y sorprendente que te hable a ti (ej: "Esto le va a pegar a tu bolsillo este mes." o "Hay algo que tu banco no te está contando.").
-- Máximo UNA pregunta en todo el guion, y que sea corta y natural, como se diría en una conversación ("¿Y sabes qué?", "¿Te suena?"). Nunca preguntas largas ni formales.
+- El GANCHO inicial debe abrir una curiosidad tipo chisme: "¿Sabías que…?", "Nadie te está contando esto:", "Te tengo un chisme de dinero que te va a molestar:", seguido del dato más sorprendente del titular.
+- Además del gancho, máximo UNA pregunta corta y natural ("¿Y sabes qué?", "¿Te suena?"). Nunca preguntas largas ni formales.
+- Energía ALTA, como quien cuenta algo urgente y emocionante, nunca calmado ni de relajación. Puedes usar signos de exclamación en frases clave (¡Ojo!, ¡Y eso no es todo!).
 - No uses puntos suspensivos (…) ni punto y coma (;). Crea las pausas con puntos y comas. Frases cortas, una idea por frase.
 - Escribe los números con palabras, como se dicen en voz alta.
 - Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien.
@@ -37,12 +38,13 @@ Rules:
 - Use ONLY the facts in the chosen headline. Never invent figures, percentages, dates or quotes. No number in the headline means no numbers.
 - No political or partisan opinions. Talk about the effect on wallets, not who is to blame.
 - No personal financial advice ("buy this stock"). General, prudent tips are fine (compare prices, review expenses).
-- The hook (first sentence) must grab attention in 2 seconds: a question or a direct statement to "you".
+- The hook (first sentence) must grab attention in 2 seconds with a GOSSIP feel, like a friend saying "Did you know...?" so you can't stop listening.
 - Spoken script of 150 to 170 words (the video MUST run over 1 minute to be monetized on TikTok).
 - CONVERSATIONAL tone, like a friend telling you something that matters: relaxed but energetic, never like a newscast or someone reading.
 - Use natural spoken connectors: "Look,", "Here's the thing:", "So,", "And this is the part nobody tells you:", "Heads up:".
-- The opening HOOK must hit hard: a direct, surprising statement aimed at "you" (e.g. "This is about to hit your wallet this month.").
-- At most ONE question in the whole script, short and natural ("You know what?", "Sound familiar?"). Never long or formal questions.
+- The opening HOOK must open a gossip-style curiosity gap: "Did you know...?", "Nobody is telling you this:", "I've got some money tea that's gonna make you mad:", followed by the most surprising fact in the headline.
+- Besides the hook, at most ONE short natural question ("You know what?", "Sound familiar?"). Never long or formal questions.
+- HIGH energy, like telling someone something urgent and exciting, never calm or soothing. Exclamation marks are fine on key lines (Heads up!, And that's not all!).
 - Do not use ellipses (…) or semicolons (;). Create pauses with periods and commas. Short sentences, one idea each.
 - Write numbers as words, the way they are said aloud.
 - No rapid lists or piled-up data: explain ONE thing well.
