@@ -16,7 +16,7 @@ Reglas:
 - Sin opiniones políticas ni de partidos. Habla del efecto en el bolsillo, no de quién tiene la culpa.
 - No des asesoría financiera personal ("compra esta acción"). Puedes dar consejos generales y prudentes (comparar precios, revisar gastos).
 - El gancho (primera frase) debe atrapar en 2 segundos, con tono de CHISME: como cuando un amigo te dice "¿Sabías que…?" y no puedes dejar de escuchar.
-- Guion hablado de 150 a 170 palabras (el video DEBE pasar de 1 minuto para que TikTok lo monetice).
+- Guion hablado de 180 a 200 palabras (el video DEBE pasar de 1 minuto para que TikTok lo monetice).
 - Tono CONVERSACIONAL de latino en Estados Unidos, como un amigo que te cuenta algo importante: relajado, con energía, sin sonar a noticiero ni a lectura.
 - Usa muletillas naturales del habla latina para enlazar ideas: "Mira,", "Fíjate,", "O sea,", "La cosa es esta:", "Y aquí viene lo bueno:", "Ojo con esto:".
 - El GANCHO inicial debe abrir una curiosidad tipo chisme: "¿Sabías que…?", "Nadie te está contando esto:", "Te tengo un chisme de dinero que te va a molestar:", seguido del dato más sorprendente del titular.
@@ -39,7 +39,7 @@ Rules:
 - No political or partisan opinions. Talk about the effect on wallets, not who is to blame.
 - No personal financial advice ("buy this stock"). General, prudent tips are fine (compare prices, review expenses).
 - The hook (first sentence) must grab attention in 2 seconds with a GOSSIP feel, like a friend saying "Did you know...?" so you can't stop listening.
-- Spoken script of 150 to 170 words (the video MUST run over 1 minute to be monetized on TikTok).
+- Spoken script of 180 to 200 words (the video MUST run over 1 minute to be monetized on TikTok).
 - CONVERSATIONAL tone, like a friend telling you something that matters: relaxed but energetic, never like a newscast or someone reading.
 - Use natural spoken connectors: "Look,", "Here's the thing:", "So,", "And this is the part nobody tells you:", "Heads up:".
 - The opening HOOK must open a gossip-style curiosity gap: "Did you know...?", "Nobody is telling you this:", "I've got some money tea that's gonna make you mad:", followed by the most surprising fact in the headline.
@@ -77,7 +77,7 @@ TOOL = {
         "properties": {
             "headline_index": {"type": "integer", "description": "Número del titular elegido"},
             "hook_title": {"type": "string", "description": "Titular corto para la pantalla, máx 70 caracteres"},
-            "script": {"type": "string", "description": "Guion hablado completo, 150-170 palabras, conversacional, gancho impactante, máximo una pregunta corta"},
+            "script": {"type": "string", "description": "Guion hablado completo, 180-200 palabras, conversacional, gancho impactante, máximo una pregunta corta"},
             "verdict": {"type": "string", "enum": ["golpea", "neutral", "ayuda"]},
             "verdict_reason": {"type": "string", "description": "Una frase corta que explica el veredicto"},
             "video_title": {"type": "string", "description": "Título para YouTube/TikTok, máx 90 caracteres, con #shorts"},
@@ -87,7 +87,7 @@ TOOL = {
             "broll_queries": {"type": "array", "items": {"type": "string"},
                               "description": "3 a 5 búsquedas EN INGLÉS de 1-3 palabras, una por cada parte del guion, para clips de fondo que cambien de escena (ej: 'grocery store', 'paycheck money', 'family budget'). Escenas LITERALES y cotidianas que muestren personas o lugares reales relacionados con el tema (ej: 'cashier supermarket', 'worker factory', 'paying bills', 'gas station', 'family groceries'). PROHIBIDO usar metáforas o cosas abstractas (fuego, explosión, cohete, ola, lujo, yates). Sin nombres de personas."},
             "scenes": {"type": "array", "items": {"type": "string"},
-                       "description": "13 escenas EN INGLÉS, en el orden del guion, para generar video con IA (una cada ~5 segundos). Cada una: 1-2 frases que describan UNA toma cinematográfica realista y concreta (lugar, acción, cámara), por ejemplo 'Close-up of a hand holding a grocery receipt in a supermarket aisle, camera slowly pushes in'. La escena 0 es el GANCHO: la más impactante y visual. Escenas de la vida diaria en Estados Unidos relacionadas con la noticia: casas, tiendas, gasolineras, facturas, billetes, calendarios, oficinas, calles. Personas de espaldas, de lejos o solo manos y objetos (evita caras en primer plano). Nada de texto ni números escritos en pantalla, ni logos, ni personas famosas, ni banderas o símbolos políticos, ni violencia."},
+                       "description": "14 escenas EN INGLÉS, en el orden del guion, para generar video con IA (una cada ~5 segundos). Cada una: 1-2 frases que describan UNA toma cinematográfica realista y concreta (lugar, acción, cámara), por ejemplo 'Close-up of a hand holding a grocery receipt in a supermarket aisle, camera slowly pushes in'. La escena 0 es el GANCHO: la más impactante y visual. Escenas de la vida diaria en Estados Unidos relacionadas con la noticia: casas, tiendas, gasolineras, facturas, billetes, calendarios, oficinas, calles. Personas de espaldas, de lejos o solo manos y objetos (evita caras en primer plano). Nada de texto ni números escritos en pantalla, ni logos, ni personas famosas, ni banderas o símbolos políticos, ni violencia."},
         },
         "required": ["headline_index", "hook_title", "script", "verdict", "verdict_reason", "video_title", "description", "hashtags", "broll_query", "broll_queries", "scenes"],
     },
