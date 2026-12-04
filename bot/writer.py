@@ -127,3 +127,37 @@ def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
     if data.get("verdict") not in ("golpea", "neutral", "ayuda"):
         data["verdict"] = "neutral"
     return data
+
+
+def pick_clips(script: dict, cands: list[dict], want: int = 5) -> list[dict]:
+    """Claude mira las miniaturas y elige solo los clips que de verdad encajan con la noticia."""
+    if not cands:
+        return []
+    client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+    content = [{"type": "text", "text": (
+        "Estoy armando un video corto sobre esta noticia de dinero:\n"
+        f"Titular: {script.get('hook_title','')}\n"
+        f"Guion: {script.get('script','')[:900]}\n\n"
+        f"Abajo hay {len(cands)} miniaturas de clips de video numeradas desde 0. "
+        f"Elige hasta {want} que muestren algo CLARAMENTE relacionado con el tema "
+        "(personas, lugares u objetos de la vida diaria que tengan que ver con la noticia). "
+        "Descarta animales, paisajes sin relación, imágenes borrosas, vacías, grises o abstractas, "
+        "lujo y cualquier cosa que confunda. Si ninguna sirve, no elijas ninguna. "
+        "Responde SOLO con los números separados por comas en el orden en que deben aparecer, o NINGUNA.")}]
+    for i, c in enumerate(cands):
+        content.append({"type": "text", "text": f"Clip {i} (etiquetas: {c.get('tags','')[:80]})"})
+        content.append({"type": "image", "source": {"type": "url", "url": c["thumb"]}})
+    try:
+        msg = client.messages.create(model=config.CLAUDE_MODEL, max_tokens=2000,
+                                     messages=[{"role": "user", "content": content}])
+        text = "".join(getattr(b, "text", "") for b in msg.content)
+    except Exception as e:
+        print(f"[clips] Claude no pudo revisar las miniaturas: {e}")
+        return []
+    picked = []
+    for n in re.findall(r"\d+", text):
+        k = int(n)
+        if 0 <= k < len(cands) and cands[k] not in picked:
+            picked.append(cands[k])
+    print(f"[clips] Claude eligió {len(picked)} de {len(cands)}: {text.strip()[:80]}")
+    return picked[:want]

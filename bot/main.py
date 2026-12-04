@@ -8,13 +8,13 @@ import sys
 from datetime import datetime, timezone
 
 from . import config
-from .broll import fetch_clips
+from .broll import download, fetch_candidates
 from .news import fetch_headlines
 from .render import build_video
 from .telegram import send_text, send_video
 from . import voice
 from .voice import caption_chunks, synthesize
-from .writer import write_script
+from .writer import pick_clips, write_script
 
 HISTORY = config.ROOT / "data" / f"history_{config.LANG}.json"
 
@@ -65,7 +65,9 @@ def run():
 
     print("4/5 Armando video…")
     queries = script.get("broll_queries") or [script.get("broll_query", "")]
-    clips = fetch_clips(queries, out / "clips")
+    cands = fetch_candidates(queries)
+    chosen = pick_clips(script, cands)
+    clips = download(chosen, out / "clips")
     video = build_video(script, captions, audio, out / f"{brand['name']}_{day}.mp4", clips)
 
     print("5/5 Enviando a Telegram…")

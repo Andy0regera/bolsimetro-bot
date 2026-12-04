@@ -7,34 +7,26 @@ import requests
 from . import config
 
 
-def _pixabay(query: str, per_page: int = 6) -> list[str]:
+def _pixabay(query: str, per_page: int = 15) -> list[dict]:
     r = requests.get(
         "https://pixabay.com/api/videos/",
         params={"key": config.PIXABAY_API_KEY, "q": query[:100], "safesearch": "true",
-                "per_page": 15, "video_type": "film", "lang": "en"},
+                "per_page": per_page, "video_type": "film", "lang": "en"},
         timeout=30,
     )
     r.raise_for_status()
-    words = {w.lower() for w in query.split() if len(w) > 2}
-    hits = r.json().get("hits", [])
-    def score(h):
-        tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
-        tag_words = {w for t in tags for w in t.split()}
-        return len(words & tag_words)
-    hits = sorted(hits, key=score, reverse=True)
-    if words:
-        hits = [h for h in hits if score(h) > 0] or hits[:2]
-    urls = []
-    for hit in hits:
+    out = []
+    for hit in r.json().get("hits", []):
         v = hit.get("videos", {})
         for size in ("small", "medium", "tiny"):
             if v.get(size, {}).get("url"):
-                urls.append(v[size]["url"])
+                out.append({"url": v[size]["url"], "thumb": v[size].get("thumbnail") or v.get("tiny", {}).get("thumbnail"),
+                            "tags": hit.get("tags", ""), "query": query})
                 break
-    return urls
+    return out
 
 
-def _pexels(query: str, per_page: int = 6) -> list[str]:
+def _pexels(query: str, per_page: int = 10) -> list[dict]:
     r = requests.get(
         "https://api.pexels.com/videos/search",
         headers={"Authorization": config.PEXELS_API_KEY},
@@ -42,46 +34,48 @@ def _pexels(query: str, per_page: int = 6) -> list[str]:
         timeout=30,
     )
     r.raise_for_status()
-    urls = []
+    out = []
     for v in r.json().get("videos", []):
         files = [x for x in v.get("video_files", []) if x.get("file_type") == "video/mp4" and x.get("width")]
         files = [x for x in files if 640 <= x["width"] <= 1920] or files
         if files:
-            urls.append(sorted(files, key=lambda x: x["width"])[0]["link"])
-    return urls
+            out.append({"url": sorted(files, key=lambda x: x["width"])[0]["link"], "thumb": v.get("image"),
+                        "tags": query, "query": query})
+    return out
 
 
-def fetch_clips(queries: list[str], out_dir: Path, wanted: int = 5) -> list[Path]:
-    """Descarga varios clips distintos para ir cambiando de escena cada pocos segundos."""
+def fetch_candidates(queries: list[str], per_query: int = 6, limit: int = 20) -> list[dict]:
+    """Busca clips posibles (con miniatura) para que Claude elija los que sí tienen que ver."""
     if not (config.PIXABAY_API_KEY or config.PEXELS_API_KEY):
         return []
-    out_dir.mkdir(parents=True, exist_ok=True)
-    clips, seen = [], set()
-    per_query = max(2, -(-wanted // max(len(queries), 1)))
+    cands, seen = [], set()
     for q in queries:
         if not q:
             continue
         try:
-            urls = _pixabay(q) if config.PIXABAY_API_KEY else _pexels(q)
+            found = _pixabay(q) if config.PIXABAY_API_KEY else _pexels(q)
         except Exception as e:
             print(f"[broll] búsqueda '{q}' falló: {e}")
             continue
-        taken = 0
-        for u in urls:
-            if u in seen or taken >= per_query or len(clips) >= wanted:
-                continue
-            try:
-                data = requests.get(u, timeout=120)
-                data.raise_for_status()
-                p = out_dir / f"clip{len(clips)}.mp4"
-                p.write_bytes(data.content)
-                clips.append(p)
-                seen.add(u)
-                taken += 1
-            except Exception as e:
-                print(f"[broll] descarga falló: {e}")
-        if len(clips) >= wanted:
-            break
+        for c in found[:per_query]:
+            if c["url"] not in seen and c.get("thumb"):
+                seen.add(c["url"])
+                cands.append(c)
+    return cands[:limit]
+
+
+def download(cands: list[dict], out_dir: Path) -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    clips = []
+    for c in cands:
+        try:
+            data = requests.get(c["url"], timeout=120)
+            data.raise_for_status()
+            p = out_dir / f"clip{len(clips)}.mp4"
+            p.write_bytes(data.content)
+            clips.append(p)
+        except Exception as e:
+            print(f"[broll] descarga falló: {e}")
     print(f"[broll] {len(clips)} clips")
     return clips
 
