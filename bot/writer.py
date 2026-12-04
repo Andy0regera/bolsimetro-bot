@@ -21,9 +21,10 @@ Reglas:
 - Usa muletillas naturales del habla latina para enlazar ideas: "Mira,", "Fíjate,", "O sea,", "La cosa es esta:", "Y aquí viene lo bueno:", "Ojo con esto:".
 - El GANCHO inicial debe ser impactante: una afirmación directa y sorprendente que te hable a ti (ej: "Esto le va a pegar a tu bolsillo este mes." o "Hay algo que tu banco no te está contando.").
 - Máximo UNA pregunta en todo el guion, y que sea corta y natural, como se diría en una conversación ("¿Y sabes qué?", "¿Te suena?"). Nunca preguntas largas ni formales.
-- No uses puntos suspensivos (…). Crea las pausas con puntos y comas. Frases cortas, una idea por frase.
+- No uses puntos suspensivos (…) ni punto y coma (;). Crea las pausas con puntos y comas. Frases cortas, una idea por frase.
 - Escribe los números con palabras, como se dicen en voz alta.
 - Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien.
+- Los consejos de "qué puedes hacer" deben servirle a CUALQUIER persona que vea el video, viva donde viva (no solo a quienes viven en la ciudad de la noticia). No le pidas a la gente que vote de una forma u otra.
 - Estructura: gancho (1 frase) → qué pasó (2-3 frases) → por qué te importa a TI, con un ejemplo de la vida diaria (3-4 frases) → qué puedes hacer (2-3 frases) → cierre.
 - Termina con: "Y el Bolsímetro dice:" (sin decir el veredicto en voz; el video lo muestra).
 - No repitas temas recientes de la lista que te doy.""",
@@ -41,9 +42,10 @@ Rules:
 - Use natural spoken connectors: "Look,", "Here's the thing:", "So,", "And this is the part nobody tells you:", "Heads up:".
 - The opening HOOK must hit hard: a direct, surprising statement aimed at "you" (e.g. "This is about to hit your wallet this month.").
 - At most ONE question in the whole script, short and natural ("You know what?", "Sound familiar?"). Never long or formal questions.
-- Do not use ellipses (…). Create pauses with periods and commas. Short sentences, one idea each.
+- Do not use ellipses (…) or semicolons (;). Create pauses with periods and commas. Short sentences, one idea each.
 - Write numbers as words, the way they are said aloud.
 - No rapid lists or piled-up data: explain ONE thing well.
+- The "what you can do" tips must help ANY viewer wherever they live (not only people in the city from the news). Never tell people how to vote.
 - Structure: hook (1 sentence) → what happened (2-3 sentences) → why it matters to YOU, with an everyday example (3-4 sentences) → what you can do (2-3 sentences) → close.
 - End with: "And the WalletMeter says:" (do not say the verdict aloud; the video shows it).
 - Do not repeat recent topics from the list provided.""",

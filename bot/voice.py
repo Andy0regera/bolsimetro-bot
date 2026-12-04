@@ -96,7 +96,9 @@ def caption_chunks(words: list[dict], max_chars: int = 34, max_words: int = 7) -
         candidate = " ".join(x["text"] for x in cur + [w])
         if cur and (len(candidate) > max_chars or len(cur) >= max_words):
             carry = []
-            while len(cur) > 1 and clean(cur[-1]["text"]) in FUNCTION_WORDS:
+            while len(cur) > 1 and (clean(cur[-1]["text"]) in FUNCTION_WORDS
+                                    or clean(cur[-1]["text"]) in NUMBER_WORDS
+                                    or clean(cur[-1]["text"]).isdigit()):
                 carry.insert(0, cur.pop())
             chunks.append(cur)
             cur = carry
@@ -130,12 +132,20 @@ def caption_chunks(words: list[dict], max_chars: int = 34, max_words: int = 7) -
     for i, c in enumerate(merged):
         start = c[0]["start"]
         end = merged[i + 1][0]["start"] if i + 1 < len(merged) else c[-1]["end"]
-        out.append({"text": " ".join(x["text"] for x in c), "start": start, "end": end})
+        text = " ".join(x["text"] for x in c).replace(";", ",")
+        out.append({"text": text, "start": start, "end": end})
     return out
 
 
 # --- Pausas naturales entre frases -------------------------------------------
 import subprocess
+
+NUMBER_WORDS = {
+    "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce",
+    "quince", "veinte", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa",
+    "cien", "ciento", "mil", "millón", "millones", "one", "two", "three", "five", "ten", "twenty",
+    "thirty", "forty", "fifty", "hundred", "thousand", "million",
+}
 
 FUNCTION_WORDS = {
     "y", "o", "a", "e", "u", "de", "del", "al", "la", "el", "lo", "los", "las", "un", "una",

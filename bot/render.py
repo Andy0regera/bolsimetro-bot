@@ -248,10 +248,22 @@ def build_video(script: dict, captions: list[dict], audio: Path, out_mp4: Path, 
     verdict = script["verdict"]
     target = ANGLES[verdict]
     steps = 18
-    for k in range(1, steps + 1):
-        t = ease_out_back(k / steps)
-        ang = 90 + (target - 90) * t
-        add(lay.frame("", ang, verdict if k == steps else None, brand["labels"][verdict] if k == steps else "…"), 1 / FPS)
+    if verdict == "neutral":
+        # la aguja duda: izquierda, derecha y se queda al centro
+        path = [90, 125, 60, 105, 80, 95, 88, 91, 90]
+        frames_per = 3
+        for a0, a1 in zip(path, path[1:]):
+            for k in range(1, frames_per + 1):
+                ang = a0 + (a1 - a0) * k / frames_per
+                add(lay.frame("", ang, None, "…"), 1 / FPS)
+        steps = (len(path) - 1) * frames_per
+        add(lay.frame("", 90, verdict, brand["labels"][verdict]), 1 / FPS)
+        steps += 1
+    else:
+        for k in range(1, steps + 1):
+            t = ease_out_back(k / steps)
+            ang = 90 + (target - 90) * t
+            add(lay.frame("", ang, verdict if k == steps else None, brand["labels"][verdict] if k == steps else "…"), 1 / FPS)
     final = lay.frame(reason, target, verdict, brand["labels"][verdict])
     add(final, total - narr - steps / FPS)
 
