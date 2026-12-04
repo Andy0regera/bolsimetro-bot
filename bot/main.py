@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timezone
 
 from . import config
-from .broll import fetch_broll
+from .broll import fetch_clips
 from .news import fetch_headlines
 from .render import build_video
 from .telegram import send_text, send_video
@@ -64,8 +64,9 @@ def run():
     captions = caption_chunks(words)
 
     print("4/5 Armando video…")
-    broll = fetch_broll(script.get("broll_query", ""), out / "broll.mp4")
-    video = build_video(script, captions, audio, out / f"{brand['name']}_{day}.mp4", broll)
+    queries = script.get("broll_queries") or [script.get("broll_query", "")]
+    clips = fetch_clips(queries, out / "clips")
+    video = build_video(script, captions, audio, out / f"{brand['name']}_{day}.mp4", clips)
 
     print("5/5 Enviando a Telegram…")
     src = script["source_headline"]

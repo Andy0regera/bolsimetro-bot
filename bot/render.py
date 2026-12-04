@@ -134,11 +134,49 @@ class Layout:
         d.text((s(W / 2), s(self.cta_y)), self.brand["cta"], font=f(FONT_SEMI, 34), fill=(201, 211, 224), anchor="mm")
         self.base = base
 
-    def frame(self, caption, angle, verdict, label_text=None):
+    def _karaoke(self, d, words, active):
+        """Subtítulo palabra por palabra: la palabra que se dice va resaltada en dorado."""
+        cb = self.cap_box
+        d.rounded_rectangle([s(v) for v in cb], radius=s(26), fill=C["text"])
+        max_w = cb[2] - cb[0] - 70
+        size = 66
+        while True:
+            font = f(FONT_XB, size)
+            space = d.textlength(" ", font=font) / SS
+            lines, cur, cur_w = [], [], 0
+            for i, w in enumerate(words):
+                ww = d.textlength(w, font=font) / SS
+                if cur and cur_w + space + ww > max_w:
+                    lines.append(cur)
+                    cur, cur_w = [], 0
+                cur_w = cur_w + (space if cur else 0) + ww
+                cur.append((i, w, ww))
+            if cur:
+                lines.append(cur)
+            if (len(lines) <= 3 and size * 1.2 * len(lines) <= (cb[3] - cb[1]) - 30) or size <= 34:
+                break
+            size -= 4
+        lh = size * 1.2
+        top = (cb[1] + cb[3]) / 2 - lh * len(lines) / 2 + lh / 2
+        for li, line in enumerate(lines):
+            total = sum(x[2] for x in line) + space * (len(line) - 1)
+            x = W / 2 - total / 2
+            y = top + li * lh
+            for i, w, ww in line:
+                if i == active:
+                    pad = 10
+                    d.rounded_rectangle([s(x - pad), s(y - size * 0.62), s(x + ww + pad), s(y + size * 0.62)],
+                                        radius=s(12), fill=C["gold"])
+                d.text((s(x), s(y)), w, font=font, fill=C["bg"], anchor="lm")
+                x += ww + space
+
+    def frame(self, caption, angle, verdict, label_text=None, active=None):
         img = self.base.copy()
         d = ImageDraw.Draw(img)
         # Subtítulo
-        if caption:
+        if isinstance(caption, list):
+            self._karaoke(d, caption, active)
+        elif caption:
             cb = self.cap_box
             d.rounded_rectangle([s(v) for v in cb], radius=s(26), fill=C["text"])
             size = 64
@@ -208,7 +246,7 @@ def build_audio(narration: Path, narr: float, total: float, out_wav: Path):
     return out_wav
 
 
-def build_video(script: dict, captions: list[dict], audio: Path, out_mp4: Path, broll: Path | None = None):
+def build_video(script: dict, captions: list[dict], audio: Path, out_mp4: Path, clips: list | None = None):
     work = out_mp4.parent / "frames"
     work.mkdir(parents=True, exist_ok=True)
     for old in work.glob("*.png"):
@@ -220,6 +258,13 @@ def build_video(script: dict, captions: list[dict], audio: Path, out_mp4: Path, 
     if src and title.endswith(" - " + src):  # Google News agrega " - Fuente" al final
         title = title[: -len(src) - 3]
     brand = config.BRAND[config.LANG]
+    from .broll import build_sequence
+    narr_tmp = audio_duration(audio)
+    broll = None
+    if clips:
+        probe = Layout(script["hook_title"], True, "", "")
+        x0, y0, x1, y1 = [int(v) for v in probe.clip_box]
+        broll = build_sequence(clips, x1 - x0, y1 - y0, narr_tmp + 4.5, out_mp4.parent / "broll_seq.mp4")
     lay = Layout(script["hook_title"], broll is not None, f"{brand['clip_fallback']}: {src}" if src else "", title)
     reason = script.get("verdict_reason", "")
 
@@ -242,7 +287,12 @@ def build_video(script: dict, captions: list[dict], audio: Path, out_mp4: Path, 
         add(lay.frame("", 90, None), first)
     for i, c in enumerate(captions):
         end = captions[i + 1]["start"] if i + 1 < len(captions) else narr
-        add(lay.frame(c["text"], 90, None), max(end - c["start"], 1 / FPS))
+        ws = c.get("words") or [{"text": c["text"], "start": c["start"]}]
+        texts = [w["text"] for w in ws]
+        for j, w in enumerate(ws):
+            w_start = c["start"] if j == 0 else w["start"]
+            w_end = ws[j + 1]["start"] if j + 1 < len(ws) else end
+            add(lay.frame(texts, 90, None, active=j), max(w_end - w_start, 1 / FPS))
 
     # Revelación: la aguja va al veredicto
     verdict = script["verdict"]

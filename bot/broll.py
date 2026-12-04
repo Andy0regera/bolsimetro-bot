@@ -1,4 +1,5 @@
-"""Clip de fondo gratis de Pexels (opcional). Si algo falla, el video sale sin clip."""
+"""Clips de fondo gratis (Pixabay; Pexels como respaldo). Si algo falla, el video sale sin clips."""
+import subprocess
 from pathlib import Path
 
 import requests
@@ -6,27 +7,106 @@ import requests
 from . import config
 
 
-def fetch_broll(query: str, out: Path) -> Path | None:
-    if not config.PEXELS_API_KEY or not query:
-        return None
-    try:
-        r = requests.get(
-            "https://api.pexels.com/videos/search",
-            headers={"Authorization": config.PEXELS_API_KEY},
-            params={"query": query, "per_page": 8, "size": "medium"},
-            timeout=30,
-        )
-        r.raise_for_status()
-        for v in r.json().get("videos", []):
-            files = [x for x in v.get("video_files", []) if x.get("file_type") == "video/mp4" and x.get("width")]
-            files = [x for x in files if 640 <= x["width"] <= 1920] or files
-            if not files:
+def _pixabay(query: str, per_page: int = 6) -> list[str]:
+    r = requests.get(
+        "https://pixabay.com/api/videos/",
+        params={"key": config.PIXABAY_API_KEY, "q": query[:100], "safesearch": "true",
+                "per_page": per_page, "video_type": "film"},
+        timeout=30,
+    )
+    r.raise_for_status()
+    urls = []
+    for hit in r.json().get("hits", []):
+        v = hit.get("videos", {})
+        for size in ("small", "medium", "tiny"):
+            if v.get(size, {}).get("url"):
+                urls.append(v[size]["url"])
+                break
+    return urls
+
+
+def _pexels(query: str, per_page: int = 6) -> list[str]:
+    r = requests.get(
+        "https://api.pexels.com/videos/search",
+        headers={"Authorization": config.PEXELS_API_KEY},
+        params={"query": query, "per_page": per_page, "size": "medium"},
+        timeout=30,
+    )
+    r.raise_for_status()
+    urls = []
+    for v in r.json().get("videos", []):
+        files = [x for x in v.get("video_files", []) if x.get("file_type") == "video/mp4" and x.get("width")]
+        files = [x for x in files if 640 <= x["width"] <= 1920] or files
+        if files:
+            urls.append(sorted(files, key=lambda x: x["width"])[0]["link"])
+    return urls
+
+
+def fetch_clips(queries: list[str], out_dir: Path, wanted: int = 5) -> list[Path]:
+    """Descarga varios clips distintos para ir cambiando de escena cada pocos segundos."""
+    if not (config.PIXABAY_API_KEY or config.PEXELS_API_KEY):
+        return []
+    out_dir.mkdir(parents=True, exist_ok=True)
+    clips, seen = [], set()
+    per_query = max(2, -(-wanted // max(len(queries), 1)))
+    for q in queries:
+        if not q:
+            continue
+        try:
+            urls = _pixabay(q) if config.PIXABAY_API_KEY else _pexels(q)
+        except Exception as e:
+            print(f"[broll] búsqueda '{q}' falló: {e}")
+            continue
+        taken = 0
+        for u in urls:
+            if u in seen or taken >= per_query or len(clips) >= wanted:
                 continue
-            best = sorted(files, key=lambda x: x["width"])[0]
-            data = requests.get(best["link"], timeout=120)
-            data.raise_for_status()
-            out.write_bytes(data.content)
-            return out
-    except Exception as e:  # el clip es opcional
-        print(f"[broll] sin clip: {e}")
-    return None
+            try:
+                data = requests.get(u, timeout=120)
+                data.raise_for_status()
+                p = out_dir / f"clip{len(clips)}.mp4"
+                p.write_bytes(data.content)
+                clips.append(p)
+                seen.add(u)
+                taken += 1
+            except Exception as e:
+                print(f"[broll] descarga falló: {e}")
+        if len(clips) >= wanted:
+            break
+    print(f"[broll] {len(clips)} clips")
+    return clips
+
+
+def build_sequence(clips: list[Path], box_w: int, box_h: int, total: float, out: Path,
+                   seg: float = 3.6, fps: int = 30) -> Path | None:
+    """Une los clips en escenas de ~3.6 s con un paneo lento (efecto de movimiento)."""
+    if not clips:
+        return None
+    work = out.parent / "seq"
+    work.mkdir(exist_ok=True)
+    n = max(1, int(total // seg) + 1)
+    parts = []
+    for k in range(n):
+        clip = clips[k % len(clips)]
+        start = (k // len(clips)) * seg  # si se repite un clip, usa otra parte
+        sw, sh = int(box_w * 1.18), int(box_h * 1.18)
+        direction = "(iw-ow)*t/{d}".format(d=seg) if k % 2 == 0 else "(iw-ow)*(1-t/{d})".format(d=seg)
+        vf = (
+            f"scale={sw}:{sh}:force_original_aspect_ratio=increase,crop={sw}:{sh},"
+            f"crop={box_w}:{box_h}:x='{direction}':y='(ih-oh)/2',setsar=1,fps={fps},format=yuv420p"
+        )
+        p = work / f"s{k:03d}.mp4"
+        cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.2f}", "-stream_loop", "-1", "-i", str(clip),
+               "-t", f"{seg:.2f}", "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", str(p)]
+        try:
+            subprocess.run(cmd, check=True, capture_output=True)
+            parts.append(p)
+        except subprocess.CalledProcessError as e:
+            print(f"[broll] escena {k} falló: {e.stderr[-200:]}")
+    if not parts:
+        return None
+    lst = work / "list.txt"
+    lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-c", "copy", str(out)], check=True, cwd=work)
+    return out

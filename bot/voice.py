@@ -133,7 +133,8 @@ def caption_chunks(words: list[dict], max_chars: int = 34, max_words: int = 7) -
         start = c[0]["start"]
         end = merged[i + 1][0]["start"] if i + 1 < len(merged) else c[-1]["end"]
         text = " ".join(x["text"] for x in c).replace(";", ",")
-        out.append({"text": text, "start": start, "end": end})
+        ws = [{"text": x["text"].replace(";", ","), "start": x["start"], "end": x["end"]} for x in c]
+        out.append({"text": text, "start": start, "end": end, "words": ws})
     return out
 
 
