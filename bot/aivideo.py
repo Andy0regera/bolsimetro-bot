@@ -79,7 +79,7 @@ def _wan(prompt: str) -> str:
 def _kling(prompt: str) -> str:
     return _run("kwaivgi/kling-v2.5-turbo-pro", {
         "prompt": prompt + STYLE, "aspect_ratio": "9:16", "duration": 5, "negative_prompt": NEGATIVE,
-    })
+    }, timeout=1200)  # Kling a veces hace fila varios minutos
 
 
 def generate(scenes: list[str], out_dir: Path, hook_hd: bool = False) -> tuple[list[Path], float]:
