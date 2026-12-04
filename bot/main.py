@@ -11,6 +11,8 @@ from . import config
 from .broll import download, fetch_candidates
 from .news import fetch_headlines
 from .render import build_video
+from .render_cine import build_video_cine
+from . import aivideo
 from .telegram import send_text, send_video
 from . import voice
 from .voice import caption_chunks, synthesize
@@ -64,11 +66,24 @@ def run():
     captions = caption_chunks(words)
 
     print("4/5 Armando video…")
-    queries = script.get("broll_queries") or [script.get("broll_query", "")]
-    cands = fetch_candidates(queries)
-    chosen = pick_clips(script, cands)
-    clips = download(chosen, out / "clips")
-    video = build_video(script, captions, audio, out / f"{brand['name']}_{day}.mp4", clips)
+    video_path = out / f"{brand['name']}_{day}.mp4"
+    video, cost, mode = None, 0.0, "stock"
+    scenes = script.get("scenes") or []
+    if config.REPLICATE_API_TOKEN and scenes:
+        print(f"   Generando {len(scenes)} escenas con IA (gancho HD: {config.HOOK_HD})…")
+        ai_clips, cost = aivideo.generate(scenes[:14], out / "ia", hook_hd=config.HOOK_HD)
+        if len(ai_clips) >= 4:
+            try:
+                video = build_video_cine(script, captions, audio, video_path, ai_clips)
+                mode = "ia+gancho HD" if config.HOOK_HD else "ia"
+            except Exception as e:
+                print(f"[cine] falló, uso la versión de stock: {e}")
+    if video is None:
+        queries = script.get("broll_queries") or [script.get("broll_query", "")]
+        cands = fetch_candidates(queries)
+        chosen = pick_clips(script, cands)
+        clips = download(chosen, out / "clips")
+        video = build_video(script, captions, audio, video_path, clips)
 
     print("5/5 Enviando a Telegram…")
     src = script["source_headline"]
@@ -83,6 +98,10 @@ def run():
         f"{brand['disclaimer']}\n\n"
         f"{tags}"
     )
+    if mode != "stock":
+        send_text(f"🎬 Versión: escenas con IA ({mode}) · costo aprox ${cost:.2f}")
+    elif config.REPLICATE_API_TOKEN:
+        send_text("⚠️ Las escenas con IA fallaron hoy; el video salió con clips de stock.")
     save_history(hist, script.get("hook_title", src.get("title", "")))
     if voice.LAST_WARNING:
         send_text("⚠️ " + voice.LAST_WARNING)

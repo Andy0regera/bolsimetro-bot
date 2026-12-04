@@ -1,0 +1,90 @@
+"""Escenas de video generadas con IA en Replicate.
+
+- Wan 2.2 Fast (480p, ~5 s por clip): barato, para todo el video.
+- Opcional: la primera escena (el gancho) en alta calidad con Kling 2.5 Turbo Pro.
+Si algo falla, devuelve los clips que sí salieron (el bot usa clips de stock como respaldo).
+"""
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import requests
+
+from . import config
+
+API = "https://api.replicate.com/v1"
+
+STYLE = (", cinematic photorealistic shot, natural soft light, shallow depth of field, "
+         "slow smooth camera movement, 35mm film look, rich colors, vertical framing, "
+         "no text, no letters, no captions, no logos, no watermark")
+NEGATIVE = "text, letters, words, captions, subtitles, logo, watermark, distorted hands, deformed face, blurry, low quality"
+
+# precio aproximado por clip (para el aviso en Telegram)
+PRICE = {"wan": 0.05, "kling": 0.35}
+
+
+def _headers():
+    return {"Authorization": f"Bearer {config.REPLICATE_API_TOKEN}", "Content-Type": "application/json",
+            "Prefer": "wait=60"}
+
+
+def _run(model: str, inputs: dict, timeout: int = 420) -> str:
+    r = requests.post(f"{API}/models/{model}/predictions", headers=_headers(), json={"input": inputs}, timeout=90)
+    if r.status_code == 429:  # demasiadas a la vez: esperar y reintentar
+        time.sleep(10)
+        r = requests.post(f"{API}/models/{model}/predictions", headers=_headers(), json={"input": inputs}, timeout=90)
+    if r.status_code >= 400:
+        raise RuntimeError(f"Replicate {r.status_code}: {r.text[:300]}")
+    pred = r.json()
+    t0 = time.time()
+    while pred.get("status") not in ("succeeded", "failed", "canceled"):
+        if time.time() - t0 > timeout:
+            raise TimeoutError("Replicate tardó demasiado")
+        time.sleep(4)
+        pred = requests.get(pred["urls"]["get"], headers=_headers(), timeout=60).json()
+    if pred["status"] != "succeeded":
+        raise RuntimeError(f"Replicate: {pred.get('error') or pred['status']}")
+    out = pred["output"]
+    return out[0] if isinstance(out, list) else out
+
+
+def _wan(prompt: str) -> str:
+    return _run("wan-video/wan-2.2-t2v-fast", {
+        "prompt": prompt + STYLE, "aspect_ratio": "9:16", "resolution": "480p",
+        "num_frames": 81, "frames_per_second": 16, "interpolate_output": True, "go_fast": True,
+    })
+
+
+def _kling(prompt: str) -> str:
+    return _run("kwaivgi/kling-v2.5-turbo-pro", {
+        "prompt": prompt + STYLE, "aspect_ratio": "9:16", "duration": 5, "negative_prompt": NEGATIVE,
+    })
+
+
+def generate(scenes: list[str], out_dir: Path, hook_hd: bool = False) -> tuple[list[Path], float]:
+    """Genera un clip por escena (en paralelo). Devuelve (clips en orden, costo aproximado)."""
+    if not config.REPLICATE_API_TOKEN or not scenes:
+        return [], 0.0
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    def job(i_prompt):
+        i, prompt = i_prompt
+        use_kling = hook_hd and i == 0
+        for attempt in range(2):
+            try:
+                url = _kling(prompt) if use_kling else _wan(prompt)
+                p = out_dir / f"ai{i:02d}.mp4"
+                p.write_bytes(requests.get(url, timeout=180).content)
+                return i, p, PRICE["kling" if use_kling else "wan"]
+            except Exception as e:
+                print(f"[ia] escena {i} intento {attempt + 1} falló: {e}")
+                if use_kling:  # si Kling falla, el gancho sale con Wan
+                    use_kling = False
+        return i, None, 0.0
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        results = sorted(ex.map(job, enumerate(scenes)), key=lambda x: x[0])
+    clips = [p for _, p, _ in results if p]
+    cost = sum(c for _, _, c in results)
+    print(f"[ia] {len(clips)}/{len(scenes)} escenas listas · costo aprox ${cost:.2f}")
+    return clips, cost

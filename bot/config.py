@@ -17,7 +17,11 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "").strip()
 ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "").strip()
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "").strip()
-PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()  # clips de fondo gratis  # opcional: clips de fondo gratis
+PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()  # clips de stock (respaldo)
+REPLICATE_API_TOKEN = os.getenv("REPLICATE_API_TOKEN", "").strip()  # escenas con IA
+
+# Gancho en alta calidad (Kling) para la primera escena: "si" o "no"
+HOOK_HD = os.getenv("HOOK_HD", "no").strip().lower() in ("si", "sí", "yes", "true", "1")
 
 # Velocidad de tu voz en ElevenLabs: 0.7 (lento) a 1.2 (rápido). 1.0 = normal.
 VOICE_SPEED = float(os.getenv("VOICE_SPEED", "0.88"))

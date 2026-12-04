@@ -25,6 +25,7 @@ Reglas:
 - Escribe los números con palabras, como se dicen en voz alta.
 - Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien.
 - Los consejos de "qué puedes hacer" deben servirle a CUALQUIER persona que vea el video, viva donde viva (no solo a quienes viven en la ciudad de la noticia). No le pidas a la gente que vote de una forma u otra.
+- Incluye DOS frases cortas de re-enganche para que la gente no se vaya: una después del "qué pasó" y otra antes de "qué puedes hacer" (ej: "Pero espera, que lo peor viene ahora.", "Y aquí está lo que casi nadie sabe.").
 - Estructura: gancho (1 frase) → qué pasó (2-3 frases) → por qué te importa a TI, con un ejemplo de la vida diaria (3-4 frases) → qué puedes hacer (2-3 frases) → cierre.
 - Termina con: "Y el Bolsímetro dice:" (sin decir el veredicto en voz; el video lo muestra).
 - No repitas temas recientes de la lista que te doy.""",
@@ -46,6 +47,7 @@ Rules:
 - Write numbers as words, the way they are said aloud.
 - No rapid lists or piled-up data: explain ONE thing well.
 - The "what you can do" tips must help ANY viewer wherever they live (not only people in the city from the news). Never tell people how to vote.
+- Include TWO short re-engagement lines so people keep watching: one after "what happened" and one before "what you can do" (e.g. "But wait, the worst part is coming.", "And here's what almost nobody knows.").
 - Structure: hook (1 sentence) → what happened (2-3 sentences) → why it matters to YOU, with an everyday example (3-4 sentences) → what you can do (2-3 sentences) → close.
 - End with: "And the WalletMeter says:" (do not say the verdict aloud; the video shows it).
 - Do not repeat recent topics from the list provided.""",
@@ -82,8 +84,10 @@ TOOL = {
             "broll_query": {"type": "string", "description": "2-4 palabras en inglés para buscar un clip de fondo"},
             "broll_queries": {"type": "array", "items": {"type": "string"},
                               "description": "3 a 5 búsquedas EN INGLÉS de 1-3 palabras, una por cada parte del guion, para clips de fondo que cambien de escena (ej: 'grocery store', 'paycheck money', 'family budget'). Escenas LITERALES y cotidianas que muestren personas o lugares reales relacionados con el tema (ej: 'cashier supermarket', 'worker factory', 'paying bills', 'gas station', 'family groceries'). PROHIBIDO usar metáforas o cosas abstractas (fuego, explosión, cohete, ola, lujo, yates). Sin nombres de personas."},
+            "scenes": {"type": "array", "items": {"type": "string"},
+                       "description": "13 escenas EN INGLÉS, en el orden del guion, para generar video con IA (una cada ~5 segundos). Cada una: 1-2 frases que describan UNA toma cinematográfica realista y concreta (lugar, acción, cámara), por ejemplo 'Close-up of a hand holding a grocery receipt in a supermarket aisle, camera slowly pushes in'. La escena 0 es el GANCHO: la más impactante y visual. Escenas de la vida diaria en Estados Unidos relacionadas con la noticia: casas, tiendas, gasolineras, facturas, billetes, calendarios, oficinas, calles. Personas de espaldas, de lejos o solo manos y objetos (evita caras en primer plano). Nada de texto ni números escritos en pantalla, ni logos, ni personas famosas, ni banderas o símbolos políticos, ni violencia."},
         },
-        "required": ["headline_index", "hook_title", "script", "verdict", "verdict_reason", "video_title", "description", "hashtags", "broll_query", "broll_queries"],
+        "required": ["headline_index", "hook_title", "script", "verdict", "verdict_reason", "video_title", "description", "hashtags", "broll_query", "broll_queries", "scenes"],
     },
 }
 
