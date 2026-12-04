@@ -4,6 +4,7 @@
 - Opcional: la primera escena (el gancho) en alta calidad con Kling 2.5 Turbo Pro.
 Si algo falla, devuelve los clips que sí salieron (el bot usa clips de stock como respaldo).
 """
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -24,15 +25,35 @@ PRICE = {"wan": 0.05, "kling": 0.35}
 
 
 def _headers():
-    return {"Authorization": f"Bearer {config.REPLICATE_API_TOKEN}", "Content-Type": "application/json",
-            "Prefer": "wait=60"}
+    return {"Authorization": f"Bearer {config.REPLICATE_API_TOKEN}", "Content-Type": "application/json"}
+
+
+_lock = threading.Lock()
+_last = [0.0]
+GAP = 10.5  # Replicate limita a 6 pedidos por minuto con poco saldo: uno cada ~10 s
+
+
+def _create(model: str, inputs: dict):
+    """Crea la predicción respetando el límite de Replicate (reintenta si dice 429)."""
+    for _ in range(8):
+        with _lock:
+            wait = _last[0] + GAP - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            r = requests.post(f"{API}/models/{model}/predictions", headers=_headers(), json={"input": inputs}, timeout=90)
+            _last[0] = time.time()
+        if r.status_code != 429:
+            return r
+        try:
+            ra = float(r.json().get("retry_after", 10))
+        except Exception:
+            ra = 10
+        time.sleep(ra + 1)
+    return r
 
 
 def _run(model: str, inputs: dict, timeout: int = 420) -> str:
-    r = requests.post(f"{API}/models/{model}/predictions", headers=_headers(), json={"input": inputs}, timeout=90)
-    if r.status_code == 429:  # demasiadas a la vez: esperar y reintentar
-        time.sleep(10)
-        r = requests.post(f"{API}/models/{model}/predictions", headers=_headers(), json={"input": inputs}, timeout=90)
+    r = _create(model, inputs)
     if r.status_code >= 400:
         raise RuntimeError(f"Replicate {r.status_code}: {r.text[:300]}")
     pred = r.json()
