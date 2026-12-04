@@ -332,10 +332,10 @@ def build_video(script: dict, captions: list[dict], audio: Path, out_mp4: Path, 
         cmd += ["-stream_loop", "-1", "-i", str(broll)]
         fc = (
             f"color=c=0x0B1626:s={W}x{H}:r={FPS}[bg];"
-            f"[2:v]scale={bw}:{bh}:force_original_aspect_ratio=increase,crop={bw}:{bh},setsar=1,fps={FPS}[b];"
-            f"[bg][b]overlay={x0}:{y0}[base];"
-            f"[0:v]fps={FPS},format=rgba[ov];"
-            f"[base][ov]overlay=0:0,format=yuv420p[v]"
+            f"[2:v]fps={FPS},setpts=N/{FPS}/TB,scale={bw}:{bh}:force_original_aspect_ratio=increase,crop={bw}:{bh},setsar=1[b];"
+            f"[bg][b]overlay={x0}:{y0}:eof_action=repeat[base];"
+            f"[0:v]fps={FPS},setpts=N/{FPS}/TB,format=rgba[ov];"
+            f"[base][ov]overlay=0:0:eof_action=repeat,format=yuv420p[v]"
         )
     else:
         fc = f"[0:v]fps={FPS},format=yuv420p[v]"

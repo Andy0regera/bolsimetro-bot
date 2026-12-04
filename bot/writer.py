@@ -81,7 +81,7 @@ TOOL = {
             "hashtags": {"type": "array", "items": {"type": "string"}},
             "broll_query": {"type": "string", "description": "2-4 palabras en inglés para buscar un clip de fondo"},
             "broll_queries": {"type": "array", "items": {"type": "string"},
-                              "description": "3 a 5 búsquedas EN INGLÉS de 1-3 palabras, una por cada parte del guion, para clips de fondo que cambien de escena (ej: 'grocery store', 'paycheck money', 'family budget'). Cosas visuales y concretas, sin nombres de personas."},
+                              "description": "3 a 5 búsquedas EN INGLÉS de 1-3 palabras, una por cada parte del guion, para clips de fondo que cambien de escena (ej: 'grocery store', 'paycheck money', 'family budget'). Escenas LITERALES y cotidianas que muestren personas o lugares reales relacionados con el tema (ej: 'cashier supermarket', 'worker factory', 'paying bills', 'gas station', 'family groceries'). PROHIBIDO usar metáforas o cosas abstractas (fuego, explosión, cohete, ola, lujo, yates). Sin nombres de personas."},
         },
         "required": ["headline_index", "hook_title", "script", "verdict", "verdict_reason", "video_title", "description", "hashtags", "broll_query", "broll_queries"],
     },

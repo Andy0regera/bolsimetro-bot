@@ -11,12 +11,21 @@ def _pixabay(query: str, per_page: int = 6) -> list[str]:
     r = requests.get(
         "https://pixabay.com/api/videos/",
         params={"key": config.PIXABAY_API_KEY, "q": query[:100], "safesearch": "true",
-                "per_page": per_page, "video_type": "film"},
+                "per_page": 15, "video_type": "film", "lang": "en"},
         timeout=30,
     )
     r.raise_for_status()
+    words = {w.lower() for w in query.split() if len(w) > 2}
+    hits = r.json().get("hits", [])
+    def score(h):
+        tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
+        tag_words = {w for t in tags for w in t.split()}
+        return len(words & tag_words)
+    hits = sorted(hits, key=score, reverse=True)
+    if words:
+        hits = [h for h in hits if score(h) > 0] or hits[:2]
     urls = []
-    for hit in r.json().get("hits", []):
+    for hit in hits:
         v = hit.get("videos", {})
         for size in ("small", "medium", "tiny"):
             if v.get(size, {}).get("url"):
@@ -96,8 +105,9 @@ def build_sequence(clips: list[Path], box_w: int, box_h: int, total: float, out:
             f"crop={box_w}:{box_h}:x='{direction}':y='(ih-oh)/2',setsar=1,fps={fps},format=yuv420p"
         )
         p = work / f"s{k:03d}.mp4"
-        cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.2f}", "-stream_loop", "-1", "-i", str(clip),
-               "-t", f"{seg:.2f}", "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", str(p)]
+        cmd = ["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(clip), "-ss", f"{start:.2f}",
+               "-t", f"{seg:.2f}", "-vf", vf + ",setpts=N/" + str(fps) + "/TB", "-r", str(fps), "-an",
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-g", str(fps), "-bf", "0", str(p)]
         try:
             subprocess.run(cmd, check=True, capture_output=True)
             parts.append(p)
@@ -108,5 +118,6 @@ def build_sequence(clips: list[Path], box_w: int, box_h: int, total: float, out:
     lst = work / "list.txt"
     lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-                    "-c", "copy", str(out)], check=True, cwd=work)
+                    "-vf", f"setpts=N/{fps}/TB", "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "23", "-bf", "0", str(out)], check=True, cwd=work)
     return out
