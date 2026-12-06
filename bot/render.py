@@ -218,7 +218,7 @@ def audio_duration(path: Path) -> float:
     return float(out.stdout.strip())
 
 
-def build_audio(narration: Path, narr: float, total: float, out_wav: Path):
+def build_audio(narration: Path, narr: float, total: float, out_wav: Path, music: Path | None = None):
     """Voz + efecto de revelación (whoosh + campanita, generados aquí: sin derechos de autor),
     con el volumen normalizado al nivel de TikTok/Reels (-14 LUFS)."""
     t0 = narr + 0.05
@@ -232,14 +232,28 @@ def build_audio(narration: Path, narr: float, total: float, out_wav: Path):
         "aevalsrc='0.35*sin(2*PI*1046*t)*exp(-3*t)+0.25*sin(2*PI*1568*t)*exp(-4*t)+0.15*sin(2*PI*2093*t)*exp(-5*t)':d=1.8:s=44100,"
         f"adelay={int(t1*1000)}|{int(t1*1000)},aformat=channel_layouts=mono"
     )
-    fc = (
-        f"[0:a]aformat=sample_rates=44100:channel_layouts=mono,apad=whole_dur={total:.2f}[v];"
-        f"{whoosh}[w];{ding}[d];"
-        f"[v][w][d]amix=inputs=3:duration=first:normalize=0,"
-        "loudnorm=I=-12:TP=-1:LRA=9,aresample=44100[out]"
-    )
+    inputs = ["-i", str(narration)]
+    if music and Path(music).exists():
+        # Música de fondo original: baja sola cuando hablas (ducking) y sube un poco en el final
+        inputs += ["-stream_loop", "-1", "-i", str(music)]
+        fc = (
+            f"[0:a]aformat=sample_rates=44100:channel_layouts=mono,apad=whole_dur={total:.2f},asplit=2[v][vk];"
+            f"[1:a]aformat=sample_rates=44100:channel_layouts=mono,atrim=0:{total:.2f},asetpts=PTS-STARTPTS,"
+            f"volume=0.16,afade=t=in:d=0.6,afade=t=out:st={max(total-1.4, 0):.2f}:d=1.4[m0];"
+            "[m0][vk]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350:makeup=1[m];"
+            f"{whoosh}[w];{ding}[d];"
+            "[v][w][d][m]amix=inputs=4:duration=first:normalize=0,"
+            "loudnorm=I=-12:TP=-1:LRA=9,aresample=44100[out]"
+        )
+    else:
+        fc = (
+            f"[0:a]aformat=sample_rates=44100:channel_layouts=mono,apad=whole_dur={total:.2f}[v];"
+            f"{whoosh}[w];{ding}[d];"
+            f"[v][w][d]amix=inputs=3:duration=first:normalize=0,"
+            "loudnorm=I=-12:TP=-1:LRA=9,aresample=44100[out]"
+        )
     subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", str(narration), "-filter_complex", fc,
+        ["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", fc,
          "-map", "[out]", "-t", f"{total:.2f}", str(out_wav)],
         check=True,
     )

@@ -173,7 +173,8 @@ class Cine:
             _stroke_text(d, (s(W / 2), s(y1 + 90)), self.brand["cta"], f(FONT_BOLD, 40), C["text"], 4, "mm")
 
 
-def build_video_cine(script: dict, captions: list[dict], audio: Path, out_mp4: Path, clips: list[Path]):
+def build_video_cine(script: dict, captions: list[dict], audio: Path, out_mp4: Path, clips: list[Path],
+                     music: Path | None = None):
     work = out_mp4.parent / "frames_cine"
     work.mkdir(parents=True, exist_ok=True)
     for old in work.glob("*.png"):
@@ -236,7 +237,7 @@ def build_video_cine(script: dict, captions: list[dict], audio: Path, out_mp4: P
     final = lay.frame(meter=(target, verdict, label, reason, 1))
     add(final, total - narr - used / FPS)
 
-    mixed = build_audio(audio, narr, total, out_mp4.parent / "audio_final.wav")
+    mixed = build_audio(audio, narr, total, out_mp4.parent / "audio_final.wav", music)
     lst = work / "list.txt"
     with open(lst, "w") as fh:
         for p, dur in entries:

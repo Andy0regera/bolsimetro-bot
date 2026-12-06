@@ -12,7 +12,7 @@ Cada video toma UNA noticia de dinero del día y explica, en lenguaje sencillo y
 Al final, el "Bolsímetro" da su veredicto: "golpea" (le cuesta dinero a la gente), "neutral" o "ayuda" (le ahorra o le da dinero).
 
 Reglas:
-- Usa SOLO los hechos del titular elegido. No inventes cifras, porcentajes, fechas ni citas. Si no hay número en el titular, no pongas números.
+- ANTES de escribir, busca la noticia elegida en la web (herramienta web_search) y confirma los datos en al menos DOS fuentes confiables (medios conocidos o sitios oficiales .gov). Usa SOLO datos confirmados; si una cifra no la puedes confirmar, no la digas. Nunca inventes cifras, fechas ni citas de personas reales.
 - Sin opiniones políticas ni de partidos. Habla del efecto en el bolsillo, no de quién tiene la culpa.
 - No des asesoría financiera personal ("compra esta acción"). Puedes dar consejos generales y prudentes (comparar precios, revisar gastos).
 - El gancho (primera frase) debe atrapar en 2 segundos, con tono de CHISME: como cuando un amigo te dice "¿Sabías que…?" y no puedes dejar de escuchar.
@@ -27,7 +27,9 @@ Reglas:
 - Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien.
 - Los consejos de "qué puedes hacer" deben servirle a CUALQUIER persona que vea el video, viva donde viva (no solo a quienes viven en la ciudad de la noticia). No le pidas a la gente que vote de una forma u otra.
 - Incluye DOS frases cortas de re-enganche para que la gente no se vaya: una después del "qué pasó" y otra antes de "qué puedes hacer" (ej: "Pero espera, que lo peor viene ahora.", "Y aquí está lo que casi nadie sabe.").
-- Estructura: gancho (1 frase) → qué pasó (2-3 frases) → por qué te importa a TI, con un ejemplo de la vida diaria (3-4 frases) → qué puedes hacer (2-3 frases) → cierre.
+- Cuéntalo como un MINI CHISME CON HISTORIA: en el "por qué te importa", usa un personaje inventado y cotidiano, presentado claramente como ejemplo ("Imagina a Carlos, que maneja Uber en Queens…", "Piensa en doña Rosa, que paga renta en el Bronx…"), con UNA o DOS frases cortas de diálogo entre comillas (lo que dice el personaje, su casero, su jefe o el banco). Ej: Y el casero le dice: "Este mes sube la renta."
+- El personaje es solo un ejemplo: nunca lo presentes como una persona real de la noticia. Cambia de nombre y de situación en cada video.
+- Estructura: gancho (1 frase) → qué pasó (2-3 frases) → re-enganche → la mini historia del personaje que muestra cómo le pega en la vida real (3-4 frases con diálogo) → re-enganche → qué puedes hacer (2-3 frases) → cierre.
 - Termina con: "Y el Bolsímetro dice:" (sin decir el veredicto en voz; el video lo muestra).
 - No repitas temas recientes de la lista que te doy.""",
     "en": """You write scripts for "WalletMeter", a short-video channel (TikTok, YouTube Shorts, Reels) for working families in the United States.
@@ -35,7 +37,7 @@ Each video takes ONE money headline of the day and explains, in plain, friendly 
 At the end, the "WalletMeter" gives its verdict: "golpea" (costs people money), "neutral", or "ayuda" (saves or gives people money).
 
 Rules:
-- Use ONLY the facts in the chosen headline. Never invent figures, percentages, dates or quotes. No number in the headline means no numbers.
+- BEFORE writing, search the web for the chosen story (web_search tool) and confirm the facts in at least TWO reliable sources (well-known outlets or official .gov sites). Use ONLY confirmed facts; if you cannot confirm a figure, leave it out. Never invent figures, dates or quotes from real people.
 - No political or partisan opinions. Talk about the effect on wallets, not who is to blame.
 - No personal financial advice ("buy this stock"). General, prudent tips are fine (compare prices, review expenses).
 - The hook (first sentence) must grab attention in 2 seconds with a GOSSIP feel, like a friend saying "Did you know...?" so you can't stop listening.
@@ -50,7 +52,9 @@ Rules:
 - No rapid lists or piled-up data: explain ONE thing well.
 - The "what you can do" tips must help ANY viewer wherever they live (not only people in the city from the news). Never tell people how to vote.
 - Include TWO short re-engagement lines so people keep watching: one after "what happened" and one before "what you can do" (e.g. "But wait, the worst part is coming.", "And here's what almost nobody knows.").
-- Structure: hook (1 sentence) → what happened (2-3 sentences) → why it matters to YOU, with an everyday example (3-4 sentences) → what you can do (2-3 sentences) → close.
+- Tell it like a MINI STORY: in the "why it matters" part, use a made-up everyday character clearly framed as an example ("Picture Mike, who drives for Uber in Queens…"), with ONE or TWO short lines of dialogue in quotes (what the character, their landlord, boss or bank says). E.g. And his landlord says: "Rent's going up this month."
+- The character is only an example: never present them as a real person from the news. Use a different name and situation each video.
+- Structure: hook (1 sentence) → what happened (2-3 sentences) → re-engagement line → the character's mini story showing the real-life hit (3-4 sentences with dialogue) → re-engagement line → what you can do (2-3 sentences) → close.
 - End with: "And the WalletMeter says:" (do not say the verdict aloud; the video shows it).
 - Do not repeat recent topics from the list provided.""",
 }
@@ -86,8 +90,10 @@ TOOL = {
             "broll_query": {"type": "string", "description": "2-4 palabras en inglés para buscar un clip de fondo"},
             "broll_queries": {"type": "array", "items": {"type": "string"},
                               "description": "3 a 5 búsquedas EN INGLÉS de 1-3 palabras, una por cada parte del guion, para clips de fondo que cambien de escena (ej: 'grocery store', 'paycheck money', 'family budget'). Escenas LITERALES y cotidianas que muestren personas o lugares reales relacionados con el tema (ej: 'cashier supermarket', 'worker factory', 'paying bills', 'gas station', 'family groceries'). PROHIBIDO usar metáforas o cosas abstractas (fuego, explosión, cohete, ola, lujo, yates). Sin nombres de personas."},
+            "fuentes": {"type": "array", "items": {"type": "string"},
+                        "description": "2-3 enlaces (URL) de las fuentes donde confirmaste los datos."},
             "scenes": {"type": "array", "items": {"type": "string"},
-                       "description": "14 escenas EN INGLÉS, en el orden del guion, para generar video con IA (una cada ~5 segundos). Cada una: 1-2 frases que describan UNA toma cinematográfica realista y concreta (lugar, acción, cámara), por ejemplo 'Close-up of a hand holding a grocery receipt in a supermarket aisle, camera slowly pushes in'. La escena 0 es el GANCHO: la más impactante y visual. Escenas de la vida diaria en Estados Unidos relacionadas con la noticia: casas, tiendas, gasolineras, facturas, billetes, calendarios, oficinas, calles. Personas de espaldas, de lejos o solo manos y objetos (evita caras en primer plano). Nada de texto ni números escritos en pantalla, ni logos, ni personas famosas, ni banderas o símbolos políticos, ni violencia."},
+                       "description": "14 escenas EN INGLÉS, en el orden del guion, para generar video con IA (una cada ~5 segundos). Cada una: 1-2 frases que describan UNA toma cinematográfica realista y concreta (lugar, acción, cámara), por ejemplo 'Close-up of a hand holding a grocery receipt in a supermarket aisle, camera slowly pushes in'. La escena 0 es el GANCHO: la más impactante y visual. Escenas de la vida diaria en Estados Unidos relacionadas con la noticia: casas, tiendas, gasolineras, facturas, billetes, calendarios, oficinas, calles. Personas de espaldas, de lejos o solo manos y objetos (evita caras en primer plano). Evita letreros, carteles, pantallas y papeles con texto legible (la IA los dibuja mal). Nada de texto ni números escritos en pantalla, ni logos, ni personas famosas, ni banderas o símbolos políticos, ni violencia."},
         },
         "required": ["headline_index", "hook_title", "script", "verdict", "verdict_reason", "video_title", "description", "hashtags", "broll_query", "broll_queries", "scenes"],
     },
@@ -99,6 +105,34 @@ def _extract_json(text: str) -> dict:
     if not m:
         raise ValueError("Claude no devolvió JSON")
     return json.loads(m.group(0))
+
+
+WEB_SEARCH = {"type": "web_search_20250305", "name": "web_search", "max_uses": 4}
+
+
+def _ask(client, lang, user, web=True):
+    """Pide el guion. Con web=True Claude puede buscar en internet para confirmar los datos;
+    si la búsqueda falla, vuelve a intentar sin ella."""
+    messages = [{"role": "user", "content": user + (
+        "\n\nPrimero confirma la noticia elegida con la búsqueda web (2 fuentes) y luego entrega el video."
+        if web else "\n\nUsa solo los hechos del titular.")}]
+    tools = [WEB_SEARCH, TOOL] if web else [TOOL]
+    try:
+        msg = None
+        for _ in range(4):  # las búsquedas largas pueden pausar el turno: continuar
+            msg = client.messages.create(model=config.CLAUDE_MODEL, max_tokens=12000,
+                                         system=SYSTEM[lang], tools=tools, messages=messages)
+            if msg.stop_reason != "pause_turn":
+                break
+            messages.append({"role": "assistant", "content": msg.content})
+        if web and not any(getattr(b, "type", "") == "tool_use" for b in msg.content):
+            raise RuntimeError(f"sin entrega (stop={msg.stop_reason})")
+        return msg
+    except Exception as e:
+        if not web:
+            raise
+        print(f"[writer] búsqueda web falló ({e}); escribo solo con el titular")
+        return _ask(client, lang, user, web=False)
 
 
 def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
@@ -113,13 +147,7 @@ def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
         f"Titulares de hoy:\n{listing}\n\nTemas recientes (no repetir):\n{recent}\n\n"
         "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
     )
-    msg = client.messages.create(
-        model=config.CLAUDE_MODEL,
-        max_tokens=12000,
-        system=SYSTEM[lang],
-        tools=[TOOL],
-        messages=[{"role": "user", "content": user}],
-    )
+    msg = _ask(client, lang, user, web=True)
     data = None
     for b in msg.content:
         if getattr(b, "type", "") == "tool_use":

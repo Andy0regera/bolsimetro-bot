@@ -72,9 +72,11 @@ def run():
     if config.REPLICATE_API_TOKEN and scenes:
         print(f"   Generando {len(scenes)} escenas con IA (gancho HD: {config.HOOK_HD})…")
         ai_clips, cost = aivideo.generate(scenes[:14], out / "ia", hook_hd=config.HOOK_HD)
+        ai_clips = aivideo.review(ai_clips, script)
+        music = config.ROOT / "assets" / "music" / f"{script['verdict']}.mp3"
         if len(ai_clips) >= 4:
             try:
-                video = build_video_cine(script, captions, audio, video_path, ai_clips)
+                video = build_video_cine(script, captions, audio, video_path, ai_clips, music)
                 mode = "ia+gancho HD" if config.HOOK_HD else "ia"
             except Exception as e:
                 print(f"[cine] falló, uso la versión de stock: {e}")
@@ -90,13 +92,14 @@ def run():
     tags = " ".join(script.get("hashtags", [])[:6])
     meter = brand["labels"][script["verdict"]]
     send_video(video, f"{script['video_title']}\n\n🟢🟡🔴 {meter}: {script.get('verdict_reason', '')}", video.with_suffix(".jpg"))
+    fuentes = script.get("fuentes") or []
     send_text(
         "📋 LISTO PARA COPIAR\n\n"
         f"TÍTULO:\n{script['video_title']}\n\n"
         f"DESCRIPCIÓN:\n{script.get('description', '')}\n\n"
         f"Fuente: {src.get('source', '')} — {src.get('title', '')}\n"
-        f"{brand['disclaimer']}\n\n"
-        f"{tags}"
+        + ("Verificado en:\n" + "\n".join(fuentes[:3]) + "\n" if fuentes else "")
+        + f"{brand['disclaimer']}\n\n{tags}"
     )
     if mode != "stock":
         send_text(f"🎬 Versión: escenas con IA ({mode}) · costo aprox ${cost:.2f}")

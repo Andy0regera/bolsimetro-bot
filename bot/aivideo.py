@@ -17,7 +17,7 @@ API = "https://api.replicate.com/v1"
 
 STYLE = (", cinematic photorealistic shot, natural soft light, shallow depth of field, "
          "slow smooth camera movement, 35mm film look, rich colors, vertical framing, "
-         "no text, no letters, no captions, no logos, no watermark")
+         "no text, no letters, no signs, no signage, no screens with text, no captions, no logos, no watermark")
 NEGATIVE = "text, letters, words, captions, subtitles, logo, watermark, distorted hands, deformed face, blurry, low quality"
 
 # precio aproximado por clip (para el aviso en Telegram)
@@ -109,3 +109,49 @@ def generate(scenes: list[str], out_dir: Path, hook_hd: bool = False) -> tuple[l
     cost = sum(c for _, _, c in results)
     print(f"[ia] {len(clips)}/{len(scenes)} escenas listas · costo aprox ${cost:.2f}")
     return clips, cost
+
+
+def review(clips: list[Path], script: dict) -> list[Path]:
+    """Claude mira un cuadro de cada escena y descarta las que tienen letras raras,
+    caras/manos deformes o nada que ver con la noticia. Si quedan muy pocas, no descarta."""
+    import base64
+    import re
+    import subprocess
+
+    import anthropic
+
+    if len(clips) < 5:
+        return clips
+    content = [{"type": "text", "text": (
+        f"Estas son {len(clips)} escenas (numeradas desde 0) generadas con IA para un video sobre: "
+        f"{script.get('hook_title', '')}.\n"
+        "Dime cuáles se ven MAL y hay que descartar: letreros o letras ilegibles/inventadas muy visibles, "
+        "caras o manos deformes, cuerpos raros, imagen borrosa o rota, o algo sin relación con el tema. "
+        "Responde SOLO con los números separados por coma, o NINGUNA si todas están bien.")}]
+    ok = []
+    for i, c in enumerate(clips):
+        jpg = c.with_suffix(".jpg")
+        try:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "2.5", "-i", str(c), "-frames:v", "1",
+                            "-vf", "scale=360:-2", str(jpg)], check=True)
+            content.append({"type": "text", "text": f"Escena {i}:"})
+            content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                        "data": base64.b64encode(jpg.read_bytes()).decode()}})
+            ok.append(i)
+        except Exception:
+            pass
+    try:
+        client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+        msg = client.messages.create(model=config.CLAUDE_MODEL, max_tokens=200,
+                                     messages=[{"role": "user", "content": content}])
+        text = "".join(getattr(b, "text", "") for b in msg.content)
+        bad = set() if "NINGUNA" in text.upper() else {int(x) for x in re.findall(r"\d+", text)}
+    except Exception as e:
+        print(f"[ia] revisión de escenas falló: {e}")
+        return clips
+    keep = [c for i, c in enumerate(clips) if i not in bad]
+    if len(keep) < 6:  # no dejar el video con muy pocas escenas
+        print(f"[ia] revisión marcó {sorted(bad)}, pero quedarían muy pocas: uso todas")
+        return clips
+    print(f"[ia] revisión: descarto {sorted(bad)} → quedan {len(keep)} escenas")
+    return keep
