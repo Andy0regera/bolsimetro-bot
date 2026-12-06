@@ -82,7 +82,8 @@ def _kling(prompt: str) -> str:
     }, timeout=1200)  # Kling a veces hace fila varios minutos
 
 
-def generate(scenes: list[str], out_dir: Path, hook_hd: bool = False) -> tuple[list[Path], float]:
+def generate(scenes: list[str], out_dir: Path, hook_hd: bool = False, indices: list[int] | None = None,
+             tag: str = "ai") -> tuple[list[Path], float]:
     """Genera un clip por escena (en paralelo). Devuelve (clips en orden, costo aproximado)."""
     if not config.REPLICATE_API_TOKEN or not scenes:
         return [], 0.0
@@ -90,11 +91,12 @@ def generate(scenes: list[str], out_dir: Path, hook_hd: bool = False) -> tuple[l
 
     def job(i_prompt):
         i, prompt = i_prompt
+        i = indices[i] if indices else i
         use_kling = hook_hd and i == 0
         for attempt in range(2):
             try:
                 url = _kling(prompt) if use_kling else _wan(prompt)
-                p = out_dir / f"ai{i:02d}.mp4"
+                p = out_dir / f"{tag}{i:02d}.mp4"
                 p.write_bytes(requests.get(url, timeout=180).content)
                 return i, p, PRICE["kling" if use_kling else "wan"]
             except Exception as e:
@@ -155,3 +157,23 @@ def review(clips: list[Path], script: dict) -> list[Path]:
         return clips
     print(f"[ia] revisión: descarto {sorted(bad)} → quedan {len(keep)} escenas")
     return keep
+
+
+def _idx(p: Path) -> int:
+    return int("".join(ch for ch in p.stem if ch.isdigit()) or 0)
+
+
+def generate_reviewed(scenes: list[str], out_dir: Path, script: dict, hook_hd: bool = False):
+    """Genera las escenas, descarta las malas y vuelve a generar UNA vez las descartadas
+    (con otra semilla salen distintas), para que el video no repita tantas escenas."""
+    clips, cost = generate(scenes, out_dir, hook_hd=hook_hd)
+    keep = review(clips, script)
+    kept_idx = {_idx(c) for c in keep}
+    redo = [i for i in range(len(scenes)) if i not in kept_idx]
+    if redo and len(keep) < len(scenes):
+        print(f"[ia] vuelvo a generar {len(redo)} escenas: {redo}")
+        extra, c2 = generate([scenes[i] for i in redo], out_dir, hook_hd=False, indices=redo, tag="re")
+        cost += c2
+        if extra:
+            keep = review(sorted(keep + extra, key=_idx), script)
+    return sorted(keep, key=_idx), cost

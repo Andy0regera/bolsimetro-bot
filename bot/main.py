@@ -71,8 +71,7 @@ def run():
     scenes = script.get("scenes") or []
     if config.REPLICATE_API_TOKEN and scenes:
         print(f"   Generando {len(scenes)} escenas con IA (gancho HD: {config.HOOK_HD})…")
-        ai_clips, cost = aivideo.generate(scenes[:14], out / "ia", hook_hd=config.HOOK_HD)
-        ai_clips = aivideo.review(ai_clips, script)
+        ai_clips, cost = aivideo.generate_reviewed(scenes[:16], out / "ia", script, hook_hd=config.HOOK_HD)
         music = config.ROOT / "assets" / "music" / f"{script['verdict']}.mp3"
         if len(ai_clips) >= 4:
             try:
