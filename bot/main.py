@@ -13,7 +13,7 @@ from .news import fetch_headlines
 from .render import build_video
 from .render_cine import build_video_cine
 from . import aivideo
-from .telegram import send_text, send_video
+from .telegram import send_buttons, send_text, send_video
 from . import voice
 from .voice import caption_chunks, synthesize
 from .writer import pick_clips, write_script
@@ -62,6 +62,35 @@ def _hashtags(script, brand) -> str:
         if t.lower() not in (x.lower() for x in tags):
             tags.append(t)
     return " ".join(tags[:8])
+
+
+def _package_for_publishing(video, script, brand, tags, fuentes):
+    """Deja el video y sus textos en output/final/ (GitHub lo guarda) y pregunta en Telegram si se publica."""
+    import json
+    import os
+    import shutil
+    final = config.OUTPUT / "final"
+    final.mkdir(parents=True, exist_ok=True)
+    shutil.copy(video, final / "video.mp4")
+    thumb = video.with_suffix(".jpg")
+    if thumb.exists():
+        shutil.copy(thumb, final / "thumb.jpg")
+    post = {
+        "lang": config.LANG,
+        "title": script["video_title"],
+        "description": script.get("description", ""),
+        "disclaimer": brand["disclaimer"],
+        "hashtags": tags,
+        "fuentes": fuentes,
+    }
+    (final / "post.json").write_text(json.dumps(post, ensure_ascii=False, indent=1))
+    run_id = os.getenv("GITHUB_RUN_ID")
+    if run_id and config.UPLOADPOST_API_KEY:
+        send_buttons(
+            "📤 ¿Publico este video en TikTok, Instagram y YouTube?\n"
+            "(Se publica en máximo 1 hora después de que toques el botón)",
+            [("✅ Publicar", f"pub:{run_id}"), ("❌ Descartar", f"skip:{run_id}")],
+        )
 
 
 def run():
@@ -128,6 +157,7 @@ def run():
         send_text(f"🎬 Versión: escenas con IA ({mode}) · costo aprox ${cost:.2f}")
     elif config.REPLICATE_API_TOKEN:
         send_text("⚠️ Las escenas con IA fallaron hoy; el video salió con clips de stock.")
+    _package_for_publishing(video, script, brand, tags, fuentes)
     save_history(hist, script.get("hook_title", src.get("title", "")))
     if voice.LAST_WARNING:
         send_text("⚠️ " + voice.LAST_WARNING)

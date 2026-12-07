@@ -45,3 +45,19 @@ def send_video(video: Path, caption: str, thumb: Path | None = None):
     finally:
         for fh in files.values():
             fh.close()
+
+
+def send_buttons(text: str, buttons: list[tuple[str, str]]):
+    """Mensaje con botones (texto, dato) en una fila."""
+    import json
+    kb = {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in buttons]]}
+    return _call("sendMessage", data={"chat_id": config.TELEGRAM_CHAT_ID, "text": text[:4000],
+                                      "reply_markup": json.dumps(kb)})
+
+
+def remove_buttons(chat_id, message_id):
+    try:
+        _call("editMessageReplyMarkup", data={"chat_id": chat_id, "message_id": message_id,
+                                               "reply_markup": '{"inline_keyboard": []}'})
+    except Exception as e:
+        print(f"[telegram] no pude quitar botones: {e}")

@@ -1,0 +1,136 @@
+"""Revisa si tocaste "✅ Publicar" en Telegram y, si es así, sube el video a TikTok, Instagram y YouTube
+con Upload-Post. Lo corre el workflow "Publicar" cada hora."""
+import json
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+import requests
+
+from . import config
+from .telegram import _call, remove_buttons, send_text
+
+UPLOAD_URL = "https://api.upload-post.com/api/upload"
+
+
+def _updates():
+    r = _call("getUpdates", data={"timeout": 0, "allowed_updates": json.dumps(["callback_query"])})
+    return r.get("result", [])
+
+
+def _ack(last_update_id):
+    """Marca los botones como ya leídos para no publicar dos veces."""
+    _call("getUpdates", data={"offset": last_update_id + 1, "timeout": 0})
+
+
+def _answer(cb_id, text):
+    try:
+        _call("answerCallbackQuery", data={"callback_query_id": cb_id, "text": text})
+    except Exception:
+        pass  # si pasó mucho rato desde el toque, Telegram ya no deja responder: no importa
+
+
+def _download(run_id: str, dest: Path) -> Path:
+    """Baja el video guardado por GitHub en esa corrida."""
+    subprocess.run(["gh", "run", "download", run_id, "-R", os.environ["GITHUB_REPOSITORY"], "-D", str(dest)],
+                   check=True, capture_output=True)
+    vids = list(dest.rglob("final/video.mp4")) or [p for p in dest.rglob("*.mp4") if p.name == "video.mp4"]
+    if not vids:
+        raise FileNotFoundError("no encontré el video final en esa corrida (¿es un video viejo?)")
+    return vids[0].parent
+
+
+def _upload(folder: Path, run_id: str) -> dict:
+    post = json.loads((folder / "post.json").read_text())
+    title = post["title"][:95]
+    tags = post.get("hashtags", "")
+    caption = f"{post['title']}\n\n{post.get('description', '')}\n\n{post.get('disclaimer', '')}\n\n{tags}".strip()
+    yt_desc = caption
+    if post.get("fuentes"):
+        yt_desc += "\n\nFuentes:\n" + "\n".join(post["fuentes"][:3])
+    data = [
+        ("user", config.UPLOADPOST_USER),
+        ("platform[]", "tiktok"), ("platform[]", "instagram"), ("platform[]", "youtube"),
+        ("title", title),
+        ("description", caption[:2000]),
+        # TikTok
+        ("tiktok_title", caption[:2200]),
+        ("privacy_level", "PUBLIC_TO_EVERYONE"),
+        ("post_mode", "DIRECT_POST"),
+        ("cover_timestamp", "1500"),
+        # Instagram
+        ("instagram_description", caption[:2200]),
+        ("media_type", "REELS"),
+        ("share_to_feed", "true"),
+        # YouTube
+        ("youtube_title", (title + " #Shorts")[:100]),
+        ("youtube_description", yt_desc[:4900]),
+        ("privacyStatus", "public"),
+        ("categoryId", "25"),
+        ("selfDeclaredMadeForKids", "false"),
+        ("containsSyntheticMedia", "true"),
+        # Etiqueta de contenido hecho con IA en todas las redes
+        ("is_ai_generated", "true"),
+        ("async_upload", "true"),
+        ("request_id", f"bolsimetro-{run_id}"),
+    ]
+    for t in tags.split()[:10]:
+        data.append(("tags[]", t.lstrip("#")))
+    with open(folder / "video.mp4", "rb") as fh:
+        r = requests.post(UPLOAD_URL, headers={"Authorization": f"Apikey {config.UPLOADPOST_API_KEY}",
+                                               "Idempotency-Key": f"bolsimetro-{run_id}"},
+                          data=data, files={"video": ("video.mp4", fh, "video/mp4")}, timeout=600)
+    try:
+        body = r.json()
+    except Exception:
+        body = {"raw": r.text[:500]}
+    if r.status_code >= 400 or body.get("success") is False:
+        raise RuntimeError(f"Upload-Post {r.status_code}: {json.dumps(body)[:400]}")
+    return body
+
+
+def run():
+    if not config.UPLOADPOST_API_KEY:
+        print("Falta UPLOADPOST_API_KEY: no hago nada.")
+        return
+    ups = _updates()
+    if not ups:
+        print("Sin botones nuevos.")
+        return
+    done = set()
+    for u in ups:
+        cb = u.get("callback_query")
+        if not cb:
+            continue
+        msg = cb.get("message", {})
+        if str(msg.get("chat", {}).get("id")) != str(config.TELEGRAM_CHAT_ID):
+            continue  # solo obedece a tu chat
+        action, _, run_id = (cb.get("data") or "").partition(":")
+        if not run_id or run_id in done:
+            continue
+        done.add(run_id)
+        remove_buttons(msg["chat"]["id"], msg["message_id"])
+        if action == "skip":
+            _answer(cb["id"], "Descartado")
+            send_text("❌ Listo, ese video NO se publica.")
+            continue
+        if action != "pub":
+            continue
+        _answer(cb["id"], "Publicando…")
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                folder = _download(run_id, Path(tmp))
+                body = _upload(folder, run_id)
+            warn = body.get("warnings") or []
+            send_text("✅ Video enviado a TikTok, Instagram y YouTube. En unos minutos aparece en tus cuentas."
+                      + (f"\n⚠️ Avisos: {warn}" if warn else ""))
+            print("publicado", json.dumps(body)[:500])
+        except Exception as e:
+            print("error publicando:", e)
+            send_text(f"⚠️ No pude publicar el video: {e}\nPuedes subirlo a mano esta vez.")
+    _ack(ups[-1]["update_id"])
+
+
+if __name__ == "__main__":
+    run()
