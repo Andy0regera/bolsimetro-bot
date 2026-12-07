@@ -9,7 +9,7 @@ from pathlib import Path
 import requests
 
 from . import config
-from .telegram import _call, remove_buttons, send_text
+from .telegram import _call, remove_buttons, send_buttons, send_text
 
 UPLOAD_URL = "https://api.upload-post.com/api/upload"
 
@@ -109,6 +109,10 @@ def run():
         print("Falta UPLOADPOST_API_KEY: no hago nada.")
         return
     manual = os.getenv("PUBLISH_RUN_ID", "").strip()
+    if manual.lower() == "prueba":  # prueba de botones sin publicar nada
+        send_buttons("🧪 Prueba del bot nuevo: toca el botón de abajo.", [("👍 Probar botón", "skip:prueba")])
+        print("Mensaje de prueba enviado.")
+        return
     if manual:  # publicar a mano una corrida concreta (botón "Run workflow" con el número)
         print("Publicación manual de la corrida", manual)
         publish_run(manual)
@@ -136,6 +140,10 @@ def run():
             continue
         done.add(run_id)
         remove_buttons(msg["chat"]["id"], msg["message_id"])
+        if action == "skip" and run_id == "prueba":
+            _answer(cb["id"], "¡Funciona!")
+            send_text("✅ ¡El botón funciona! El bot nuevo recibe tus toques correctamente.")
+            continue
         if action == "skip":
             _answer(cb["id"], "Descartado")
             send_text("❌ Listo, ese video NO se publica.")
