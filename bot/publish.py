@@ -90,9 +90,28 @@ def _upload(folder: Path, run_id: str) -> dict:
     return body
 
 
+def publish_run(run_id: str):
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = _download(run_id, Path(tmp))
+            body = _upload(folder, run_id)
+        warn = body.get("warnings") or []
+        send_text("✅ Video enviado a TikTok, Instagram y YouTube. En unos minutos aparece en tus cuentas."
+                  + (f"\n⚠️ Avisos: {warn}" if warn else ""))
+        print("publicado", json.dumps(body)[:500])
+    except Exception as e:
+        print("error publicando:", e)
+        send_text(f"⚠️ No pude publicar el video: {e}\nPuedes subirlo a mano esta vez.")
+
+
 def run():
     if not config.UPLOADPOST_API_KEY:
         print("Falta UPLOADPOST_API_KEY: no hago nada.")
+        return
+    manual = os.getenv("PUBLISH_RUN_ID", "").strip()
+    if manual:  # publicar a mano una corrida concreta (botón "Run workflow" con el número)
+        print("Publicación manual de la corrida", manual)
+        publish_run(manual)
         return
     try:
         info = _call("getWebhookInfo", data={}).get("result", {})
@@ -124,17 +143,7 @@ def run():
         if action != "pub":
             continue
         _answer(cb["id"], "Publicando…")
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                folder = _download(run_id, Path(tmp))
-                body = _upload(folder, run_id)
-            warn = body.get("warnings") or []
-            send_text("✅ Video enviado a TikTok, Instagram y YouTube. En unos minutos aparece en tus cuentas."
-                      + (f"\n⚠️ Avisos: {warn}" if warn else ""))
-            print("publicado", json.dumps(body)[:500])
-        except Exception as e:
-            print("error publicando:", e)
-            send_text(f"⚠️ No pude publicar el video: {e}\nPuedes subirlo a mano esta vez.")
+        publish_run(run_id)
     _ack(ups[-1]["update_id"])
 
 
