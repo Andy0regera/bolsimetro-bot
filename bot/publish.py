@@ -94,7 +94,13 @@ def run():
     if not config.UPLOADPOST_API_KEY:
         print("Falta UPLOADPOST_API_KEY: no hago nada.")
         return
+    try:
+        info = _call("getWebhookInfo", data={}).get("result", {})
+        print(f"[debug] webhook='{info.get('url', '')}' pendientes={info.get('pending_update_count')}")
+    except Exception as e:
+        print("[debug] getWebhookInfo falló:", e)
     ups = _updates()
+    print(f"[debug] updates recibidos: {len(ups)}")
     if not ups:
         print("Sin botones nuevos.")
         return
