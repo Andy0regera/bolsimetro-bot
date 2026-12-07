@@ -20,7 +20,7 @@ PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "").strip()
 PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()  # clips de stock (respaldo)
 REPLICATE_API_TOKEN = os.getenv("REPLICATE_API_TOKEN", "").strip()  # escenas con IA
 UPLOADPOST_API_KEY = os.getenv("UPLOADPOST_API_KEY", "").strip()    # publicar en TikTok/IG/YouTube
-UPLOADPOST_USER = os.getenv("UPLOADPOST_USER", "bolsimetro").strip()  # nombre del perfil en Upload-Post
+UPLOADPOST_USER = os.getenv("UPLOADPOST_USER", "default").strip()  # nombre del perfil en Upload-Post
 
 # Gancho en alta calidad (Kling) para la primera escena: "si" o "no"
 HOOK_HD = os.getenv("HOOK_HD", "no").strip().lower() in ("si", "sí", "yes", "true", "1")
