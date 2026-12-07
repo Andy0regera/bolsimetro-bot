@@ -1,0 +1,33 @@
+name: Publicar
+
+on:
+  schedule:
+    - cron: "5 12-23,0-4 * * *"   # cada hora, de 7 a.m. a 11 p.m. de Nueva York
+  workflow_dispatch:             # botón para revisar ya mismo
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar librerías
+        run: pip install -q requests
+
+      - name: Revisar Telegram y publicar si aprobaste
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_USER: ${{ vars.UPLOADPOST_USER || 'bolsimetro' }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m bot.publish

@@ -43,6 +43,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
           HOOK_HD: ${{ github.event.inputs.gancho_hd || 'no' }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
         run: python -m bot.main
 
       - name: Guardar historial de temas (para no repetir)
@@ -59,6 +60,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: video-${{ github.run_number }}
-          path: output/**/*.mp4
+          path: output/final/
           retention-days: 14
           if-no-files-found: ignore
