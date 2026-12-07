@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "5 12-23,0-4 * * *"   # cada hora, de 7 a.m. a 11 p.m. de Nueva York
   workflow_dispatch:             # botón para revisar ya mismo
+    inputs:
+      run_id:
+        description: "(opcional) número de corrida del video a publicar directo"
+        default: ""
 
 permissions:
   actions: read
@@ -30,4 +34,5 @@ jobs:
           UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
           UPLOADPOST_USER: ${{ vars.UPLOADPOST_USER || 'default' }}
           GH_TOKEN: ${{ github.token }}
+          PUBLISH_RUN_ID: ${{ github.event.inputs.run_id || '' }}
         run: python -m bot.publish
