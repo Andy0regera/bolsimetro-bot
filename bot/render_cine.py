@@ -22,15 +22,21 @@ def build_background(clips: list[Path], total: float, out: Path) -> Path:
     n = int(total // SHOT) + 1
     parts = []
     for k in range(n):
-        clip = clips[(k // 2) % len(clips)]
+        rep = (k // 2) // len(clips)       # 0 = primera vez que sale la escena, 1+ = repetida
+        idx = (k // 2) % len(clips)
+        if rep % 2 == 1:                   # si hay que repetir, en orden inverso y en espejo
+            idx = len(clips) - 1 - idx
+        clip = clips[idx]
         half = k % 2
-        start = half * SHOT
+        start = half * SHOT + (0.7 if rep else 0)
         frames = int(SHOT * FPS)
+        base = 1.0 if not rep else 1.2     # las repetidas van más cerca para que se vean distintas
         if half == 0:   # acercamiento lento al centro
-            z = f"zoompan=z='1.0+0.10*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+            z = f"zoompan=z='{base}+0.10*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
         else:           # empieza cerca y se desliza a un lado
-            z = f"zoompan=z='1.12':x='(iw-iw/zoom)*on/{frames}':y='ih/2-(ih/zoom/2)'"
-        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
+            z = f"zoompan=z='{base + 0.12}':x='(iw-iw/zoom)*on/{frames}':y='ih/2-(ih/zoom/2)'"
+        flip = "hflip," if rep % 2 == 1 else ""
+        vf = (f"{flip}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
               f"unsharp=5:5:0.6,{z}:d=1:s={W}x{H}:fps={FPS},setsar=1,format=yuv420p,setpts=N/{FPS}/TB")
         p = work / f"t{k:03d}.mp4"
         cmd = ["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-ss", f"{start:.2f}", "-i", str(clip),

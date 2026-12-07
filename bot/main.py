@@ -40,6 +40,30 @@ def check_config():
         sys.exit("Faltan estos Secrets en GitHub: " + ", ".join(missing))
 
 
+BASE_TAGS = {
+    "es": ["#finanzaspersonales", "#dinero", "#noticias", "#bolsimetro", "#economia", "#ahorro"],
+    "en": ["#personalfinance", "#money", "#news", "#walletmeter", "#economy", "#savings"],
+}
+
+
+def _hashtags(script, brand) -> str:
+    """Siempre devuelve 6-8 hashtags con '#', aunque Claude los mande sin '#' o vacíos."""
+    raw = script.get("hashtags") or []
+    if isinstance(raw, str):
+        raw = raw.replace(",", " ").split()
+    tags = []
+    for t in raw:
+        t = "#" + "".join(ch for ch in str(t).strip().lstrip("#") if ch.isalnum() or ch == "_")
+        if len(t) > 2 and t.lower() not in (x.lower() for x in tags):
+            tags.append(t)
+    for t in BASE_TAGS.get(config.LANG, BASE_TAGS["es"]):
+        if len(tags) >= 8:
+            break
+        if t.lower() not in (x.lower() for x in tags):
+            tags.append(t)
+    return " ".join(tags[:8])
+
+
 def run():
     check_config()
     brand = config.BRAND[config.LANG]
@@ -88,7 +112,7 @@ def run():
 
     print("5/5 Enviando a Telegram…")
     src = script["source_headline"]
-    tags = " ".join(script.get("hashtags", [])[:6])
+    tags = _hashtags(script, brand)
     meter = brand["labels"][script["verdict"]]
     send_video(video, f"{script['video_title']}\n\n🟢🟡🔴 {meter}: {script.get('verdict_reason', '')}", video.with_suffix(".jpg"))
     fuentes = script.get("fuentes") or []
