@@ -2,7 +2,7 @@ name: Publicar
 
 on:
   schedule:
-    - cron: "5 12-23,0-4 * * *"   # cada hora, de 7 a.m. a 11 p.m. de Nueva York
+    - cron: "5,35 12-23,0-4 * * *"   # cada 30 min, de 7 a.m. a 11 p.m. de Nueva York
   workflow_dispatch:             # botón para revisar ya mismo
     inputs:
       run_id:
