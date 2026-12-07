@@ -28,6 +28,6 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
-          UPLOADPOST_USER: ${{ vars.UPLOADPOST_USER || 'bolsimetro' }}
+          UPLOADPOST_USER: ${{ vars.UPLOADPOST_USER || 'default' }}
           GH_TOKEN: ${{ github.token }}
         run: python -m bot.publish
