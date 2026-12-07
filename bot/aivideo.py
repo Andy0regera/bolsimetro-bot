@@ -113,7 +113,7 @@ def generate(scenes: list[str], out_dir: Path, hook_hd: bool = False, indices: l
     return clips, cost
 
 
-def review(clips: list[Path], script: dict) -> list[Path]:
+def review(clips: list[Path], script: dict, max_bad: int = 3, min_clips: int = 5) -> list[Path]:
     """Claude mira un cuadro de cada escena y descarta las que tienen letras raras,
     caras/manos deformes o nada que ver con la noticia. Si quedan muy pocas, no descarta."""
     import base64
@@ -122,14 +122,17 @@ def review(clips: list[Path], script: dict) -> list[Path]:
 
     import anthropic
 
-    if len(clips) < 5:
+    if len(clips) < min_clips:
         return clips
     content = [{"type": "text", "text": (
         f"Estas son {len(clips)} escenas (numeradas desde 0) generadas con IA para un video sobre: "
         f"{script.get('hook_title', '')}.\n"
-        "Dime cuáles se ven MAL y hay que descartar: letreros o letras ilegibles/inventadas muy visibles, "
-        "caras o manos deformes, cuerpos raros, imagen borrosa o rota, o algo sin relación con el tema. "
-        "Responde SOLO con los números separados por coma, o NINGUNA si todas están bien.")}]
+        "Sé TOLERANTE: el video se ve en un celular y pasa rápido. Descarta SOLO las que tengan un defecto "
+        "que cualquiera notaría a simple vista: letras inventadas grandes y protagonistas, caras o manos "
+        "claramente deformes, imagen rota/borrosa, o algo que no tiene nada que ver con el tema. "
+        "Detalles pequeños o texto chiquito en el fondo NO son motivo para descartar. "
+        f"Máximo {max_bad}. Responde SOLO con los números (de la peor a la menos mala) separados por coma, "
+        "o NINGUNA si todas sirven.")}]
     ok = []
     for i, c in enumerate(clips):
         jpg = c.with_suffix(".jpg")
@@ -147,12 +150,13 @@ def review(clips: list[Path], script: dict) -> list[Path]:
         msg = client.messages.create(model=config.CLAUDE_MODEL, max_tokens=200,
                                      messages=[{"role": "user", "content": content}])
         text = "".join(getattr(b, "text", "") for b in msg.content)
-        bad = set() if "NINGUNA" in text.upper() else {int(x) for x in re.findall(r"\d+", text)}
+        nums = [] if "NINGUNA" in text.upper() else [int(x) for x in re.findall(r"\d+", text)]
+        bad = set([n for n in nums if 0 <= n < len(clips)][:max_bad])
     except Exception as e:
         print(f"[ia] revisión de escenas falló: {e}")
         return clips
     keep = [c for i, c in enumerate(clips) if i not in bad]
-    if len(keep) < 6:  # no dejar el video con muy pocas escenas
+    if min_clips > 1 and len(keep) < 6:  # no dejar el video con muy pocas escenas
         print(f"[ia] revisión marcó {sorted(bad)}, pero quedarían muy pocas: uso todas")
         return clips
     print(f"[ia] revisión: descarto {sorted(bad)} → quedan {len(keep)} escenas")
@@ -174,6 +178,7 @@ def generate_reviewed(scenes: list[str], out_dir: Path, script: dict, hook_hd: b
         print(f"[ia] vuelvo a generar {len(redo)} escenas: {redo}")
         extra, c2 = generate([scenes[i] for i in redo], out_dir, hook_hd=False, indices=redo, tag="re")
         cost += c2
-        if extra:
-            keep = review(sorted(keep + extra, key=_idx), script)
+        if extra:  # solo se revisan las nuevas; las que ya pasaron se quedan
+            extra = review(extra, script, max_bad=len(extra), min_clips=1)
+            keep = keep + extra
     return sorted(keep, key=_idx), cost
