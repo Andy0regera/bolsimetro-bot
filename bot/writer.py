@@ -146,7 +146,7 @@ def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
     recent = "\n".join(f"- {t}" for t in recent_topics[-15:]) or "- (ninguno)"
     user = (
         f"Titulares de hoy:\n{listing}\n\nTemas recientes (no repetir):\n{recent}\n\n"
-        "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
+        "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. PRIORIDAD: prefiere noticias que le QUITAN, le DAN o le COBRAN dinero directamente a la persona (Seguro Social, IRS e impuestos, multas, reembolsos, cheques y beneficios, cupones SNAP, Medicare/Medicaid, renta, facturas, cobros y comisiones, tarjetas de crédito, remesas, estafas, fechas límite). Estas son las que más ven nuestros seguidores. Elige noticias de economía general (Reserva Federal, tasas, inflación, informes de empleo) SOLO si es algo muy grande del día o si no hay ninguna de impacto directo. En esos casos, el gancho debe explicar el efecto directo en el bolsillo (ej: lo que pasa con tu tarjeta), no el dato económico. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
     )
     msg = _ask(client, lang, user, web=True)
     data = None

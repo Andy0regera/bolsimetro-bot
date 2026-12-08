@@ -5,16 +5,22 @@ import feedparser
 
 QUERIES = {
     "es": [
-        "inflación OR precios OR gasolina OR alquiler",
-        "Reserva Federal OR tasas de interés OR hipotecas",
-        "dólar OR remesas OR empleo OR salario mínimo",
-        "tarjetas de crédito OR seguro social OR impuestos IRS",
+        "seguro social OR SSI OR medicare OR medicaid",
+        "IRS OR impuestos OR reembolso OR multa OR crédito tributario",
+        "cupones de alimentos OR SNAP OR cheque de estímulo OR beneficios",
+        "renta OR alquiler OR desalojo OR vivienda OR facturas luz",
+        "remesas OR tarjetas de crédito OR deudas OR cobros OR estafa",
+        "salario mínimo OR empleo OR despidos OR gasolina OR precios",
+        "Reserva Federal OR tasas de interés OR inflación",
     ],
     "en": [
-        "inflation OR prices OR gas prices OR rent",
-        "Federal Reserve OR interest rates OR mortgage rates",
-        "jobs report OR minimum wage OR paychecks",
-        "credit cards OR social security OR IRS taxes",
+        "social security OR SSI OR medicare OR medicaid",
+        "IRS OR tax refund OR tax penalty OR tax credit",
+        "SNAP OR food stamps OR stimulus check OR benefits",
+        "rent OR eviction OR housing OR utility bills",
+        "credit cards OR debt OR fees OR scam",
+        "minimum wage OR layoffs OR gas prices OR prices",
+        "Federal Reserve OR interest rates OR inflation",
     ],
 }
 
@@ -24,7 +30,7 @@ LOCALE = {
 }
 
 
-def fetch_headlines(lang: str, per_query: int = 8) -> list[dict]:
+def fetch_headlines(lang: str, per_query: int = 6) -> list[dict]:
     seen, items = set(), []
     for q in QUERIES[lang]:
         url = (
