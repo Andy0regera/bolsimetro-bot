@@ -14,11 +14,12 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
 
@@ -63,3 +64,14 @@ jobs:
           path: output/final/
           retention-days: 14
           if-no-files-found: ignore
+
+      - name: Esperar tu toque en Telegram y publicar al instante
+        if: success()
+        timeout-minutes: 320
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_USER: ${{ vars.UPLOADPOST_USER || 'default' }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m bot.publish --esperar 300
