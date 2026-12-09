@@ -88,7 +88,7 @@ def _package_for_publishing(video, script, brand, tags, fuentes):
     if run_id and config.UPLOADPOST_API_KEY:
         send_buttons(
             "📤 ¿Publico este video en TikTok, Instagram y YouTube?\n"
-            "(Se publica en máximo 30 minutos después de que toques el botón)",
+            "(Si lo tocas antes del mediodía se publica al instante)",
             [("✅ Publicar", f"pub:{run_id}"), ("❌ Descartar", f"skip:{run_id}")],
         )
 
