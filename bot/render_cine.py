@@ -61,7 +61,7 @@ def _stroke_text(d, xy, text, font, fill, stroke=6, anchor="lm"):
 
 
 class Cine:
-    def __init__(self, hook_title):
+    def __init__(self, hook_title, fuente=""):
         self.brand = config.BRAND[config.LANG]
         self.hook_title = hook_title
         base = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
@@ -89,6 +89,15 @@ class Cine:
         x1 = W - PAD
         d.rounded_rectangle([s(x1 - tw - 44), s(PAD + 11), s(x1), s(PAD + 59)], radius=s(12), fill=C["tag"])
         d.text((s(x1 - tw / 2 - 22), s(PAD + 35)), self.brand["tag"], font=tag_font, fill=(255, 255, 255), anchor="mm")
+        # Fuente verificada (da confianza y nos separa de las cuentas falsas de "noticias")
+        fuente = (fuente or "").strip()[:28]
+        if fuente:
+            label = ("Fuente: " if config.LANG == "es" else "Source: ") + fuente
+            sf = f(FONT_BOLD, 30)
+            fw = d.textlength("✓ " + label, font=sf) / SS
+            y = PAD + 92
+            d.rounded_rectangle([s(PAD), s(y), s(PAD + fw + 36), s(y + 50)], radius=s(25), fill=(11, 22, 38, 200))
+            d.text((s(PAD + 18), s(y + 25)), "✓ " + label, font=sf, fill=(120, 220, 140), anchor="lm")
         self.base = base
 
     def _hook(self, d):
@@ -186,7 +195,7 @@ def build_video_cine(script: dict, captions: list[dict], audio: Path, out_mp4: P
     for old in work.glob("*.png"):
         old.unlink()
     brand = config.BRAND[config.LANG]
-    lay = Cine(script["hook_title"])
+    lay = Cine(script["hook_title"], script.get("fuente_corta", ""))
     reason = script.get("verdict_reason", "")
     narr = audio_duration(audio)
     reveal_hold = 3.4

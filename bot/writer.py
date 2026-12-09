@@ -29,8 +29,14 @@ Reglas:
 - Incluye DOS frases cortas de re-enganche para que la gente no se vaya: una después del "qué pasó" y otra antes de "qué puedes hacer" (ej: "Pero espera, que lo peor viene ahora.", "Y aquí está lo que casi nadie sabe.").
 - Cuéntalo como un MINI CHISME CON HISTORIA: en el "por qué te importa", usa un personaje inventado y cotidiano, presentado claramente como ejemplo ("Imagina a Carlos, que maneja Uber en Queens…", "Piensa en doña Rosa, que paga renta en el Bronx…"), con UNA o DOS frases cortas de diálogo entre comillas (lo que dice el personaje, su casero, su jefe o el banco). Ej: Y el casero le dice: "Este mes sube la renta."
 - El personaje es solo un ejemplo: nunca lo presentes como una persona real de la noticia. Cambia de nombre y de situación en cada video.
-- Estructura: gancho (1 frase) → qué pasó (2-3 frases) → re-enganche → la mini historia del personaje que muestra cómo le pega en la vida real (3-4 frases con diálogo) → re-enganche → qué puedes hacer (2-3 frases) → cierre.
+- Estructura: gancho (1 frase) → qué pasó (2-3 frases) → re-enganche → la mini historia del personaje que muestra cómo le pega en la vida real (3-4 frases con diálogo) → re-enganche → qué puedes hacer (2-3 frases) → frase que retoma el gancho → frase para compartir → cierre.
 - Termina con: "Y el Bolsímetro dice:" (sin decir el veredicto en voz; el video lo muestra).
+- REGLAS DE ALCANCE (muy importantes):
+  1) El GANCHO (primera frase) le habla DIRECTO a quien le afecta y trae una CIFRA o FECHA concreta. Ej: "Si cobras Seguro Social, ojo: te pueden quitar hasta la mitad de tu cheque." o "Si debes en tu tarjeta, desde enero vas a pagar cuarenta dólares más." Puede llevar el tono de chisme ("Ojo", "Nadie te lo está diciendo"), pero la persona debe pensar en 2 segundos: "esto es para mí".
+  2) Di la PALABRA CLAVE del tema (ej: "Seguro Social", "IRS", "reembolso de impuestos", "tarjeta de crédito", "renta") en la primera frase, tal como la gente la buscaría en TikTok.
+  3) Justo antes del cierre, una frase corta para COMPARTIR que nombre a quién mandárselo. Ej: "Mándale este video a alguien que cobra Seguro Social." o "Compártelo con quien todavía no ha declarado sus impuestos."
+  4) La frase anterior a la de compartir RESPONDE o retoma el gancho del inicio (cierra el círculo), para que dé ganas de volver a verlo.
+  5) Cada video deja algo ÚTIL y concreto (una fecha, a quién le aplica, qué revisar), para que la gente lo guarde.
 - No repitas temas recientes de la lista que te doy.""",
     "en": """You write scripts for "WalletMeter", a short-video channel (TikTok, YouTube Shorts, Reels) for working families in the United States.
 Each video takes ONE money headline of the day and explains, in plain, friendly language, how it affects people's wallets.
@@ -54,8 +60,14 @@ Rules:
 - Include TWO short re-engagement lines so people keep watching: one after "what happened" and one before "what you can do" (e.g. "But wait, the worst part is coming.", "And here's what almost nobody knows.").
 - Tell it like a MINI STORY: in the "why it matters" part, use a made-up everyday character clearly framed as an example ("Picture Mike, who drives for Uber in Queens…"), with ONE or TWO short lines of dialogue in quotes (what the character, their landlord, boss or bank says). E.g. And his landlord says: "Rent's going up this month."
 - The character is only an example: never present them as a real person from the news. Use a different name and situation each video.
-- Structure: hook (1 sentence) → what happened (2-3 sentences) → re-engagement line → the character's mini story showing the real-life hit (3-4 sentences with dialogue) → re-engagement line → what you can do (2-3 sentences) → close.
+- Structure: hook (1 sentence) → what happened (2-3 sentences) → re-engagement line → the character's mini story showing the real-life hit (3-4 sentences with dialogue) → re-engagement line → what you can do (2-3 sentences) → line that echoes the hook → share line → close.
 - End with: "And the WalletMeter says:" (do not say the verdict aloud; the video shows it).
+- REACH RULES (very important):
+  1) The HOOK (first sentence) speaks DIRECTLY to who is affected and includes a concrete NUMBER or DATE. E.g. "If you get Social Security, heads up: they can take up to half your check."
+  2) Say the topic KEYWORD (e.g. "Social Security", "IRS", "tax refund", "credit card", "rent") in the first sentence, the way people search for it.
+  3) Right before the close, a short SHARE line naming who to send it to. E.g. "Send this to someone who gets Social Security."
+  4) The sentence before the share line answers or echoes the opening hook (closes the loop) so people want to rewatch.
+  5) Every video leaves something USEFUL and concrete (a date, who it applies to, what to check) so people save it.
 - Do not repeat recent topics from the list provided.""",
 }
 
@@ -85,9 +97,11 @@ TOOL = {
             "verdict": {"type": "string", "enum": ["golpea", "neutral", "ayuda"]},
             "verdict_reason": {"type": "string", "description": "Una frase corta que explica el veredicto"},
             "video_title": {"type": "string", "description": "Título para YouTube/TikTok, máx 90 caracteres, con #shorts"},
-            "description": {"type": "string", "description": "2-3 frases para la descripción"},
+            "description": {"type": "string", "description": "2-3 frases para la descripción. La PRIMERA frase empieza con la palabra clave del tema tal como la gente la busca (ej: 'Seguro Social 2027: ...'). Termina invitando a comentar con una pregunta corta (ej: '¿A ti te golpea o te ayuda? Comenta 🔴 o 🟢')."},
             "hashtags": {"type": "array", "items": {"type": "string"},
-                         "description": "5-6 hashtags, cada uno empieza con # y sin espacios (ej: #impuestos)."},
+                         "description": "4 hashtags ESPECÍFICOS del tema que la gente busca (ej: #segurosocial #cheques #jubilados #ssa), cada uno con # y sin espacios. Nada genérico como #viral o #fyp."},
+            "palabra_clave": {"type": "string", "description": "La palabra clave del tema, 1-3 palabras, como se busca (ej: 'Seguro Social', 'reembolso IRS')."},
+            "fuente_corta": {"type": "string", "description": "La fuente principal más confiable, corta, para mostrar en pantalla. Prefiere sitios oficiales (ej: 'SSA.gov', 'IRS.gov', 'Reserva Federal', 'BLS.gov') o un medio conocido (ej: 'Reuters', 'AP'). Máx 25 caracteres."},
             "broll_query": {"type": "string", "description": "2-4 palabras en inglés para buscar un clip de fondo"},
             "broll_queries": {"type": "array", "items": {"type": "string"},
                               "description": "3 a 5 búsquedas EN INGLÉS de 1-3 palabras, una por cada parte del guion, para clips de fondo que cambien de escena (ej: 'grocery store', 'paycheck money', 'family budget'). Escenas LITERALES y cotidianas que muestren personas o lugares reales relacionados con el tema (ej: 'cashier supermarket', 'worker factory', 'paying bills', 'gas station', 'family groceries'). PROHIBIDO usar metáforas o cosas abstractas (fuego, explosión, cohete, ola, lujo, yates). Sin nombres de personas."},
@@ -96,7 +110,7 @@ TOOL = {
             "scenes": {"type": "array", "items": {"type": "string"},
                        "description": "16 escenas EN INGLÉS, en el orden del guion, para generar video con IA (una cada ~5 segundos). Cada una: 1-2 frases que describan UNA toma cinematográfica realista y concreta (lugar, acción, cámara), por ejemplo 'Close-up of a hand holding a grocery receipt in a supermarket aisle, camera slowly pushes in'. La escena 0 es el GANCHO: la más impactante y visual. Escenas de la vida diaria en Estados Unidos relacionadas con la noticia: casas, tiendas, gasolineras, facturas, billetes, calendarios, oficinas, calles. Personas de espaldas, de lejos o solo manos y objetos (evita caras en primer plano). Evita letreros, carteles, pantallas y papeles con texto legible (la IA los dibuja mal). Nada de texto ni números escritos en pantalla, ni logos, ni personas famosas, ni banderas o símbolos políticos, ni violencia."},
         },
-        "required": ["headline_index", "hook_title", "script", "verdict", "verdict_reason", "video_title", "description", "hashtags", "broll_query", "broll_queries", "scenes"],
+        "required": ["headline_index", "hook_title", "script", "fuente_corta", "palabra_clave", "verdict", "verdict_reason", "video_title", "description", "hashtags", "broll_query", "broll_queries", "scenes"],
     },
 }
 

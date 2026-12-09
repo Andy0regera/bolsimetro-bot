@@ -47,7 +47,7 @@ BASE_TAGS = {
 
 
 def _hashtags(script, brand) -> str:
-    """Siempre devuelve 6-8 hashtags con '#', aunque Claude los mande sin '#' o vacíos."""
+    """Devuelve 5-6 hashtags con '#' (4 del tema + la marca), aunque Claude los mande sin '#' o vacíos."""
     raw = script.get("hashtags") or []
     if isinstance(raw, str):
         raw = raw.replace(",", " ").split()
@@ -56,12 +56,15 @@ def _hashtags(script, brand) -> str:
         t = "#" + "".join(ch for ch in str(t).strip().lstrip("#") if ch.isalnum() or ch == "_")
         if len(t) > 2 and t.lower() not in (x.lower() for x in tags):
             tags.append(t)
-    for t in BASE_TAGS.get(config.LANG, BASE_TAGS["es"]):
-        if len(tags) >= 8:
+    tags = tags[:4]  # pocos y específicos: ayudan más a la búsqueda que muchos genéricos
+    base = BASE_TAGS.get(config.LANG, BASE_TAGS["es"])
+    brand_tag = base[3]  # #bolsimetro / #walletmeter
+    for t in [brand_tag] + base:
+        if len(tags) >= 5 and brand_tag.lower() in (x.lower() for x in tags):
             break
         if t.lower() not in (x.lower() for x in tags):
             tags.append(t)
-    return " ".join(tags[:8])
+    return " ".join(tags[:6])
 
 
 def _package_for_publishing(video, script, brand, tags, fuentes):
