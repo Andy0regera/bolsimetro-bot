@@ -19,7 +19,7 @@ Reglas:
 - Guion hablado de 180 a 200 palabras (el video DEBE pasar de 1 minuto para que TikTok lo monetice).
 - Tono CONVERSACIONAL de latino en Estados Unidos, como un amigo que te cuenta algo importante: relajado, con energía, sin sonar a noticiero ni a lectura.
 - Usa muletillas naturales del habla latina para enlazar ideas: "Mira,", "Fíjate,", "O sea,", "La cosa es esta:", "Y aquí viene lo bueno:", "Ojo con esto:".
-- El GANCHO inicial debe abrir una curiosidad tipo chisme: "¿Sabías que…?", "Nadie te está contando esto:", "Te tengo un chisme de dinero que te va a molestar:", seguido del dato más sorprendente del titular.
+- El GANCHO inicial abre una curiosidad. Usa el TIPO DE GANCHO que te doy en el mensaje y no repitas siempre la misma frase ("¿Sabías que…?" solo de vez en cuando). Después va el dato más sorprendente del titular.
 - Además del gancho, máximo UNA pregunta corta y natural ("¿Y sabes qué?", "¿Te suena?"). Nunca preguntas largas ni formales.
 - Energía ALTA, como quien cuenta algo urgente y emocionante, nunca calmado ni de relajación. Puedes usar signos de exclamación en frases clave (¡Ojo!, ¡Y eso no es todo!).
 - No uses puntos suspensivos (…) ni punto y coma (;). Crea las pausas con puntos y comas. Frases cortas, una idea por frase.
@@ -27,9 +27,11 @@ Reglas:
 - Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien.
 - Los consejos de "qué puedes hacer" deben servirle a CUALQUIER persona que vea el video, viva donde viva (no solo a quienes viven en la ciudad de la noticia). No le pidas a la gente que vote de una forma u otra.
 - Incluye DOS frases cortas de re-enganche para que la gente no se vaya: una después del "qué pasó" y otra antes de "qué puedes hacer" (ej: "Pero espera, que lo peor viene ahora.", "Y aquí está lo que casi nadie sabe.").
-- Cuéntalo como un MINI CHISME CON HISTORIA: en el "por qué te importa", usa un personaje inventado y cotidiano, presentado claramente como ejemplo ("Imagina a Carlos, que maneja Uber en Queens…", "Piensa en doña Rosa, que paga renta en el Bronx…"), con UNA o DOS frases cortas de diálogo entre comillas (lo que dice el personaje, su casero, su jefe o el banco). Ej: Y el casero le dice: "Este mes sube la renta."
+- Cuando el FORMATO DEL DÍA lleve personaje, cuéntalo como un MINI CHISME CON HISTORIA: usa un personaje inventado y cotidiano, presentado claramente como ejemplo ("Imagina a Carlos, que maneja Uber en Queens…", "Piensa en doña Rosa, que paga renta en el Bronx…"), con UNA o DOS frases cortas de diálogo entre comillas (lo que dice el personaje, su casero, su jefe o el banco). Ej: Y el casero le dice: "Este mes sube la renta."
 - El personaje es solo un ejemplo: nunca lo presentes como una persona real de la noticia. Cambia de nombre y de situación en cada video.
-- Estructura: gancho (1 frase) → qué pasó (2-3 frases) → re-enganche → la mini historia del personaje que muestra cómo le pega en la vida real (3-4 frases con diálogo) → re-enganche → qué puedes hacer (2-3 frases) → frase que retoma el gancho → frase para compartir → cierre.
+- Estructura: sigue el FORMATO DEL DÍA que te doy en el mensaje. Cambiar de formato cada día es obligatorio: YouTube no paga videos que se ven todos iguales o hechos con plantilla.
+- Todo video, sea cual sea el formato, lleva una parte de "LO QUE SIGNIFICA PARA TI" con UNA CUENTA CONCRETA EN DÓLARES hecha para una persona típica (ej: "si ganas mil quinientos dólares al mes, son unos cuarenta y cinco dólares menos"). La cuenta debe salir de datos confirmados. Si no hay cifra confirmable, di qué revisar y en qué fecha.
+- Aporta algo propio que no esté en la noticia: la cuenta, a quién le aplica y a quién no, o el error más común. Nunca leas ni resumas el titular sin más.
 - Termina con: "Y el Bolsímetro dice:" (sin decir el veredicto en voz; el video lo muestra).
 - REGLAS DE ALCANCE (muy importantes):
   1) El GANCHO (primera frase) le habla DIRECTO a quien le afecta y trae una CIFRA o FECHA concreta. Ej: "Si cobras Seguro Social, ojo: te pueden quitar hasta la mitad de tu cheque." o "Si debes en tu tarjeta, desde enero vas a pagar cuarenta dólares más." Puede llevar el tono de chisme ("Ojo", "Nadie te lo está diciendo"), pero la persona debe pensar en 2 segundos: "esto es para mí".
@@ -50,7 +52,7 @@ Rules:
 - Spoken script of 180 to 200 words (the video MUST run over 1 minute to be monetized on TikTok).
 - CONVERSATIONAL tone, like a friend telling you something that matters: relaxed but energetic, never like a newscast or someone reading.
 - Use natural spoken connectors: "Look,", "Here's the thing:", "So,", "And this is the part nobody tells you:", "Heads up:".
-- The opening HOOK must open a gossip-style curiosity gap: "Did you know...?", "Nobody is telling you this:", "I've got some money tea that's gonna make you mad:", followed by the most surprising fact in the headline.
+- The opening HOOK opens a curiosity gap. Use the HOOK TYPE given in the message and do not always repeat the same phrase ("Did you know...?" only now and then). Then comes the most surprising fact in the headline.
 - Besides the hook, at most ONE short natural question ("You know what?", "Sound familiar?"). Never long or formal questions.
 - HIGH energy, like telling someone something urgent and exciting, never calm or soothing. Exclamation marks are fine on key lines (Heads up!, And that's not all!).
 - Do not use ellipses (…) or semicolons (;). Create pauses with periods and commas. Short sentences, one idea each.
@@ -58,9 +60,11 @@ Rules:
 - No rapid lists or piled-up data: explain ONE thing well.
 - The "what you can do" tips must help ANY viewer wherever they live (not only people in the city from the news). Never tell people how to vote.
 - Include TWO short re-engagement lines so people keep watching: one after "what happened" and one before "what you can do" (e.g. "But wait, the worst part is coming.", "And here's what almost nobody knows.").
-- Tell it like a MINI STORY: in the "why it matters" part, use a made-up everyday character clearly framed as an example ("Picture Mike, who drives for Uber in Queens…"), with ONE or TWO short lines of dialogue in quotes (what the character, their landlord, boss or bank says). E.g. And his landlord says: "Rent's going up this month."
+- When TODAY'S FORMAT uses a character, tell it like a MINI STORY: use a made-up everyday character clearly framed as an example ("Picture Mike, who drives for Uber in Queens…"), with ONE or TWO short lines of dialogue in quotes (what the character, their landlord, boss or bank says). E.g. And his landlord says: "Rent's going up this month."
 - The character is only an example: never present them as a real person from the news. Use a different name and situation each video.
-- Structure: hook (1 sentence) → what happened (2-3 sentences) → re-engagement line → the character's mini story showing the real-life hit (3-4 sentences with dialogue) → re-engagement line → what you can do (2-3 sentences) → line that echoes the hook → share line → close.
+- Structure: follow TODAY'S FORMAT given in the message. Changing format every day is required: YouTube does not pay for videos that all look the same or come from a template.
+- Every video, whatever the format, has a "WHAT IT MEANS FOR YOU" part with ONE CONCRETE DOLLAR EXAMPLE for a typical person (e.g. "if you make fifteen hundred a month, that's about forty-five dollars less"). The math must come from confirmed facts. If no figure can be confirmed, say what to check and by when.
+- Add something of your own that is not in the news: the math, who it applies to and who it doesn't, or the most common mistake. Never just read or summarize the headline.
 - End with: "And the WalletMeter says:" (do not say the verdict aloud; the video shows it).
 - REACH RULES (very important):
   1) The HOOK (first sentence) speaks DIRECTLY to who is affected and includes a concrete NUMBER or DATE. E.g. "If you get Social Security, heads up: they can take up to half your check."
@@ -70,6 +74,50 @@ Rules:
   5) Every video leaves something USEFUL and concrete (a date, who it applies to, what to check) so people save it.
 - Do not repeat recent topics from the list provided.""",
 }
+
+# Formatos que rotan cada día para que los videos no salgan todos iguales
+# (YouTube no monetiza contenido repetitivo o hecho con plantilla).
+FORMATOS = {
+    "es": [
+        ("historia", "Mini historia: gancho → qué pasó → re-enganche → personaje inventado con 1-2 frases de diálogo → lo que significa para ti (la cuenta en dólares) → qué puedes hacer → frase que retoma el gancho → compartir → cierre.",
+         "chisme: 'Nadie te está contando esto:' o '¿Sabías que…?'"),
+        ("la cuenta", "Hagamos la cuenta: gancho con la cifra → qué cambió → la cuenta paso a paso con un ejemplo en dólares (ingreso típico, antes y después) → a quién NO le aplica → qué revisar → compartir → cierre. Sin personaje.",
+         "cifra directa: empieza con el número en dólares que la persona gana o pierde"),
+        ("mito o verdad", "Mito o verdad: gancho con lo que mucha gente cree → la verdad con los datos → re-enganche → lo que significa para ti (la cuenta en dólares) → qué hacer → compartir → cierre. Sin personaje.",
+         "mito: 'Mucha gente cree que… y no es así'"),
+        ("el error caro", "El error que cuesta caro: gancho con el error común → por qué cuesta dinero (la cuenta en dólares) → re-enganche → cómo evitarlo en 2 o 3 pasos explicados → fecha o dato para guardar → compartir → cierre. Puede llevar un personaje corto.",
+         "advertencia: 'Si haces esto, pierdes…' o 'Ojo con este error'"),
+        ("antes y después", "Antes y después: gancho con la fecha del cambio → cómo era antes → cómo queda ahora → re-enganche → lo que significa para ti (la cuenta en dólares) → qué hacer antes de la fecha → compartir → cierre. Sin personaje.",
+         "fecha: empieza con la fecha en que cambia algo"),
+    ],
+    "en": [
+        ("story", "Mini story: hook → what happened → re-engagement → made-up character with 1-2 lines of dialogue → what it means for you (the dollar math) → what to do → line echoing the hook → share → close.",
+         "gossip: 'Nobody is telling you this:' or 'Did you know...?'"),
+        ("the math", "Let's do the math: hook with the figure → what changed → the math step by step with a dollar example (typical income, before and after) → who it does NOT apply to → what to check → share → close. No character.",
+         "straight number: open with the dollar amount people gain or lose"),
+        ("myth or fact", "Myth or fact: hook with what many people believe → the truth with the facts → re-engagement → what it means for you (the dollar math) → what to do → share → close. No character.",
+         "myth: 'A lot of people think... and it's not true'"),
+        ("costly mistake", "The costly mistake: hook with the common mistake → why it costs money (the dollar math) → re-engagement → how to avoid it in 2 or 3 explained steps → a date or fact to save → share → close. A short character is fine.",
+         "warning: 'If you do this, you lose...' or 'Watch out for this mistake'"),
+        ("before and after", "Before and after: hook with the date of the change → how it was → how it is now → re-engagement → what it means for you (the dollar math) → what to do before the date → share → close. No character.",
+         "date: open with the date something changes"),
+    ],
+}
+
+
+def formato_del_dia(lang: str, day_index: int | None = None):
+    """Elige el formato según el día del año (o FORMATO=nombre para forzarlo)."""
+    import os
+    from datetime import datetime, timezone
+    opts = FORMATOS.get(lang, FORMATOS["es"])
+    forced = os.getenv("FORMATO", "").strip().lower()
+    for o in opts:
+        if forced and o[0] == forced:
+            return o
+    if day_index is None:
+        day_index = datetime.now(timezone.utc).timetuple().tm_yday
+    return opts[day_index % len(opts)]
+
 
 FORMAT = """Responde SOLO con un objeto JSON válido, sin texto antes ni después, con estas claves:
 {
@@ -96,7 +144,7 @@ TOOL = {
             "script": {"type": "string", "description": "Guion hablado completo, 180-200 palabras, conversacional, gancho impactante, máximo una pregunta corta"},
             "verdict": {"type": "string", "enum": ["golpea", "neutral", "ayuda"]},
             "verdict_reason": {"type": "string", "description": "Una frase corta que explica el veredicto"},
-            "video_title": {"type": "string", "description": "Título para YouTube/TikTok, máx 90 caracteres, con #shorts"},
+            "video_title": {"type": "string", "description": "Título para YouTube/TikTok: máx 60 caracteres ANTES del #shorts, con la palabra clave al principio, y #shorts al final"},
             "description": {"type": "string", "description": "2-3 frases para la descripción. La PRIMERA frase empieza con la palabra clave del tema tal como la gente la busca (ej: 'Seguro Social 2027: ...'). Termina invitando a comentar con una pregunta corta (ej: '¿A ti te golpea o te ayuda? Comenta 🔴 o 🟢')."},
             "hashtags": {"type": "array", "items": {"type": "string"},
                          "description": "4 hashtags ESPECÍFICOS del tema que la gente busca (ej: #segurosocial #cheques #jubilados #ssa), cada uno con # y sin espacios. Nada genérico como #viral o #fyp."},
@@ -158,7 +206,10 @@ def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
         for i, h in enumerate(headlines)
     )
     recent = "\n".join(f"- {t}" for t in recent_topics[-15:]) or "- (ninguno)"
+    nombre, estructura, gancho = formato_del_dia(lang)
+    data_fmt = {"formato": nombre}
     user = (
+        f"FORMATO DEL DÍA: {nombre}. {estructura}\nTIPO DE GANCHO: {gancho}\n\n"
         f"Titulares de hoy:\n{listing}\n\nTemas recientes (no repetir):\n{recent}\n\n"
         "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. PRIORIDAD: prefiere noticias que le QUITAN, le DAN o le COBRAN dinero directamente a la persona (Seguro Social, IRS e impuestos, multas, reembolsos, cheques y beneficios, cupones SNAP, Medicare/Medicaid, renta, facturas, cobros y comisiones, tarjetas de crédito, remesas, estafas, fechas límite). Estas son las que más ven nuestros seguidores. Elige noticias de economía general (Reserva Federal, tasas, inflación, informes de empleo) SOLO si es algo muy grande del día o si no hay ninguna de impacto directo. En esos casos, el gancho debe explicar el efecto directo en el bolsillo (ej: lo que pasa con tu tarjeta), no el dato económico. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
     )
@@ -175,6 +226,7 @@ def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
     data["source_headline"] = headlines[idx] if 0 <= idx < len(headlines) else headlines[0]
     if data.get("verdict") not in ("golpea", "neutral", "ayuda"):
         data["verdict"] = "neutral"
+    data.update(data_fmt)
     return data
 
 

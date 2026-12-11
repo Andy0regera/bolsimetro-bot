@@ -23,3 +23,9 @@ Cada mañana el bot:
 - **Manual:** pestaña Actions → "Video diario" → Run workflow (`es` = Bolsímetro, `en` = WalletMeter).
 
 Contenido hecho con ayuda de IA: activa la etiqueta de "contenido IA" al publicar. Solo informativo, no es asesoría financiera.
+
+## Cambios para crecer y monetizar (diciembre 2026)
+- **Formatos que rotan:** cada día el guion usa un formato distinto (historia, la cuenta, mito o verdad, el error caro, antes y después) y un tipo de gancho distinto. Todos llevan "lo que significa para ti" con una cuenta en dólares. YouTube no paga videos que se ven todos iguales. Para forzar uno: variable `FORMATO` (ej. `la cuenta`).
+- **Aviso de 1 minuto:** si el video sale de menos de 61 segundos, Telegram te avisa (TikTok solo paga videos de más de 1 minuto).
+- **Video largo de los viernes** (`python -m bot.semanal`, workflow "Video semanal"): resumen horizontal de 7 a 9 minutos con los temas de la semana, capítulos, miniatura y clips de stock (sin escenas de IA, así no gasta en Replicate). Llega a Telegram con una vista previa y botones; si tocas Publicar, va **solo a YouTube**. Los videos largos suman las horas vistas que pide YouTube para pagar; los Shorts no.
+- Gasta voz de ElevenLabs: unos 7,500 caracteres por video largo.

@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from . import config
 from .broll import download, fetch_candidates
 from .news import fetch_headlines
-from .render import build_video
+from .render import audio_duration, build_video
 from .render_cine import build_video_cine
 from . import aivideo
 from .telegram import send_buttons, send_text, send_video
@@ -28,8 +28,15 @@ def load_history():
         return []
 
 
-def save_history(hist, topic):
-    hist.append({"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "topic": topic})
+def save_history(hist, topic, script=None):
+    entry = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "topic": topic}
+    if script:  # datos extra para armar el video largo de los viernes
+        for k in ("verdict", "verdict_reason", "palabra_clave", "formato"):
+            if script.get(k):
+                entry[k] = script[k]
+        if script.get("fuentes"):
+            entry["fuentes"] = script["fuentes"][:3]
+    hist.append(entry)
     HISTORY.parent.mkdir(parents=True, exist_ok=True)
     HISTORY.write_text(json.dumps(hist[-60:], ensure_ascii=False, indent=2))
 
@@ -120,6 +127,7 @@ def run():
     audio = out / "voz_pausas.wav"
     words = voice.add_pauses(raw, words, audio)
     captions = caption_chunks(words)
+    print(f"   Voz: {audio_duration(audio):.1f} s (formato: {script.get('formato', '?')})")
 
     print("4/5 Armando video…")
     video_path = out / f"{brand['name']}_{day}.mp4"
@@ -156,12 +164,16 @@ def run():
         + ("Verificado en:\n" + "\n".join(fuentes[:3]) + "\n" if fuentes else "")
         + f"{brand['disclaimer']}\n\n{tags}"
     )
+    vid_secs = audio_duration(video)
+    if vid_secs < 61:
+        send_text(f"⚠️ Este video dura {vid_secs:.0f} segundos. TikTok solo paga videos de más de 1 minuto: "
+                  "si quieres, descártalo y corre el bot otra vez.")
     if mode != "stock":
         send_text(f"🎬 Versión: escenas con IA ({mode}) · costo aprox ${cost:.2f}")
     elif config.REPLICATE_API_TOKEN:
         send_text("⚠️ Las escenas con IA fallaron hoy; el video salió con clips de stock.")
     _package_for_publishing(video, script, brand, tags, fuentes)
-    save_history(hist, script.get("hook_title", src.get("title", "")))
+    save_history(hist, script.get("hook_title", src.get("title", "")), script)
     if voice.LAST_WARNING:
         send_text("⚠️ " + voice.LAST_WARNING)
     print("✅ Listo:", video)
