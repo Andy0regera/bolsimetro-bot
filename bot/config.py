@@ -26,10 +26,18 @@ UPLOADPOST_USER = os.getenv("UPLOADPOST_USER", "default").strip()  # nombre del 
 HOOK_HD = os.getenv("HOOK_HD", "no").strip().lower() in ("si", "sí", "yes", "true", "1")
 
 # Velocidad de tu voz en ElevenLabs: 0.7 (lento) a 1.2 (rápido). 1.0 = normal.
-VOICE_SPEED = float(os.getenv("VOICE_SPEED", "1.02"))
-# Energía de la voz: estabilidad baja = más emoción y variación; style alto = más expresiva
-VOICE_STABILITY = float(os.getenv("VOICE_STABILITY", "0.30"))
-VOICE_STYLE = float(os.getenv("VOICE_STYLE", "0.65"))
+VOICE_SPEED = float(os.getenv("VOICE_SPEED", "1.05"))  # ritmo de los videos virales de noticias
+# Energía de la voz. Estabilidad muy baja y style muy alto suenan exagerados y disparejos
+# (cambios bruscos de tono entre frases). Estos valores dan una voz con energía pero pareja.
+VOICE_STABILITY = float(os.getenv("VOICE_STABILITY", "0.45"))
+VOICE_STYLE = float(os.getenv("VOICE_STYLE", "0.35"))
+VOICE_SIMILARITY = float(os.getenv("VOICE_SIMILARITY", "0.80"))
+# Silencio EXTRA (segundos) que se agrega después de cada frase. 0 = solo las pausas naturales
+# de la voz. Antes eran 0.28 s después de cada punto: por eso la voz se sentía cortada.
+VOICE_PAUSE = float(os.getenv("VOICE_PAUSE", "0"))
+# Pausa MÁXIMA entre palabras o frases en los videos cortos (los virales no dejan silencios muertos).
+# 0 = no tocar las pausas. En el video largo de los viernes se usa una pausa más calmada (0.35 s).
+VOICE_MAX_GAP = float(os.getenv("VOICE_MAX_GAP", "0.22"))
 
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
 

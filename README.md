@@ -29,3 +29,11 @@ Contenido hecho con ayuda de IA: activa la etiqueta de "contenido IA" al publica
 - **Aviso de 1 minuto:** si el video sale de menos de 61 segundos, Telegram te avisa (TikTok solo paga videos de más de 1 minuto).
 - **Video largo de los viernes** (`python -m bot.semanal`, workflow "Video semanal"): resumen horizontal de 7 a 9 minutos con los temas de la semana, capítulos, miniatura y clips de stock (sin escenas de IA, así no gasta en Replicate). Llega a Telegram con una vista previa y botones; si tocas Publicar, va **solo a YouTube**. Los videos largos suman las horas vistas que pide YouTube para pagar; los Shorts no.
 - Gasta voz de ElevenLabs: unos 7,500 caracteres por video largo.
+
+## Voz con ritmo de video viral (diciembre 2026)
+- Ya no se agregan silencios después de cada frase (eso hacía que la voz se sintiera cortada). `VOICE_PAUSE` los vuelve a poner si algún día los quieres.
+- Las pausas largas se acortan a 0.22 s como máximo y la voz arranca en el segundo 0 (`VOICE_MAX_GAP`). En el video largo de los viernes, 0.35 s.
+- Voz un poco más rápida (`VOICE_SPEED` 1.05) y más pareja (`VOICE_STABILITY` 0.45, `VOICE_STYLE` 0.35, `VOICE_SIMILARITY` 0.80).
+- Procesado tipo locución (quita retumbe, suaviza las "s", empareja el volumen, da presencia) y volumen final a -14 LUFS, el estándar de las redes.
+- La música baja cuando hablas y ya no sube en cada pausita.
+- Los guiones piden frases que fluyan (no todas cortitas) y máximo dos exclamaciones; ahora son de 200 a 220 palabras para seguir pasando de 1 minuto con el ritmo más rápido.

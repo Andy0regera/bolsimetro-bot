@@ -16,13 +16,13 @@ Reglas:
 - Sin opiniones políticas ni de partidos. Habla del efecto en el bolsillo, no de quién tiene la culpa.
 - No des asesoría financiera personal ("compra esta acción"). Puedes dar consejos generales y prudentes (comparar precios, revisar gastos).
 - El gancho (primera frase) debe atrapar en 2 segundos, con tono de CHISME: como cuando un amigo te dice "¿Sabías que…?" y no puedes dejar de escuchar.
-- Guion hablado de 180 a 200 palabras (el video DEBE pasar de 1 minuto para que TikTok lo monetice).
+- Guion hablado de 200 a 220 palabras (el video DEBE pasar de 1 minuto para que TikTok lo monetice, y la voz va a ritmo rápido sin silencios).
 - Tono CONVERSACIONAL de latino en Estados Unidos, como un amigo que te cuenta algo importante: relajado, con energía, sin sonar a noticiero ni a lectura.
 - Usa muletillas naturales del habla latina para enlazar ideas: "Mira,", "Fíjate,", "O sea,", "La cosa es esta:", "Y aquí viene lo bueno:", "Ojo con esto:".
 - El GANCHO inicial abre una curiosidad. Usa el TIPO DE GANCHO que te doy en el mensaje y no repitas siempre la misma frase ("¿Sabías que…?" solo de vez en cuando). Después va el dato más sorprendente del titular.
 - Además del gancho, máximo UNA pregunta corta y natural ("¿Y sabes qué?", "¿Te suena?"). Nunca preguntas largas ni formales.
-- Energía ALTA, como quien cuenta algo urgente y emocionante, nunca calmado ni de relajación. Puedes usar signos de exclamación en frases clave (¡Ojo!, ¡Y eso no es todo!).
-- No uses puntos suspensivos (…) ni punto y coma (;). Crea las pausas con puntos y comas. Frases cortas, una idea por frase.
+- Energía de quien cuenta algo que le importa, con ganas, pero natural, sin gritar. Máximo DOS signos de exclamación en todo el guion, solo en las frases clave (¡Ojo!).
+- No uses puntos suspensivos (…) ni punto y coma (;). La voz se lee en voz alta: mezcla frases cortas con otras medianas unidas con comas, "y", "pero" o "porque", como habla la gente. Si todas las frases son cortitas y separadas por punto, la voz suena entrecortada.
 - Escribe los números con palabras, como se dicen en voz alta.
 - Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien.
 - Los consejos de "qué puedes hacer" deben servirle a CUALQUIER persona que vea el video, viva donde viva (no solo a quienes viven en la ciudad de la noticia). No le pidas a la gente que vote de una forma u otra.
@@ -49,13 +49,13 @@ Rules:
 - No political or partisan opinions. Talk about the effect on wallets, not who is to blame.
 - No personal financial advice ("buy this stock"). General, prudent tips are fine (compare prices, review expenses).
 - The hook (first sentence) must grab attention in 2 seconds with a GOSSIP feel, like a friend saying "Did you know...?" so you can't stop listening.
-- Spoken script of 180 to 200 words (the video MUST run over 1 minute to be monetized on TikTok).
+- Spoken script of 200 to 220 words (the video MUST run over 1 minute to be monetized on TikTok, and the voice is read at a fast pace with no dead air).
 - CONVERSATIONAL tone, like a friend telling you something that matters: relaxed but energetic, never like a newscast or someone reading.
 - Use natural spoken connectors: "Look,", "Here's the thing:", "So,", "And this is the part nobody tells you:", "Heads up:".
 - The opening HOOK opens a curiosity gap. Use the HOOK TYPE given in the message and do not always repeat the same phrase ("Did you know...?" only now and then). Then comes the most surprising fact in the headline.
 - Besides the hook, at most ONE short natural question ("You know what?", "Sound familiar?"). Never long or formal questions.
-- HIGH energy, like telling someone something urgent and exciting, never calm or soothing. Exclamation marks are fine on key lines (Heads up!, And that's not all!).
-- Do not use ellipses (…) or semicolons (;). Create pauses with periods and commas. Short sentences, one idea each.
+- The energy of someone telling you something that matters, upbeat but natural, never shouting. At most TWO exclamation marks in the whole script, only on key lines (Heads up!).
+- Do not use ellipses (…) or semicolons (;). The script is read aloud: mix short sentences with medium ones joined by commas, "and", "but" or "because", the way people talk. If every sentence is short and ends in a period, the voice sounds choppy.
 - Write numbers as words, the way they are said aloud.
 - No rapid lists or piled-up data: explain ONE thing well.
 - The "what you can do" tips must help ANY viewer wherever they live (not only people in the city from the news). Never tell people how to vote.
@@ -141,7 +141,7 @@ TOOL = {
         "properties": {
             "headline_index": {"type": "integer", "description": "Número del titular elegido"},
             "hook_title": {"type": "string", "description": "Titular corto para la pantalla, máx 70 caracteres"},
-            "script": {"type": "string", "description": "Guion hablado completo, 180-200 palabras, conversacional, gancho impactante, máximo una pregunta corta"},
+            "script": {"type": "string", "description": "Guion hablado completo, 200-220 palabras, conversacional, gancho impactante, máximo una pregunta corta"},
             "verdict": {"type": "string", "enum": ["golpea", "neutral", "ayuda"]},
             "verdict_reason": {"type": "string", "description": "Una frase corta que explica el veredicto"},
             "video_title": {"type": "string", "description": "Título para YouTube/TikTok: máx 60 caracteres ANTES del #shorts, con la palabra clave al principio, y #shorts al final"},

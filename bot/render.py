@@ -218,9 +218,23 @@ def audio_duration(path: Path) -> float:
     return float(out.stdout.strip())
 
 
+# Cadena de voz tipo locución: quita retumbe grave, suaviza las "s", empareja el volumen
+# entre frases (compresor suave) y le da un poco de presencia para que se entienda en el celular.
+VOICE_CHAIN = (
+    "highpass=f=75,"
+    "equalizer=f=250:t=q:w=1.2:g=-2,"
+    "equalizer=f=3500:t=q:w=1.0:g=2.5,"
+    "deesser=i=0.4:m=0.5:f=0.5,"
+    "acompressor=threshold=0.1:ratio=2.5:attack=8:release=180:makeup=1.6"
+)
+# Volumen final: -14 LUFS es el estándar de YouTube, TikTok e Instagram (ellos bajan lo que
+# venga más fuerte, y -12 forzaba al limitador y aplastaba la voz).
+LOUDNORM = "loudnorm=I=-14:TP=-1.5:LRA=7"
+
+
 def build_audio(narration: Path, narr: float, total: float, out_wav: Path, music: Path | None = None):
     """Voz + efecto de revelación (whoosh + campanita, generados aquí: sin derechos de autor),
-    con el volumen normalizado al nivel de TikTok/Reels (-14 LUFS)."""
+    con la voz procesada como locución y el volumen al nivel de TikTok/Reels/YouTube (-14 LUFS)."""
     t0 = narr + 0.05
     whoosh = (
         "anoisesrc=d=0.6:c=pink:a=0.6,highpass=f=400,lowpass=f=4000,"
@@ -237,20 +251,21 @@ def build_audio(narration: Path, narr: float, total: float, out_wav: Path, music
         # Música de fondo original: baja sola cuando hablas (ducking) y sube un poco en el final
         inputs += ["-stream_loop", "-1", "-i", str(music)]
         fc = (
-            f"[0:a]aformat=sample_rates=44100:channel_layouts=mono,apad=whole_dur={total:.2f},asplit=2[v][vk];"
+            f"[0:a]aformat=sample_rates=44100:channel_layouts=mono,{VOICE_CHAIN},apad=whole_dur={total:.2f},asplit=2[v][vk];"
             f"[1:a]aformat=sample_rates=44100:channel_layouts=mono,atrim=0:{total:.2f},asetpts=PTS-STARTPTS,"
             f"volume=0.16,afade=t=in:d=0.6,afade=t=out:st={max(total-1.4, 0):.2f}:d=1.4[m0];"
-            "[m0][vk]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350:makeup=1[m];"
+            # la música baja cuando hablas y NO vuelve a subir en cada pausita (release largo)
+            "[m0][vk]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=900:makeup=1[m];"
             f"{whoosh}[w];{ding}[d];"
             "[v][w][d][m]amix=inputs=4:duration=first:normalize=0,"
-            "loudnorm=I=-12:TP=-1:LRA=9,aresample=44100[out]"
+            f"{LOUDNORM},aresample=44100[out]"
         )
     else:
         fc = (
-            f"[0:a]aformat=sample_rates=44100:channel_layouts=mono,apad=whole_dur={total:.2f}[v];"
+            f"[0:a]aformat=sample_rates=44100:channel_layouts=mono,{VOICE_CHAIN},apad=whole_dur={total:.2f}[v];"
             f"{whoosh}[w];{ding}[d];"
             f"[v][w][d]amix=inputs=3:duration=first:normalize=0,"
-            "loudnorm=I=-12:TP=-1:LRA=9,aresample=44100[out]"
+            f"{LOUDNORM},aresample=44100[out]"
         )
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", fc,

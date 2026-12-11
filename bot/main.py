@@ -125,7 +125,9 @@ def run():
     raw = out / "voz.mp3"
     words = synthesize(script["script"], raw)
     audio = out / "voz_pausas.wav"
-    words = voice.add_pauses(raw, words, audio)
+    tight = out / "voz_ritmo.wav"
+    words = voice.tighten_gaps(raw, words, tight)
+    words = voice.add_pauses(tight, words, audio)
     captions = caption_chunks(words)
     print(f"   Voz: {audio_duration(audio):.1f} s (formato: {script.get('formato', '?')})")
 
