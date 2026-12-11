@@ -1,0 +1,59 @@
+name: Video semanal (largo, solo YouTube)
+
+on:
+  schedule:
+    - cron: "17 22 * * 5"   # viernes ~5:17 p.m. Nueva York (6:17 en horario de verano)
+  workflow_dispatch:         # botón "Run workflow" para probar cuando quieras
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ffmpeg y librerías
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          pip install -r requirements.txt
+
+      - name: Crear el video largo y mandarlo a Telegram
+        env:
+          BOT_LANG: es
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+        run: python -m bot.semanal
+
+      - name: Guardar el video como respaldo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-semanal-${{ github.run_number }}
+          path: output/final/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Esperar tu toque en Telegram y publicar al instante
+        if: success()
+        timeout-minutes: 260
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_USER: ${{ vars.UPLOADPOST_USER || 'default' }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m bot.publish --esperar 240

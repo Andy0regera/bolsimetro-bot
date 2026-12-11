@@ -51,9 +51,12 @@ def _upload(folder: Path, run_id: str) -> dict:
     yt_desc = caption
     if post.get("fuentes"):
         yt_desc += "\n\nFuentes:\n" + "\n".join(post["fuentes"][:3])
+    largo = post.get("formato") == "largo"  # video largo de los viernes: solo YouTube
+    platforms = [("platform[]", "youtube")] if largo else [
+        ("platform[]", "tiktok"), ("platform[]", "instagram"), ("platform[]", "youtube")]
     data = [
         ("user", config.UPLOADPOST_USER),
-        ("platform[]", "tiktok"), ("platform[]", "instagram"), ("platform[]", "youtube"),
+        *platforms,
         ("title", title),
         ("description", caption[:2000]),
         # TikTok
@@ -66,7 +69,7 @@ def _upload(folder: Path, run_id: str) -> dict:
         ("media_type", "REELS"),
         ("share_to_feed", "true"),
         # YouTube
-        ("youtube_title", (title + " #Shorts")[:100]),
+        ("youtube_title", title[:100] if largo else (title + " #Shorts")[:100]),
         ("youtube_description", yt_desc[:4900]),
         ("privacyStatus", "public"),
         ("categoryId", "25"),
@@ -79,16 +82,24 @@ def _upload(folder: Path, run_id: str) -> dict:
     ]
     for t in tags.split()[:10]:
         data.append(("tags[]", t.lstrip("#")))
-    with open(folder / "video.mp4", "rb") as fh:
+    files = {"video": ("video.mp4", open(folder / "video.mp4", "rb"), "video/mp4")}
+    thumb = folder / "thumb.jpg"
+    if largo and thumb.exists():  # la miniatura solo se puede elegir en videos largos
+        files["thumbnail"] = ("thumb.jpg", open(thumb, "rb"), "image/jpeg")
+    try:
         r = requests.post(UPLOAD_URL, headers={"Authorization": f"Apikey {config.UPLOADPOST_API_KEY}",
                                                "Idempotency-Key": f"bolsimetro-{run_id}"},
-                          data=data, files={"video": ("video.mp4", fh, "video/mp4")}, timeout=600)
+                          data=data, files=files, timeout=900)
+    finally:
+        for _, fh, _ in files.values():
+            fh.close()
     try:
         body = r.json()
     except Exception:
         body = {"raw": r.text[:500]}
     if r.status_code >= 400 or body.get("success") is False:
         raise RuntimeError(f"Upload-Post {r.status_code}: {json.dumps(body)[:400]}")
+    body["_donde"] = "YouTube" if largo else "TikTok, Instagram y YouTube"
     return body
 
 
@@ -104,7 +115,7 @@ def publish_run(run_id: str):
                 folder = _download(run_id, Path(tmp))
                 body = _upload(folder, run_id)
         warn = body.get("warnings") or []
-        send_text("✅ Video enviado a TikTok, Instagram y YouTube. En unos minutos aparece en tus cuentas."
+        send_text(f"✅ Video enviado a {body.get('_donde', 'tus redes')}. En unos minutos aparece en tus cuentas."
                   + (f"\n⚠️ Avisos: {warn}" if warn else ""))
         print("publicado", json.dumps(body)[:500])
     except Exception as e:
