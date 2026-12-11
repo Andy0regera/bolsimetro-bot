@@ -37,7 +37,7 @@ def _elevenlabs(text: str, out_mp3: Path) -> list[dict]:
         json={
             "text": text,
             "model_id": "eleven_multilingual_v2",
-            "voice_settings": {"stability": config.VOICE_STABILITY, "similarity_boost": 0.85, "style": config.VOICE_STYLE, "use_speaker_boost": True, "speed": config.VOICE_SPEED},
+            "voice_settings": {"stability": config.VOICE_STABILITY, "similarity_boost": config.VOICE_SIMILARITY, "style": config.VOICE_STYLE, "use_speaker_boost": True, "speed": config.VOICE_SPEED},
         },
         timeout=180,
     )
@@ -158,8 +158,16 @@ FUNCTION_WORDS = {
 
 
 def add_pauses(audio_in: Path, words: list[dict], audio_out: Path,
-               sentence_pause: float = 0.28, colon_pause: float = 0.15) -> list[dict]:
-    """Inserta silencios después de cada frase y corre los tiempos de las palabras."""
+               sentence_pause: float | None = None, colon_pause: float | None = None) -> list[dict]:
+    """Inserta silencios después de cada frase y corre los tiempos de las palabras.
+
+    Por defecto (VOICE_PAUSE=0) no inserta nada: la voz ya trae sus pausas naturales y los
+    silencios añadidos la hacían sonar entrecortada. Si se usan, cada corte lleva un fundido
+    corto para que no se oiga un "clic" ni un cambio brusco a silencio total."""
+    if sentence_pause is None:
+        sentence_pause = config.VOICE_PAUSE
+    if colon_pause is None:
+        colon_pause = sentence_pause / 2
     cuts = []  # (tiempo_de_corte, duración_silencio)
     for i, w in enumerate(words[:-1]):
         end_ch = w["text"][-1:]
@@ -171,8 +179,10 @@ def add_pauses(audio_in: Path, words: list[dict], audio_out: Path,
             continue
         t = (w["end"] + words[i + 1]["start"]) / 2
         cuts.append((t, pause))
+    cuts = [c for c in cuts if c[1] > 0]
     if not cuts:
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio_in), str(audio_out)], check=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio_in), "-ar", "44100", "-ac", "1",
+                        str(audio_out)], check=True)
         return words
 
     bounds = [0.0] + [c[0] for c in cuts] + [None]
@@ -180,7 +190,12 @@ def add_pauses(audio_in: Path, words: list[dict], audio_out: Path,
     for k in range(len(bounds) - 1):
         a, b = bounds[k], bounds[k + 1]
         trim = f"atrim=start={a:.3f}" + (f":end={b:.3f}" if b is not None else "")
-        parts.append(f"[0:a]{trim},asetpts=PTS-STARTPTS[s{k}]")
+        fades = ""
+        if k > 0:
+            fades += ",afade=t=in:d=0.02"
+        if b is not None:
+            fades += f",afade=t=out:st={max(b - a - 0.03, 0):.3f}:d=0.03"
+        parts.append(f"[0:a]{trim},asetpts=PTS-STARTPTS{fades}[s{k}]")
         labels.append(f"[s{k}]")
         if k < len(cuts):
             parts.append(f"aevalsrc=0:d={cuts[k][1]:.3f}:s=44100:c=mono[z{k}]")
@@ -198,3 +213,51 @@ def add_pauses(audio_in: Path, words: list[dict], audio_out: Path,
             ci += 1
         shifted.append({"text": w["text"], "start": w["start"] + offset, "end": w["end"] + offset})
     return shifted
+
+
+# --- Ritmo de los videos virales: sin silencios muertos ----------------------
+def tighten_gaps(audio_in: Path, words: list[dict], audio_out: Path,
+                 max_gap: float | None = None, lead: float = 0.05) -> list[dict]:
+    """Acorta los silencios largos entre palabras y frases (como el "jump cut" de los videos virales):
+    ninguna pausa dura más de max_gap segundos y la voz arranca casi en el segundo 0.
+    Corta en el centro de cada pausa, con un fundido corto, así que no se oyen clics."""
+    if max_gap is None:
+        max_gap = config.VOICE_MAX_GAP
+    removes = []  # (inicio, fin) en el audio original
+    if max_gap > 0 and words:
+        if words[0]["start"] > lead + 0.02:
+            removes.append((0.0, words[0]["start"] - lead))
+        for a, b in zip(words, words[1:]):
+            gap = b["start"] - a["end"]
+            if gap > max_gap + 0.02:
+                mid, cut = (a["end"] + b["start"]) / 2, gap - max_gap
+                removes.append((mid - cut / 2, mid + cut / 2))
+    if not removes:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio_in), "-ar", "44100", "-ac", "1",
+                        str(audio_out)], check=True)
+        return words
+    keep, pos = [], 0.0
+    for r0, r1 in removes:
+        if r0 > pos:
+            keep.append((pos, r0))
+        pos = r1
+    keep.append((pos, None))
+    parts, labels = [], []
+    for k, (a, b) in enumerate(keep):
+        trim = f"atrim=start={a:.3f}" + (f":end={b:.3f}" if b is not None else "")
+        fades = ",afade=t=in:d=0.012" if a > 0 else ""
+        if b is not None:
+            fades += f",afade=t=out:st={max(b - a - 0.015, 0):.3f}:d=0.015"
+        parts.append(f"[0:a]{trim},asetpts=PTS-STARTPTS{fades}[k{k}]")
+        labels.append(f"[k{k}]")
+    fc = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(labels)}:v=0:a=1[out]"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio_in), "-filter_complex", fc,
+                    "-map", "[out]", "-ar", "44100", "-ac", "1", str(audio_out)], check=True)
+    out, ri, removed = [], 0, 0.0
+    for w in words:
+        while ri < len(removes) and removes[ri][1] <= w["start"] + 1e-6:
+            removed += removes[ri][1] - removes[ri][0]
+            ri += 1
+        out.append({"text": w["text"], "start": max(w["start"] - removed, 0.0), "end": max(w["end"] - removed, 0.0)})
+    print(f"[voz] quité {removed:.2f} s de silencios ({len(removes)} pausas acortadas)")
+    return out

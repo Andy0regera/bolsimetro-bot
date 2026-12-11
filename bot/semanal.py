@@ -22,7 +22,8 @@ from PIL import Image, ImageDraw, ImageFont
 from . import config, voice
 from .broll import build_sequence, download, fetch_candidates
 from .config import C
-from .render import ANGLES, COLORS, FONT_BOLD, FONT_HEAD, FONT_SEMI, FONT_XB, audio_duration, draw_gauge, s, SS
+from .render import (ANGLES, COLORS, FONT_BOLD, FONT_HEAD, FONT_SEMI, FONT_XB, LOUDNORM, SS, VOICE_CHAIN,
+                     audio_duration, draw_gauge, s)
 from .telegram import send_buttons, send_text, send_video
 from .voice import caption_chunks, synthesize
 from .writer import WEB_SEARCH, pick_clips
@@ -39,7 +40,7 @@ Reglas:
 - ANTES de escribir, busca cada tema en la web (herramienta web_search) y confirma los datos en fuentes confiables (sitios oficiales .gov o medios conocidos). Usa SOLO datos confirmados y actualizados; si algo cambió desde que salió la noticia, di lo nuevo. Nunca inventes cifras, fechas ni citas.
 - Sin opiniones políticas ni de partidos. No des asesoría financiera personal; solo consejos generales y prudentes.
 - Este video NO repite los videos cortos: aporta análisis propio. En cada tema explica qué pasó, a quién le aplica y a quién no, LO QUE SIGNIFICA PARA TI con UNA CUENTA CONCRETA EN DÓLARES para una persona típica, y qué hacer con fechas concretas.
-- Tono conversacional de latino en Estados Unidos, como un amigo que te explica con calma pero con energía. Frases cortas. Nada de sonar a noticiero.
+- Tono conversacional de latino en Estados Unidos, como un amigo que te explica con calma pero con energía. Mezcla frases cortas con otras medianas unidas con comas, "y" o "pero", para que suene a conversación y no a frases sueltas. Nada de sonar a noticiero.
 - Escribe los números con palabras, como se dicen en voz alta. No uses puntos suspensivos ni punto y coma.
 - La INTRO (60 a 90 palabras) dice en la primera frase el tema más fuerte con una cifra o fecha, y adelanta los demás temas para que la gente se quede.
 - De 4 a 5 SECCIONES, ordenadas de la que más afecta el bolsillo a la que menos. Cada sección de 200 a 260 palabras. Puedes usar un personaje inventado como ejemplo, presentado claramente como ejemplo.
@@ -295,7 +296,9 @@ def build_weekly(script: dict, work: Path, clips_por_parte: list[list[Path]]) ->
         raw = work / f"voz{i}.mp3"
         words = synthesize(texto, raw)
         wav = work / f"voz{i}.wav"
-        words = voice.add_pauses(raw, words, wav)
+        tight = work / f"voz{i}_ritmo.wav"
+        words = voice.tighten_gaps(raw, words, tight, max_gap=0.35)
+        words = voice.add_pauses(tight, words, wav)
         dur = audio_duration(wav)
         audio_parts.append(wav)
         caps = caption_chunks(words, max_chars=46, max_words=9)
@@ -337,17 +340,17 @@ def build_weekly(script: dict, work: Path, clips_por_parte: list[list[Path]]) ->
         inputs += ["-i", str(p)]
     music = config.ASSETS / "music" / "neutral.mp3"
     fc = "".join(f"[{k}:a]aformat=sample_rates=44100:channel_layouts=mono[a{k}];" for k in range(len(audio_parts)))
-    fc += "".join(f"[a{k}]" for k in range(len(audio_parts))) + f"concat=n={len(audio_parts)}:v=0:a=1[v0];"
+    fc += "".join(f"[a{k}]" for k in range(len(audio_parts))) + f"concat=n={len(audio_parts)}:v=0:a=1,{VOICE_CHAIN}[v0];"
     if music.exists():
         m = len(audio_parts)
         inputs += ["-stream_loop", "-1", "-i", str(music)]
         fc += (f"[v0]asplit=2[v][vk];"
                f"[{m}:a]aformat=sample_rates=44100:channel_layouts=mono,atrim=0:{total:.2f},asetpts=PTS-STARTPTS,"
                f"volume=0.10,afade=t=in:d=1,afade=t=out:st={max(total - 2, 0):.2f}:d=2[m0];"
-               "[m0][vk]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=400:makeup=1[m];"
-               "[v][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1:LRA=11,aresample=44100[out]")
+               "[m0][vk]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=900:makeup=1[m];"
+               f"[v][m]amix=inputs=2:duration=first:normalize=0,{LOUDNORM},aresample=44100[out]")
     else:
-        fc += "[v0]loudnorm=I=-14:TP=-1:LRA=11,aresample=44100[out]"
+        fc += f"[v0]{LOUDNORM},aresample=44100[out]"
     mixed = work / "audio_semanal.wav"
     subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", fc, "-map", "[out]",
                     "-t", f"{total:.2f}", str(mixed)], check=True)
