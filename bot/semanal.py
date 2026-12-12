@@ -97,6 +97,68 @@ def temas_de_la_semana(days: int = 7) -> list[dict]:
     return out
 
 
+REQUIRED = TOOL["input_schema"]["required"]
+SEC_REQUIRED = TOOL["input_schema"]["properties"]["secciones"]["items"]["required"]
+
+
+def _maybe_json(v):
+    """A veces el modelo manda una lista u objeto como texto JSON: lo convertimos."""
+    if isinstance(v, str) and v.strip()[:1] in "[{":
+        try:
+            return json.loads(v)
+        except Exception:
+            return v
+    return v
+
+
+def normalize_script(data: dict) -> tuple[dict, list[str]]:
+    """Arregla formas comunes y devuelve (guion, problemas). Sin problemas = guion usable."""
+    data = {k: _maybe_json(v) for k, v in dict(data).items()}
+    # nombres parecidos que a veces usa el modelo
+    for alt in ("sections", "secciónes", "capitulos", "capítulos"):
+        if "secciones" not in data and alt in data:
+            data["secciones"] = data.pop(alt)
+    if isinstance(data.get("secciones"), dict):
+        data["secciones"] = list(data["secciones"].values())
+    problems = [f"falta '{k}'" for k in REQUIRED if not data.get(k)]
+    secs = data.get("secciones")
+    if secs is not None and not isinstance(secs, list):
+        problems.append("'secciones' debe ser una lista de objetos")
+        secs = []
+    secs = [_maybe_json(s) for s in (secs or [])]
+    clean = []
+    for i, sec in enumerate(secs, 1):
+        if not isinstance(sec, dict):
+            problems.append(f"la sección {i} no es un objeto")
+            continue
+        sec["broll_queries"] = _maybe_json(sec.get("broll_queries"))
+        if isinstance(sec.get("broll_queries"), str):
+            sec["broll_queries"] = [q.strip() for q in sec["broll_queries"].split(",") if q.strip()]
+        faltan = [k for k in SEC_REQUIRED if not sec.get(k) and k != "veredicto"]
+        if faltan:
+            problems.append(f"a la sección {i} le falta: {', '.join(faltan)}")
+            continue
+        if sec.get("veredicto") not in ANGLES:
+            sec["veredicto"] = "neutral"
+        clean.append(sec)
+    if secs and len(clean) < 3:
+        problems.append(f"hay {len(clean)} secciones completas y se necesitan de 4 a 5")
+    data["secciones"] = clean
+    if isinstance(data.get("hashtags"), str):
+        data["hashtags"] = data["hashtags"].split()
+    return data, problems
+
+
+def _save_debug(name: str, obj):
+    """Deja el guion fallido en output/final para que quede en el respaldo de GitHub."""
+    try:
+        final = config.OUTPUT / "final"
+        final.mkdir(parents=True, exist_ok=True)
+        (final / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2, default=str))
+    except Exception:
+        pass
+
+
 def write_weekly(temas: list[dict]) -> dict:
     client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
     listing = "\n".join(
@@ -108,21 +170,44 @@ def write_weekly(temas: list[dict]) -> dict:
             "búsqueda web y entrega el guion llamando a la herramienta entregar_semanal.")
     messages = [{"role": "user", "content": user}]
     web = dict(WEB_SEARCH, max_uses=8)
-    msg = None
-    for _ in range(6):  # las búsquedas largas pueden pausar el turno
-        msg = client.messages.create(model=config.CLAUDE_MODEL, max_tokens=16000, system=SYSTEM,
-                                     tools=[web, TOOL], messages=messages)
-        if msg.stop_reason != "pause_turn":
-            break
+    tools, choice = [web, TOOL], {"type": "auto"}
+    intentos = []
+    for intento in range(3):
+        msg = None
+        for _ in range(6):  # las búsquedas largas pueden pausar el turno
+            msg = client.messages.create(model=config.CLAUDE_MODEL, max_tokens=16000, system=SYSTEM,
+                                         tools=tools, tool_choice=choice, messages=messages)
+            if msg.stop_reason != "pause_turn":
+                break
+            messages.append({"role": "assistant", "content": msg.content})
+        call = next((b for b in msg.content if getattr(b, "type", "") == "tool_use"), None)
+        if call is None:
+            problems = [f"no llamó a entregar_semanal (stop={msg.stop_reason})"]
+            raw = {}
+        else:
+            raw = dict(call.input)
+            data, problems = normalize_script(raw)
+            if not problems:
+                if intento:
+                    print(f"   El guion salió bien en el intento {intento + 1}.")
+                return data
+        print(f"   Intento {intento + 1}: guion incompleto ({'; '.join(problems)}), "
+              f"stop={msg.stop_reason}, campos={sorted(raw)}")
+        intentos.append({"stop": msg.stop_reason, "problemas": problems, "entrada": raw})
+        # pedimos el guion otra vez, ya sin búsqueda, explicando qué faltó
         messages.append({"role": "assistant", "content": msg.content})
-    for b in msg.content:
-        if getattr(b, "type", "") == "tool_use":
-            data = dict(b.input)
-            for sec in data.get("secciones", []):
-                if sec.get("veredicto") not in ANGLES:
-                    sec["veredicto"] = "neutral"
-            return data
-    raise RuntimeError(f"Claude no entregó el guion semanal (stop={msg.stop_reason})")
+        aviso = ("El guion llegó incompleto: " + "; ".join(problems) + ". Vuelve a llamar a entregar_semanal "
+                 "con el guion COMPLETO: todos los campos, y 'secciones' como una lista de 4 o 5 objetos, cada uno "
+                 "con titulo, texto, veredicto y broll_queries. Usa lo que ya encontraste; no hace falta buscar más.")
+        if call is not None:
+            messages.append({"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": call.id, "is_error": True, "content": aviso}]})
+        else:
+            messages.append({"role": "user", "content": aviso})
+        tools, choice = [TOOL], {"type": "tool", "name": "entregar_semanal"}
+    _save_debug("guion_fallido.json", intentos)
+    raise RuntimeError("Claude no entregó un guion semanal completo tras 3 intentos: "
+                       + " | ".join("; ".join(i["problemas"]) for i in intentos))
 
 
 # ---------------------------------------------------------------------------- dibujo
@@ -453,5 +538,18 @@ def run():
     print("✅ Listo:", video, f"({_fmt_time(total)})")
 
 
+def main():
+    try:
+        run()
+    except Exception as e:
+        print("❌ Falló el video largo:", repr(e))
+        try:
+            send_text("⚠️ El video largo de la semana no se pudo armar hoy. No se publicó nada. "
+                      f"Detalle técnico: {str(e)[:300]}")
+        except Exception:
+            pass
+        raise
+
+
 if __name__ == "__main__":
-    run()
+    main()
