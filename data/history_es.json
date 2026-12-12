@@ -82,5 +82,18 @@
   {
     "date": "2026-12-11",
     "topic": "SSI: en enero no cae nada. Tu pago llega el 31"
+  },
+  {
+    "date": "2026-12-12",
+    "topic": "Remesas en efectivo: $5 de impuesto por cada $500",
+    "verdict": "golpea",
+    "verdict_reason": "Si mandas remesas en efectivo, pagas uno por ciento extra, unos $60 al año si envías $500 al mes.",
+    "palabra_clave": "remesas IRS",
+    "formato": "la cuenta",
+    "fuentes": [
+      "https://www.irs.gov/newsroom/treasury-irs-issue-proposed-regulations-on-the-new-remittance-transfer-tax-established-under-the-one-big-beautiful-bill",
+      "https://www.unotv.com/us/actualidad-us/impuesto-del-1-del-irs-a-las-remesas-como-enviar-dinero-en-navidad-sin-asumir-este-recargo/",
+      "https://nu.com/us/en/blog/sending-money/remittance-tax-1-percent"
+    ]
   }
 ]
