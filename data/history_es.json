@@ -95,5 +95,18 @@
       "https://www.unotv.com/us/actualidad-us/impuesto-del-1-del-irs-a-las-remesas-como-enviar-dinero-en-navidad-sin-asumir-este-recargo/",
       "https://nu.com/us/en/blog/sending-money/remittance-tax-1-percent"
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "topic": "¿Regalo de dinero en Navidad paga impuestos? Mito",
+    "verdict": "neutral",
+    "verdict_reason": "Recibir dinero de regalo normalmente no te cuesta impuestos federales, pero tampoco te da dinero extra.",
+    "palabra_clave": "regalos de dinero IRS",
+    "formato": "mito o verdad",
+    "fuentes": [
+      "https://www.unotv.com/us/actualidad-us/regalos-monetarios-de-navidad-pagan-impuestos-en-estados-unidos-esto-dice-el-irs/",
+      "https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes",
+      "https://www.kiplinger.com/taxes/gift-tax-exclusion"
+    ]
   }
 ]
