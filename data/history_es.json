@@ -108,5 +108,18 @@
       "https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes",
       "https://www.kiplinger.com/taxes/gift-tax-exclusion"
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "topic": "Sin trabajo: esperar a que arreglen el sistema te cuesta",
+    "verdict": "golpea",
+    "verdict_reason": "Si pides desempleo y el sistema falla, esperar puede retrasarte cientos de dólares.",
+    "palabra_clave": "Seguro Social",
+    "formato": "el error caro",
+    "fuentes": [
+      "https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks",
+      "https://www.telemundo.com/noticias/noticias-telemundo/estados-unidos/administracion-seguro-social-ciberataques-conexiones-estados-rcna614276",
+      "https://www.yahoo.com/news/us/articles/social-security-administration-cuts-off-001020568.html"
+    ]
   }
 ]
