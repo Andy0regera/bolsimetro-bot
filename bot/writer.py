@@ -119,6 +119,47 @@ def formato_del_dia(lang: str, day_index: int | None = None):
     return opts[day_index % len(opts)]
 
 
+# Series fijas: días en que el video del día sale de un tema fijo, para crear hábito.
+# weekday(): 0 = lunes, 2 = miércoles. SERIE=no las apaga; SERIE=lunes|miercoles fuerza una.
+SERIES = {
+    "es": {
+        0: {
+            "clave": "lunes",
+            "nombre": "Lunes de Seguro Social",
+            "hashtag": "#LunesDeSeguroSocial",
+            "tema": "Seguro Social, SSI, SSDI, jubilación o Medicare",
+            "queries": ["seguro social OR SSI OR SSDI", "SSA OR jubilación OR Medicare OR cheque del Seguro Social"],
+            "cierre": "Cada lunes, Seguro Social en el Bolsímetro. Síguenos para no perderte el próximo.",
+        },
+        2: {
+            "clave": "miercoles",
+            "nombre": "Miércoles de impuestos",
+            "hashtag": "#MiercolesDeImpuestos",
+            "tema": "impuestos, el IRS, el ITIN, reembolsos o créditos tributarios",
+            "queries": ["IRS OR impuestos OR reembolso de impuestos", "ITIN OR declaración de impuestos OR crédito tributario"],
+            "cierre": "Cada miércoles, impuestos en el Bolsímetro. Síguenos para no perderte el próximo.",
+        },
+    },
+    "en": {},
+}
+
+
+def serie_del_dia(lang: str, now=None) -> dict | None:
+    """La serie que toca hoy (hora de Nueva York), o None."""
+    import os
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    series = SERIES.get(lang) or {}
+    forced = os.getenv("SERIE", "").strip().lower().replace("é", "e")
+    if forced in ("no", "ninguna", "off"):
+        return None
+    for s in series.values():
+        if forced and s["clave"] == forced:
+            return s
+    now = now or datetime.now(ZoneInfo("America/New_York"))
+    return series.get(now.weekday())
+
+
 FORMAT = """Responde SOLO con un objeto JSON válido, sin texto antes ni después, con estas claves:
 {
   "headline_index": <número del titular elegido>,
@@ -155,6 +196,8 @@ TOOL = {
                               "description": "3 a 5 búsquedas EN INGLÉS de 1-3 palabras, una por cada parte del guion, para clips de fondo que cambien de escena (ej: 'grocery store', 'paycheck money', 'family budget'). Escenas LITERALES y cotidianas que muestren personas o lugares reales relacionados con el tema (ej: 'cashier supermarket', 'worker factory', 'paying bills', 'gas station', 'family groceries'). PROHIBIDO usar metáforas o cosas abstractas (fuego, explosión, cohete, ola, lujo, yates). Sin nombres de personas."},
             "fuentes": {"type": "array", "items": {"type": "string"},
                         "description": "2-3 enlaces (URL) de las fuentes donde confirmaste los datos."},
+            "es_de_la_serie": {"type": "boolean",
+                               "description": "Solo si hoy hay SERIE DEL DÍA: true si el video es del tema de la serie, false si no."},
             "scenes": {"type": "array", "items": {"type": "string"},
                        "description": "16 escenas EN INGLÉS, en el orden del guion, para generar video con IA (una cada ~5 segundos). Cada una: 1-2 frases que describan UNA toma cinematográfica realista y concreta (lugar, acción, cámara), por ejemplo 'Close-up of a hand holding a grocery receipt in a supermarket aisle, camera slowly pushes in'. La escena 0 es el GANCHO: la más impactante y visual. Escenas de la vida diaria en Estados Unidos relacionadas con la noticia: casas, tiendas, gasolineras, facturas, billetes, calendarios, oficinas, calles. Personas de espaldas, de lejos o solo manos y objetos (evita caras en primer plano). Evita letreros, carteles, pantallas y papeles con texto legible (la IA los dibuja mal). Nada de texto ni números escritos en pantalla, ni logos, ni personas famosas, ni banderas o símbolos políticos, ni violencia."},
         },
@@ -198,7 +241,7 @@ def _ask(client, lang, user, web=True):
         return _ask(client, lang, user, web=False)
 
 
-def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
+def write_script(headlines: list[dict], recent_topics: list[str], serie: dict | None = None) -> dict:
     lang = config.LANG
     client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
     listing = "\n".join(
@@ -208,8 +251,19 @@ def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
     recent = "\n".join(f"- {t}" for t in recent_topics[-15:]) or "- (ninguno)"
     nombre, estructura, gancho = formato_del_dia(lang)
     data_fmt = {"formato": nombre}
+    serie_txt = ""
+    if serie:
+        serie_txt = (
+            f"SERIE DEL DÍA: hoy es \"{serie['nombre']}\". Elige un titular sobre {serie['tema']} que le sirva "
+            "de verdad a quien lo ve y que no repita un tema reciente. Si hay uno, el video es de la serie: "
+            f"pon es_de_la_serie en true y, justo antes de \"Y el Bolsímetro dice:\", di esta frase tal cual: "
+            f"\"{serie['cierre']}\" (cuenta dentro de las 200 a 220 palabras). Si hoy no hay ninguna noticia "
+            "nueva y útil de ese tema, no la fuerces: elige el mejor titular de los demás, pon es_de_la_serie "
+            "en false y no menciones la serie.\n\n"
+        )
     user = (
-        f"FORMATO DEL DÍA: {nombre}. {estructura}\nTIPO DE GANCHO: {gancho}\n\n"
+        serie_txt
+        + f"FORMATO DEL DÍA: {nombre}. {estructura}\nTIPO DE GANCHO: {gancho}\n\n"
         f"Titulares de hoy:\n{listing}\n\nTemas recientes (no repetir):\n{recent}\n\n"
         "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. PRIORIDAD: prefiere noticias que le QUITAN, le DAN o le COBRAN dinero directamente a la persona (Seguro Social, IRS e impuestos, multas, reembolsos, cheques y beneficios, cupones SNAP, Medicare/Medicaid, renta, facturas, cobros y comisiones, tarjetas de crédito, remesas, estafas, fechas límite). Estas son las que más ven nuestros seguidores. Elige noticias de economía general (Reserva Federal, tasas, inflación, informes de empleo) SOLO si es algo muy grande del día o si no hay ninguna de impacto directo. En esos casos, el gancho debe explicar el efecto directo en el bolsillo (ej: lo que pasa con tu tarjeta), no el dato económico. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
     )
@@ -227,6 +281,9 @@ def write_script(headlines: list[dict], recent_topics: list[str]) -> dict:
     if data.get("verdict") not in ("golpea", "neutral", "ayuda"):
         data["verdict"] = "neutral"
     data.update(data_fmt)
+    if serie and data.get("es_de_la_serie"):
+        data["serie"] = serie["nombre"]
+        data["serie_hashtag"] = serie["hashtag"]
     return data
 
 

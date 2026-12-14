@@ -30,9 +30,10 @@ LOCALE = {
 }
 
 
-def fetch_headlines(lang: str, per_query: int = 6) -> list[dict]:
+def fetch_headlines(lang: str, per_query: int = 6, extra_queries: list[str] | None = None) -> list[dict]:
+    """extra_queries (los temas de la serie del día) van primero, para que sus titulares encabecen la lista."""
     seen, items = set(), []
-    for q in QUERIES[lang]:
+    for q in list(extra_queries or []) + QUERIES[lang]:
         url = (
             "https://news.google.com/rss/search?q="
             + urllib.parse.quote(f"({q}) when:1d")
