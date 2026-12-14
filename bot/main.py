@@ -16,7 +16,7 @@ from . import aivideo
 from .telegram import send_buttons, send_text, send_video
 from . import voice
 from .voice import caption_chunks, synthesize
-from .writer import pick_clips, write_script
+from .writer import pick_clips, serie_del_dia, write_script
 
 HISTORY = config.ROOT / "data" / f"history_{config.LANG}.json"
 
@@ -31,7 +31,7 @@ def load_history():
 def save_history(hist, topic, script=None):
     entry = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "topic": topic}
     if script:  # datos extra para armar el video largo de los viernes
-        for k in ("verdict", "verdict_reason", "palabra_clave", "formato"):
+        for k in ("verdict", "verdict_reason", "palabra_clave", "formato", "serie"):
             if script.get(k):
                 entry[k] = script[k]
         if script.get("fuentes"):
@@ -64,6 +64,8 @@ def _hashtags(script, brand) -> str:
         if len(t) > 2 and t.lower() not in (x.lower() for x in tags):
             tags.append(t)
     tags = tags[:4]  # pocos y específicos: ayudan más a la búsqueda que muchos genéricos
+    if script.get("serie_hashtag"):  # la serie va siempre, para que la gente encuentre los demás
+        tags = tags[:3] + [script["serie_hashtag"]]
     base = BASE_TAGS.get(config.LANG, BASE_TAGS["es"])
     brand_tag = base[3]  # #bolsimetro / #walletmeter
     for t in [brand_tag] + base:
@@ -110,15 +112,19 @@ def run():
     out = config.OUTPUT / f"{day}_{config.LANG}"
     out.mkdir(parents=True, exist_ok=True)
 
-    print("1/5 Buscando noticias…")
-    headlines = fetch_headlines(config.LANG)
+    serie = serie_del_dia(config.LANG)
+    print("1/5 Buscando noticias…" + (f" (serie del día: {serie['nombre']})" if serie else ""))
+    headlines = fetch_headlines(config.LANG, extra_queries=serie["queries"] if serie else None)
     if not headlines:
         send_text(f"⚠️ {brand['name']}: no encontré noticias hoy. Intenta de nuevo más tarde.")
         sys.exit("Sin noticias")
 
     print("2/5 Escribiendo guion con Claude…")
     hist = load_history()
-    script = write_script(headlines, [h["topic"] for h in hist])
+    script = write_script(headlines, [h["topic"] for h in hist], serie)
+    if script.get("serie"):
+        script["description"] = (script.get("description", "").rstrip()
+                                 + f"\n\n📅 {script['serie']}: un video nuevo cada semana.")
     (out / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2))
 
     print("3/5 Generando voz…")
@@ -156,6 +162,9 @@ def run():
     src = script["source_headline"]
     tags = _hashtags(script, brand)
     meter = brand["labels"][script["verdict"]]
+    if serie:
+        send_text(f"📅 {serie['nombre']}: " + ("este video es de la serie." if script.get("serie") else
+                  "hoy no hubo una noticia útil de ese tema, así que el video es de otro."))
     send_video(video, f"{script['video_title']}\n\n🟢🟡🔴 {meter}: {script.get('verdict_reason', '')}", video.with_suffix(".jpg"))
     fuentes = script.get("fuentes") or []
     send_text(

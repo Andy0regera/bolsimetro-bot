@@ -37,3 +37,9 @@ Contenido hecho con ayuda de IA: activa la etiqueta de "contenido IA" al publica
 - Procesado tipo locución (quita retumbe, suaviza las "s", empareja el volumen, da presencia) y volumen final a -14 LUFS, el estándar de las redes.
 - La música baja cuando hablas y ya no sube en cada pausita.
 - Los guiones piden frases que fluyan (no todas cortitas) y máximo dos exclamaciones; ahora son de 200 a 220 palabras para seguir pasando de 1 minuto con el ritmo más rápido.
+
+## Series fijas (lunes y miércoles)
+
+- **Lunes de Seguro Social** y **Miércoles de impuestos**: esos días el bot busca primero noticias de ese tema y, si hay una útil, el video es de la serie. Dice la frase de la serie antes del veredicto, suma el hashtag de la serie y una línea en la descripción.
+- Si ese día no hay una noticia nueva y útil del tema, no la fuerza: hace el video normal y te avisa en Telegram.
+- El día se cuenta en hora de Nueva York. Para apagar las series, pon la variable `SERIE=no`; para forzar una, `SERIE=lunes` o `SERIE=miercoles`.
