@@ -121,5 +121,18 @@
       "https://www.telemundo.com/noticias/noticias-telemundo/estados-unidos/administracion-seguro-social-ciberataques-conexiones-estados-rcna614276",
       "https://www.yahoo.com/news/us/articles/social-security-administration-cuts-off-001020568.html"
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "topic": "1 de enero: sube el salario mínimo en 16 estados",
+    "verdict": "ayuda",
+    "verdict_reason": "Más de seis millones de trabajadores cobrarán más por hora desde el 1 de enero en 16 estados.",
+    "palabra_clave": "salario mínimo",
+    "formato": "antes y después",
+    "fuentes": [
+      "https://www.epi.org/blog/sixteen-states-will-raise-their-minimum-wages-on-january-1-lifting-pay-for-over-6-6-million-workers/",
+      "https://natlawreview.com/article/2027-state-and-major-locality-minimum-wage-updates",
+      "https://www.unotv.com/us/actualidad-us/salario-minimo-aumenta-el-1-de-enero-en-16-estados-de-ee-uu-y-beneficiara-a-6-6-millones-de-trabajadores/"
+    ]
   }
 ]
