@@ -148,5 +148,18 @@
       "https://apps.irs.gov/app/vita/lang/es/content/31/31_03_005.jsp",
       "https://eldiariony.com/2026/04/12/errores-de-ultimo-minuto-que-pueden-hacer-que-el-irs-rechace-tu-declaracion/"
     ]
+  },
+  {
+    "date": "2026-12-17",
+    "topic": "Seguro Social: +$72 al mes, pero Medicare se queda con parte",
+    "verdict": "ayuda",
+    "verdict_reason": "El cheque sube 3.6%, pero Medicare Parte B se come unos $6.50 al mes del aumento.",
+    "palabra_clave": "Seguro Social",
+    "formato": "la cuenta",
+    "fuentes": [
+      "https://www.aarp.org/social-security/ssa-changes-2027/",
+      "https://www.cnbc.com/2026/11/22/social-security-changes-cola-taxes-medicare.html",
+      "https://www.consumeraffairs.com/news/rising-medicare-premiums-will-cut-into-the-2027-social-security-cola-112426.html"
+    ]
   }
 ]
