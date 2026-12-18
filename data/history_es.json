@@ -161,5 +161,18 @@
       "https://www.cnbc.com/2026/11/22/social-security-changes-cola-taxes-medicare.html",
       "https://www.consumeraffairs.com/news/rising-medicare-premiums-will-cut-into-the-2027-social-security-cola-112426.html"
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "topic": "Seguro Social te paga de más: ¿igual lo devuelves?",
+    "verdict": "golpea",
+    "verdict_reason": "Hoy te pueden retener el 50% del cheque aunque el error fuera de la agencia; el proyecto aún no se vota.",
+    "palabra_clave": "Seguro Social",
+    "formato": "mito o verdad",
+    "fuentes": [
+      "https://www.cbsnews.com/news/social-security-overpayment-clawback-repayment-appeal/",
+      "https://gestion.pe/mix/usa/pagos-en-exceso-de-la-seguridad-social-de-estados-unidos-lo-que-propone-el-nuevo-proyecto-de-ley-y-a-quienes-protegeria-nnda-nnlt-noticia/",
+      "https://elcomercio.pe/mag/usa/local-us/seguridad-social-en-estados-unidos-proponen-que-ya-no-tengas-que-devolver-pagos-en-exceso-si-el-error-fue-de-la-agencia-nnda-nnlt-noticia/"
+    ]
   }
 ]
