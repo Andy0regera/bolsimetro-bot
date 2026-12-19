@@ -174,5 +174,18 @@
       "https://gestion.pe/mix/usa/pagos-en-exceso-de-la-seguridad-social-de-estados-unidos-lo-que-propone-el-nuevo-proyecto-de-ley-y-a-quienes-protegeria-nnda-nnlt-noticia/",
       "https://elcomercio.pe/mag/usa/local-us/seguridad-social-en-estados-unidos-proponen-que-ya-no-tengas-que-devolver-pagos-en-exceso-si-el-error-fue-de-la-agencia-nnda-nnlt-noticia/"
     ]
+  },
+  {
+    "date": "2026-12-19",
+    "topic": "Mentir para disputar un cargo te puede costar tu tarjeta",
+    "verdict": "golpea",
+    "verdict_reason": "Mentir en una disputa puede costarte la tarjeta y bajar tu puntaje de crédito.",
+    "palabra_clave": "tarjeta de crédito",
+    "formato": "el error caro",
+    "fuentes": [
+      "https://www.kark.com/news/national-news/nearly-a-third-of-credit-card-users-said-they-lied-to-dispute-a-charge-survey/",
+      "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/",
+      "https://chargebacks911.com/false-chargeback-claims/"
+    ]
   }
 ]
