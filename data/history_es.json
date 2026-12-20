@@ -187,5 +187,18 @@
       "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/",
       "https://chargebacks911.com/false-chargeback-claims/"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "topic": "Desde el 7 de dic: tarjeta del Seguro Social, gratis y en línea",
+    "verdict": "ayuda",
+    "verdict_reason": "Reemplazar la tarjeta es gratis y ahora se puede pedir en línea en todo el país, ahorrando tiempo de trabajo.",
+    "palabra_clave": "tarjeta del Seguro Social",
+    "formato": "antes y después",
+    "fuentes": [
+      "https://www.ssa.gov/news/en/advocates/2026-12-07.html",
+      "https://www.ssa.gov/blog/en/posts/2026-12-10.html",
+      "https://www.fox4news.com/news/lost-social-security-card-replace-online-every-state"
+    ]
   }
 ]
