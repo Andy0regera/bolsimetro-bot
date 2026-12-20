@@ -159,6 +159,15 @@ def _save_debug(name: str, obj):
         pass
 
 
+MAX_TOKENS = 64000  # el modelo piensa antes de escribir y ese pensamiento también cuenta aquí
+
+
+def _pedir(client, **kw):
+    """Llama a Claude en modo streaming (con 64k tokens una llamada normal se corta por tiempo)."""
+    with client.messages.stream(model=config.CLAUDE_MODEL, max_tokens=MAX_TOKENS, system=SYSTEM, **kw) as st:
+        return st.get_final_message()
+
+
 def write_weekly(temas: list[dict]) -> dict:
     client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
     listing = "\n".join(
@@ -170,41 +179,48 @@ def write_weekly(temas: list[dict]) -> dict:
             "búsqueda web y entrega el guion llamando a la herramienta entregar_semanal.")
     messages = [{"role": "user", "content": user}]
     web = dict(WEB_SEARCH, max_uses=8)
-    tools, choice = [web, TOOL], {"type": "auto"}
+    tools = [web, TOOL]
     intentos = []
-    for intento in range(3):
-        msg = None
-        for _ in range(6):  # las búsquedas largas pueden pausar el turno
-            msg = client.messages.create(model=config.CLAUDE_MODEL, max_tokens=16000, system=SYSTEM,
-                                         tools=tools, tool_choice=choice, messages=messages)
-            if msg.stop_reason != "pause_turn":
-                break
+    try:
+        for intento in range(3):
+            msg = None
+            for _ in range(6):  # las búsquedas largas pueden pausar el turno
+                # tool_choice "auto": este modelo no acepta que lo obliguemos a usar una herramienta
+                msg = _pedir(client, tools=tools, tool_choice={"type": "auto"}, messages=messages)
+                if msg.stop_reason != "pause_turn":
+                    break
+                messages.append({"role": "assistant", "content": msg.content})
+            call = next((b for b in msg.content if getattr(b, "type", "") == "tool_use"), None)
+            if call is None:
+                problems = [f"no llamó a entregar_semanal (stop={msg.stop_reason})"]
+                raw = {}
+            else:
+                raw = dict(call.input) if isinstance(call.input, dict) else {}
+                data, problems = normalize_script(raw)
+                if not problems and msg.stop_reason != "max_tokens":
+                    if intento:
+                        print(f"   El guion salió bien en el intento {intento + 1}.")
+                    return data
+            if msg.stop_reason == "max_tokens":
+                problems.append("se acabó el espacio de respuesta")
+            print(f"   Intento {intento + 1}: guion incompleto ({'; '.join(problems)}), "
+                  f"stop={msg.stop_reason}, campos={sorted(raw)}, tokens={getattr(msg.usage, 'output_tokens', '?')}")
+            intentos.append({"stop": msg.stop_reason, "problemas": problems, "entrada": raw})
+            # pedimos el guion otra vez, ya sin búsqueda, explicando qué faltó
             messages.append({"role": "assistant", "content": msg.content})
-        call = next((b for b in msg.content if getattr(b, "type", "") == "tool_use"), None)
-        if call is None:
-            problems = [f"no llamó a entregar_semanal (stop={msg.stop_reason})"]
-            raw = {}
-        else:
-            raw = dict(call.input)
-            data, problems = normalize_script(raw)
-            if not problems:
-                if intento:
-                    print(f"   El guion salió bien en el intento {intento + 1}.")
-                return data
-        print(f"   Intento {intento + 1}: guion incompleto ({'; '.join(problems)}), "
-              f"stop={msg.stop_reason}, campos={sorted(raw)}")
-        intentos.append({"stop": msg.stop_reason, "problemas": problems, "entrada": raw})
-        # pedimos el guion otra vez, ya sin búsqueda, explicando qué faltó
-        messages.append({"role": "assistant", "content": msg.content})
-        aviso = ("El guion llegó incompleto: " + "; ".join(problems) + ". Vuelve a llamar a entregar_semanal "
-                 "con el guion COMPLETO: todos los campos, y 'secciones' como una lista de 4 o 5 objetos, cada uno "
-                 "con titulo, texto, veredicto y broll_queries. Usa lo que ya encontraste; no hace falta buscar más.")
-        if call is not None:
-            messages.append({"role": "user", "content": [
-                {"type": "tool_result", "tool_use_id": call.id, "is_error": True, "content": aviso}]})
-        else:
-            messages.append({"role": "user", "content": aviso})
-        tools, choice = [TOOL], {"type": "tool", "name": "entregar_semanal"}
+            aviso = ("El guion llegó incompleto: " + "; ".join(problems) + ". Llama AHORA a la herramienta "
+                     "entregar_semanal con el guion COMPLETO: todos los campos, y 'secciones' como una lista de 4 o 5 "
+                     "objetos, cada uno con titulo, texto, veredicto y broll_queries. Usa lo que ya encontraste; no "
+                     "busques más y no escribas nada fuera de la herramienta.")
+            if call is not None:
+                messages.append({"role": "user", "content": [
+                    {"type": "tool_result", "tool_use_id": call.id, "is_error": True, "content": aviso}]})
+            else:
+                messages.append({"role": "user", "content": aviso})
+    except Exception as e:
+        intentos.append({"error": repr(e)})
+        _save_debug("guion_fallido.json", intentos)
+        raise
     _save_debug("guion_fallido.json", intentos)
     raise RuntimeError("Claude no entregó un guion semanal completo tras 3 intentos: "
                        + " | ".join("; ".join(i["problemas"]) for i in intentos))
