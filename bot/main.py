@@ -16,7 +16,7 @@ from . import aivideo
 from .telegram import send_buttons, send_text, send_video
 from . import voice
 from .voice import caption_chunks, synthesize
-from .writer import pick_clips, serie_del_dia, write_script
+from .writer import pick_clips, serie_del_dia, tema_de_ayer, write_script
 
 HISTORY = config.ROOT / "data" / f"history_{config.LANG}.json"
 
@@ -76,7 +76,7 @@ def _hashtags(script, brand) -> str:
     return " ".join(tags[:6])
 
 
-def _package_for_publishing(video, script, brand, tags, fuentes):
+def _package_for_publishing(video, script, brand, tags, fuentes, video_corto=None):
     """Deja el video y sus textos en output/final/ (GitHub lo guarda) y pregunta en Telegram si se publica."""
     import json
     import os
@@ -87,6 +87,8 @@ def _package_for_publishing(video, script, brand, tags, fuentes):
     thumb = video.with_suffix(".jpg")
     if thumb.exists():
         shutil.copy(thumb, final / "thumb.jpg")
+    if video_corto:  # versión corta para YouTube Shorts; la larga va a TikTok e Instagram
+        shutil.copy(video_corto, final / "video_corto.mp4")
     post = {
         "lang": config.LANG,
         "title": script["video_title"],
@@ -99,7 +101,9 @@ def _package_for_publishing(video, script, brand, tags, fuentes):
     run_id = os.getenv("GITHUB_RUN_ID")
     if run_id and config.UPLOADPOST_API_KEY:
         send_buttons(
-            "📤 ¿Publico este video en TikTok, Instagram y YouTube?\n"
+            ("📤 ¿Publico este video? La versión larga va a TikTok e Instagram y la corta a YouTube.\n"
+             if video_corto else "📤 ¿Publico este video en TikTok, Instagram y YouTube?\n")
+            +
             "(Si lo tocas antes del mediodía se publica al instante)",
             [("✅ Publicar", f"pub:{run_id}"), ("❌ Descartar", f"skip:{run_id}")],
         )
@@ -121,7 +125,7 @@ def run():
 
     print("2/5 Escribiendo guion con Claude…")
     hist = load_history()
-    script = write_script(headlines, [h["topic"] for h in hist], serie)
+    script = write_script(headlines, [h["topic"] for h in hist], serie, ayer=tema_de_ayer(hist))
     if script.get("serie"):
         script["description"] = (script.get("description", "").rstrip()
                                  + f"\n\n📅 {script['serie']}: un video nuevo cada semana.")
@@ -137,9 +141,23 @@ def run():
     captions = caption_chunks(words)
     print(f"   Voz: {audio_duration(audio):.1f} s (formato: {script.get('formato', '?')})")
 
+    # Versión corta (YouTube): el mismo audio sin el dato extra. No se paga voz de nuevo.
+    audio_corto, captions_corto, aviso_corto = None, None, ""
+    if script.get("script_corto"):
+        seg = voice.locate_segment(words, script["script_inicio"], script["dato_extra"])
+        if seg:
+            audio_corto = out / "voz_corta.wav"
+            captions_corto = caption_chunks(voice.cut_segment(audio, words, seg[0], seg[1], audio_corto))
+            print(f"   Voz corta: {audio_duration(audio_corto):.1f} s")
+        else:
+            aviso_corto = ("⚠️ Hoy no pude separar el dato extra del audio, así que no hay versión corta: "
+                           "el mismo video va a las 3 redes.")
+            print("[corto]", aviso_corto)
+
     print("4/5 Armando video…")
     video_path = out / f"{brand['name']}_{day}.mp4"
     video, cost, mode = None, 0.0, "stock"
+    render = None  # cómo se armó el largo, para armar el corto igual y con las mismas escenas
     scenes = script.get("scenes") or []
     if config.REPLICATE_API_TOKEN and scenes:
         print(f"   Generando {len(scenes)} escenas con IA (gancho HD: {config.HOOK_HD})…")
@@ -149,6 +167,7 @@ def run():
             try:
                 video = build_video_cine(script, captions, audio, video_path, ai_clips, music)
                 mode = "ia+gancho HD" if config.HOOK_HD else "ia"
+                render = lambda caps, aud, path: build_video_cine(script, caps, aud, path, ai_clips, music)
             except Exception as e:
                 print(f"[cine] falló, uso la versión de stock: {e}")
     if video is None:
@@ -157,6 +176,14 @@ def run():
         chosen = pick_clips(script, cands)
         clips = download(chosen, out / "clips")
         video = build_video(script, captions, audio, video_path, clips)
+        render = lambda caps, aud, path: build_video(script, caps, aud, path, clips)
+    video_corto = None
+    if audio_corto:
+        try:
+            video_corto = render(captions_corto, audio_corto, out / f"{brand['name']}_{day}_corto.mp4")
+        except Exception as e:
+            aviso_corto = f"⚠️ No pude armar la versión corta ({e}). El mismo video va a las 3 redes."
+            print("[corto]", aviso_corto)
 
     print("5/5 Enviando a Telegram…")
     src = script["source_headline"]
@@ -165,7 +192,14 @@ def run():
     if serie:
         send_text(f"📅 {serie['nombre']}: " + ("este video es de la serie." if script.get("serie") else
                   "hoy no hubo una noticia útil de ese tema, así que el video es de otro."))
-    send_video(video, f"{script['video_title']}\n\n🟢🟡🔴 {meter}: {script.get('verdict_reason', '')}", video.with_suffix(".jpg"))
+    send_video(video, (f"{script['video_title']}\n\n🟢🟡🔴 {meter}: {script.get('verdict_reason', '')}"
+                       + ("\n\n🎵 Versión larga: TikTok e Instagram" if video_corto else "")),
+               video.with_suffix(".jpg"))
+    if video_corto:
+        send_video(video_corto, f"▶️ Versión corta para YouTube Shorts ({audio_duration(video_corto):.0f} s)",
+                   video_corto.with_suffix(".jpg"))
+    if aviso_corto:
+        send_text(aviso_corto)
     fuentes = script.get("fuentes") or []
     send_text(
         "📋 LISTO PARA COPIAR\n\n"
@@ -183,7 +217,7 @@ def run():
         send_text(f"🎬 Versión: escenas con IA ({mode}) · costo aprox ${cost:.2f}")
     elif config.REPLICATE_API_TOKEN:
         send_text("⚠️ Las escenas con IA fallaron hoy; el video salió con clips de stock.")
-    _package_for_publishing(video, script, brand, tags, fuentes)
+    _package_for_publishing(video, script, brand, tags, fuentes, video_corto)
     save_history(hist, script.get("hook_title", src.get("title", "")), script)
     if voice.LAST_WARNING:
         send_text("⚠️ " + voice.LAST_WARNING)

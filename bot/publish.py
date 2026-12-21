@@ -44,6 +44,29 @@ def _download(run_id: str, dest: Path) -> Path:
 
 
 def _upload(folder: Path, run_id: str) -> dict:
+    """Si la corrida trae versión corta: la larga va a TikTok e Instagram y la corta a YouTube (2 envíos).
+    Si no (videos viejos o el video largo de los viernes), un solo envío como antes."""
+    largo = json.loads((folder / "post.json").read_text()).get("formato") == "largo"
+    if largo or not (folder / "video_corto.mp4").exists():
+        return _upload_one(folder, run_id)
+    hechos, errores = [], []
+    for nombre, plats, archivo, sufijo in (("TikTok e Instagram", ["tiktok", "instagram"], "video.mp4", "-tt"),
+                                           ("YouTube", ["youtube"], "video_corto.mp4", "-yt")):
+        try:
+            body = _upload_one(folder, run_id, plats, archivo, sufijo)
+            hechos.append(nombre)
+        except Exception as e:
+            errores.append(f"{nombre}: {e}")
+    if not hechos:
+        raise RuntimeError(" · ".join(errores))
+    body["_donde"] = " y ".join(hechos)
+    if errores:
+        body["warnings"] = (body.get("warnings") or []) + errores
+    return body
+
+
+def _upload_one(folder: Path, run_id: str, plataformas: list[str] | None = None,
+                archivo: str = "video.mp4", sufijo: str = "") -> dict:
     post = json.loads((folder / "post.json").read_text())
     title = post["title"][:95]
     tags = post.get("hashtags", "")
@@ -52,8 +75,9 @@ def _upload(folder: Path, run_id: str) -> dict:
     if post.get("fuentes"):
         yt_desc += "\n\nFuentes:\n" + "\n".join(post["fuentes"][:3])
     largo = post.get("formato") == "largo"  # video largo de los viernes: solo YouTube
-    platforms = [("platform[]", "youtube")] if largo else [
-        ("platform[]", "tiktok"), ("platform[]", "instagram"), ("platform[]", "youtube")]
+    if plataformas is None:
+        plataformas = ["youtube"] if largo else ["tiktok", "instagram", "youtube"]
+    platforms = [("platform[]", x) for x in plataformas]
     data = [
         ("user", config.UPLOADPOST_USER),
         *platforms,
@@ -78,17 +102,17 @@ def _upload(folder: Path, run_id: str) -> dict:
         # Etiqueta de contenido hecho con IA en todas las redes
         ("is_ai_generated", "true"),
         ("async_upload", "true"),
-        ("request_id", f"bolsimetro-{run_id}"),
+        ("request_id", f"bolsimetro-{run_id}{sufijo}"),
     ]
     for t in tags.split()[:10]:
         data.append(("tags[]", t.lstrip("#")))
-    files = {"video": ("video.mp4", open(folder / "video.mp4", "rb"), "video/mp4")}
+    files = {"video": ("video.mp4", open(folder / archivo, "rb"), "video/mp4")}
     thumb = folder / "thumb.jpg"
     if largo and thumb.exists():  # la miniatura solo se puede elegir en videos largos
         files["thumbnail"] = ("thumb.jpg", open(thumb, "rb"), "image/jpeg")
     try:
         r = requests.post(UPLOAD_URL, headers={"Authorization": f"Apikey {config.UPLOADPOST_API_KEY}",
-                                               "Idempotency-Key": f"bolsimetro-{run_id}"},
+                                               "Idempotency-Key": f"bolsimetro-{run_id}{sufijo}"},
                           data=data, files=files, timeout=900)
     finally:
         for _, fh, _ in files.values():
@@ -99,7 +123,8 @@ def _upload(folder: Path, run_id: str) -> dict:
         body = {"raw": r.text[:500]}
     if r.status_code >= 400 or body.get("success") is False:
         raise RuntimeError(f"Upload-Post {r.status_code}: {json.dumps(body)[:400]}")
-    body["_donde"] = "YouTube" if largo else "TikTok, Instagram y YouTube"
+    nombres = {"tiktok": "TikTok", "instagram": "Instagram", "youtube": "YouTube"}
+    body["_donde"] = ", ".join(nombres[x] for x in plataformas)
     return body
 
 

@@ -36,7 +36,7 @@ Contenido hecho con ayuda de IA: activa la etiqueta de "contenido IA" al publica
 - Voz un poco más rápida (`VOICE_SPEED` 1.05) y más pareja (`VOICE_STABILITY` 0.45, `VOICE_STYLE` 0.35, `VOICE_SIMILARITY` 0.80).
 - Procesado tipo locución (quita retumbe, suaviza las "s", empareja el volumen, da presencia) y volumen final a -14 LUFS, el estándar de las redes.
 - La música baja cuando hablas y ya no sube en cada pausita.
-- Los guiones piden frases que fluyan (no todas cortitas) y máximo dos exclamaciones; ahora son de 200 a 220 palabras para seguir pasando de 1 minuto con el ritmo más rápido.
+- Los guiones piden frases que fluyan (no todas cortitas) y máximo dos exclamaciones; el guion viene en tres partes (inicio, dato extra y cierre).
 
 ## Voz más natural: respiro, pausas y tono (diciembre 2026)
 - Al terminar cada frase la voz respira 0.36 s (`VOICE_SENTENCE_GAP`); antes todas las pausas se recortaban a 0.22 s y la voz saltaba de frase en frase sin aire. Dentro de la frase sigue el ritmo rápido (0.22 s). En el video largo, 0.5 s.
@@ -50,3 +50,10 @@ Contenido hecho con ayuda de IA: activa la etiqueta de "contenido IA" al publica
 - **Lunes de Seguro Social** y **Miércoles de impuestos**: esos días el bot busca primero noticias de ese tema y, si hay una útil, el video es de la serie. Dice la frase de la serie antes del veredicto, suma el hashtag de la serie y una línea en la descripción.
 - Si ese día no hay una noticia nueva y útil del tema, no la fuerza: hace el video normal y te avisa en Telegram.
 - El día se cuenta en hora de Nueva York. Para apagar las series, pon la variable `SERIE=no`; para forzar una, `SERIE=lunes` o `SERIE=miercoles`.
+
+## Dos versiones de cada video (desde el 21 dic)
+- Del mismo guion y la misma voz salen dos videos: el **largo** (inicio + dato extra + cierre, más de 1 minuto) va a **TikTok e Instagram**, porque TikTok solo paga videos de más de 1 minuto; el **corto** (sin el dato extra, unos 45-55 segundos) va a **YouTube Shorts**.
+- La voz se pide una sola vez: el corto es el mismo audio con el dato extra recortado, así que no gasta más caracteres de ElevenLabs.
+- Si un día no se puede separar el dato extra, el bot avisa por Telegram y el mismo video va a las 3 redes, como antes.
+- El bot no repite el tema de ayer (ej: Seguro Social dos días seguidos), salvo el lunes y el miércoles de las series.
+
