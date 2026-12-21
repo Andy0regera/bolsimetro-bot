@@ -550,6 +550,8 @@ def run():
         send_text("🎬 El video largo de la semana está listo, pero pesa mucho para Telegram. "
                   "Lo puedes bajar desde GitHub, en la corrida de hoy (Actions → Video semanal).")
     send_text(f"📋 TÍTULO:\n{script['titulo']}\n\nDESCRIPCIÓN:\n{description}\n\n{brand['disclaimer']}\n\n{tags}")
+    if voice.LAST_WARNING:
+        send_text("⚠️ " + voice.LAST_WARNING)
     run_id = os.getenv("GITHUB_RUN_ID")
     if run_id and config.UPLOADPOST_API_KEY:
         send_buttons("📤 ¿Publico este video largo en YouTube (solo YouTube, con su miniatura)?",

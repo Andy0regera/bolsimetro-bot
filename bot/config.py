@@ -25,9 +25,10 @@ UPLOADPOST_USER = os.getenv("UPLOADPOST_USER", "default").strip()  # nombre del 
 # Gancho en alta calidad (Kling) para la primera escena: "si" o "no"
 HOOK_HD = os.getenv("HOOK_HD", "no").strip().lower() in ("si", "sí", "yes", "true", "1")
 
-# Modelo de voz de ElevenLabs: "eleven_multilingual_v2" (el de siempre) o "eleven_v4" (más expresivo,
-# sin control de velocidad; si falla, el bot vuelve solo a v2).
-VOICE_MODEL = os.getenv("VOICE_MODEL", "eleven_multilingual_v2").strip() or "eleven_multilingual_v2"
+# Modelo de voz de ElevenLabs: "eleven_v4" (más expresivo, elegido en la muestra del 21 dic 2026;
+# no tiene control de velocidad) o "eleven_multilingual_v2" (el de antes). Si v4 falla, el bot
+# vuelve solo a v2 y te avisa en Telegram.
+VOICE_MODEL = os.getenv("VOICE_MODEL", "eleven_v4").strip() or "eleven_v4"
 # Velocidad de tu voz en ElevenLabs: 0.7 (lento) a 1.2 (rápido). 1.0 = normal.
 VOICE_SPEED = float(os.getenv("VOICE_SPEED", "1.05"))  # ritmo de los videos virales de noticias
 # Energía de la voz. Estabilidad muy baja y style muy alto suenan exagerados y disparejos

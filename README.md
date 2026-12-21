@@ -42,7 +42,7 @@ Contenido hecho con ayuda de IA: activa la etiqueta de "contenido IA" al publica
 - Al terminar cada frase la voz respira 0.36 s (`VOICE_SENTENCE_GAP`); antes todas las pausas se recortaban a 0.22 s y la voz saltaba de frase en frase sin aire. Dentro de la frase sigue el ritmo rápido (0.22 s). En el video largo, 0.5 s.
 - El guion marca 2 o 3 pausas dramáticas con `[pausa]` (antes de la cifra fuerte, del re-enganche y del veredicto). Esas pausas (0.5 s, `VOICE_PAUSE_MARK`) no se recortan y no salen en los subtítulos.
 - Video largo: cada parte se genera sabiendo lo que se dijo antes y después, así el tono no se reinicia en cada capítulo.
-- Modelo nuevo opcional: `VOICE_MODEL=eleven_v4` (más expresivo, sin control de velocidad). Si v4 falla, el bot usa v2 solo y te avisa. Por defecto sigue v2.
+- Modelo de voz: **Eleven v4** por defecto (más expresivo, elegido en la muestra del 21 dic; no tiene control de velocidad). Si v4 falla, el bot usa v2 solo y te avisa. Para volver a v2: `VOICE_MODEL=eleven_multilingual_v2`.
 - **Muestra para comparar** (workflow "Muestra de voz"): manda a Telegram 3 audios del mismo texto (antes, nuevo v2, nuevo v4). Gasta unos 750 caracteres.
 
 ## Series fijas (lunes y miércoles)
