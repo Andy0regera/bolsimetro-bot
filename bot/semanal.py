@@ -395,10 +395,13 @@ def build_weekly(script: dict, work: Path, clips_por_parte: list[list[Path]]) ->
         else:
             chapters.append((t, titulo))
         raw = work / f"voz{i}.mp3"
-        words = synthesize(texto, raw)
+        # Lo que se dice antes y después: la voz sigue con el mismo tono de una parte a otra.
+        antes = partes[i - 1][1] if i > 0 else ""
+        despues = partes[i + 1][1] if i + 1 < len(partes) else ""
+        words = synthesize(texto, raw, previous_text=antes, next_text=despues)
         wav = work / f"voz{i}.wav"
         tight = work / f"voz{i}_ritmo.wav"
-        words = voice.tighten_gaps(raw, words, tight, max_gap=0.35)
+        words = voice.tighten_gaps(raw, words, tight, max_gap=0.35, sentence_gap=0.5)
         words = voice.add_pauses(tight, words, wav)
         dur = audio_duration(wav)
         audio_parts.append(wav)
@@ -547,6 +550,8 @@ def run():
         send_text("🎬 El video largo de la semana está listo, pero pesa mucho para Telegram. "
                   "Lo puedes bajar desde GitHub, en la corrida de hoy (Actions → Video semanal).")
     send_text(f"📋 TÍTULO:\n{script['titulo']}\n\nDESCRIPCIÓN:\n{description}\n\n{brand['disclaimer']}\n\n{tags}")
+    if voice.LAST_WARNING:
+        send_text("⚠️ " + voice.LAST_WARNING)
     run_id = os.getenv("GITHUB_RUN_ID")
     if run_id and config.UPLOADPOST_API_KEY:
         send_buttons("📤 ¿Publico este video largo en YouTube (solo YouTube, con su miniatura)?",

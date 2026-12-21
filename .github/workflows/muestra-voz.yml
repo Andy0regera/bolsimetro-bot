@@ -1,0 +1,42 @@
+name: Muestra de voz
+
+# Manda a tu Telegram 3 audios cortos del mismo texto (antes, nuevo v2, nuevo v4) para comparar.
+# Gasta unos 750 caracteres de ElevenLabs. Se corre a mano o al poner la etiqueta "muestra-voz" en un PR.
+on:
+  workflow_dispatch:
+    inputs:
+      idioma:
+        description: "es = Bolsímetro, en = WalletMeter"
+        default: "es"
+      texto:
+        description: "Texto de prueba (opcional). Usa [pausa] para marcar pausas."
+        default: ""
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  muestra:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'muestra-voz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar ffmpeg y librerías
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          pip install -r requirements.txt
+      - name: Crear la muestra y mandarla a Telegram
+        env:
+          BOT_LANG: ${{ github.event.inputs.idioma || 'es' }}
+          MUESTRA_TEXTO: ${{ github.event.inputs.texto || '' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: python -m bot.muestra_voz

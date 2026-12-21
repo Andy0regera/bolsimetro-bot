@@ -5,6 +5,7 @@
 """
 import asyncio
 import base64
+import re
 from pathlib import Path
 
 import requests
@@ -29,26 +30,91 @@ def _words_from_chars(chars, starts, ends):
     return words
 
 
-def _elevenlabs(text: str, out_mp3: Path) -> list[dict]:
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{config.ELEVENLABS_VOICE_ID}/with-timestamps"
+# --- Pausas marcadas en el guion ----------------------------------------------
+# El guion puede traer [pausa] en los momentos fuertes. Se convierte en una pausa real de la voz
+# (break en ElevenLabs v2, "..." en v4) y esa pausa NO se recorta después.
+PAUSE_MARK = re.compile(r"\s*\[(?:pausa|pause)\]\s*", re.I)
+
+
+def _prepare(text: str, model: str) -> str:
+    if model.startswith("eleven_v4") or model.startswith("eleven_v3"):
+        rep = " ... "
+    else:
+        rep = f' <break time="{config.VOICE_PAUSE_MARK:.2f}s" /> '
+    return PAUSE_MARK.sub(rep, text).strip()
+
+
+def _clean_words(words: list[dict]) -> list[dict]:
+    """Quita de los subtítulos los pedazos de la etiqueta de pausa y marca la palabra anterior."""
+    out = []
+    for w in words:
+        t = w["text"]
+        if (t.startswith("<break") or t.startswith("time=") or t.endswith("/>") or t == "<"
+                or not t.strip(".…")):
+            if out:
+                out[-1]["pause_after"] = True
+            continue
+        if t.endswith("...") or t.endswith("…"):
+            w = dict(w, text=t.rstrip(".…"), pause_after=True)
+        out.append(w)
+    return out
+
+
+def _post(url: str, body: dict) -> dict:
     r = requests.post(
         url,
         headers={"xi-api-key": config.ELEVENLABS_API_KEY, "Content-Type": "application/json"},
-        json={
-            "text": text,
-            "model_id": "eleven_multilingual_v2",
-            "voice_settings": {"stability": config.VOICE_STABILITY, "similarity_boost": config.VOICE_SIMILARITY, "style": config.VOICE_STYLE, "use_speaker_boost": True, "speed": config.VOICE_SPEED},
-        },
-        timeout=180,
+        json=body,
+        timeout=240,
     )
     if r.status_code != 200:
         raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:300]}")
-    data = r.json()
+    return r.json()
+
+
+def _elevenlabs_v2(text: str, out_mp3: Path, previous_text: str = "", next_text: str = "") -> list[dict]:
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{config.ELEVENLABS_VOICE_ID}/with-timestamps"
+    body = {
+        "text": _prepare(text, "eleven_multilingual_v2"),
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {"stability": config.VOICE_STABILITY, "similarity_boost": config.VOICE_SIMILARITY,
+                           "style": config.VOICE_STYLE, "use_speaker_boost": True, "speed": config.VOICE_SPEED},
+    }
+    # Texto de antes y de después: la voz mantiene el mismo tono entre las partes del video largo.
+    if previous_text:
+        body["previous_text"] = PAUSE_MARK.sub(" ", previous_text)[-600:]
+    if next_text:
+        body["next_text"] = PAUSE_MARK.sub(" ", next_text)[:600]
+    data = _post(url, body)
     out_mp3.write_bytes(base64.b64decode(data["audio_base64"]))
     al = data["alignment"]
-    return _words_from_chars(
+    return _clean_words(_words_from_chars(
         al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
-    )
+    ))
+
+
+def _elevenlabs_v4(text: str, out_mp3: Path, previous_text: str = "", next_text: str = "") -> list[dict]:
+    """Eleven v4 (más expresivo). Va por la API de diálogo con una sola voz. No tiene control de velocidad."""
+    t = _prepare(text, config.VOICE_MODEL)
+    if len(t) > 1950:
+        raise RuntimeError(f"texto de {len(t)} caracteres, v4 acepta hasta 2000 por pedido")
+    body = {
+        "inputs": [{"text": t, "voice_id": config.ELEVENLABS_VOICE_ID}],
+        "model_id": config.VOICE_MODEL,
+        "settings": {"stability": config.VOICE_STABILITY, "similarity": config.VOICE_SIMILARITY},
+    }
+    if previous_text:
+        body["previous_text"] = PAUSE_MARK.sub(" ", previous_text)[-100:]
+    if next_text:
+        body["future_text"] = PAUSE_MARK.sub(" ", next_text)[:100]
+    data = _post("https://api.elevenlabs.io/v1/text-to-dialogue/with-timestamps", body)
+    al = data.get("alignment") or data.get("normalized_alignment")
+    if not al:
+        raise RuntimeError("v4 no devolvió los tiempos de las palabras")
+    out_mp3.write_bytes(base64.b64decode(data["audio_base64"]))
+    return _clean_words(_words_from_chars(
+        al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+    ))
 
 
 async def _edge_async(text: str, out_mp3: Path) -> list[dict]:
@@ -71,16 +137,25 @@ async def _edge_async(text: str, out_mp3: Path) -> list[dict]:
 LAST_WARNING = ""
 
 
-def synthesize(text: str, out_mp3: Path) -> list[dict]:
-    """Usa tu voz clonada; si falla, usa la voz de prueba y deja un aviso."""
+def synthesize(text: str, out_mp3: Path, previous_text: str = "", next_text: str = "") -> list[dict]:
+    """Usa tu voz clonada; si falla, usa la voz de prueba y deja un aviso.
+
+    previous_text / next_text: lo que se dice justo antes y después (video largo), para que el tono
+    siga igual entre partes. Con VOICE_MODEL=eleven_v4, si v4 falla se vuelve a v2 sin avisar al video."""
     global LAST_WARNING
     if config.ELEVENLABS_API_KEY and config.ELEVENLABS_VOICE_ID:
+        if config.VOICE_MODEL.startswith("eleven_v4"):
+            try:
+                return _elevenlabs_v4(text, out_mp3, previous_text, next_text)
+            except Exception as e:
+                LAST_WARNING = f"La voz v4 falló ({e}). Usé la voz v2 de siempre."
+                print("[voz]", LAST_WARNING)
         try:
-            return _elevenlabs(text, out_mp3)
+            return _elevenlabs_v2(text, out_mp3, previous_text, next_text)
         except Exception as e:
             LAST_WARNING = f"No pude usar tu voz de ElevenLabs ({e}). Usé la voz de prueba."
             print("[voz]", LAST_WARNING)
-    return asyncio.run(_edge_async(text, out_mp3))
+    return asyncio.run(_edge_async(PAUSE_MARK.sub(", ", text), out_mp3))
 
 
 def caption_chunks(words: list[dict], max_chars: int = 34, max_words: int = 7) -> list[dict]:
@@ -211,26 +286,43 @@ def add_pauses(audio_in: Path, words: list[dict], audio_out: Path,
         while ci < len(cuts) and w["start"] >= cuts[ci][0]:
             offset += cuts[ci][1]
             ci += 1
-        shifted.append({"text": w["text"], "start": w["start"] + offset, "end": w["end"] + offset})
+        shifted.append(dict(w, start=w["start"] + offset, end=w["end"] + offset))
     return shifted
 
 
 # --- Ritmo de los videos virales: sin silencios muertos ----------------------
 def tighten_gaps(audio_in: Path, words: list[dict], audio_out: Path,
-                 max_gap: float | None = None, lead: float = 0.05) -> list[dict]:
-    """Acorta los silencios largos entre palabras y frases (como el "jump cut" de los videos virales):
-    ninguna pausa dura más de max_gap segundos y la voz arranca casi en el segundo 0.
-    Corta en el centro de cada pausa, con un fundido corto, así que no se oyen clics."""
+                 max_gap: float | None = None, lead: float = 0.05,
+                 sentence_gap: float | None = None) -> list[dict]:
+    """Acorta los silencios largos entre palabras y frases (como el "jump cut" de los videos virales)
+    y la voz arranca casi en el segundo 0. Corta en el centro de cada pausa, con un fundido corto.
+
+    No todas las pausas son iguales: dentro de la frase o tras una coma se deja max_gap; al final de
+    una frase (. ? !) se deja sentence_gap, para que la voz respire y no suene cortada; y en las pausas
+    marcadas con [pausa] se deja la pausa completa que pidió el guion."""
     if max_gap is None:
         max_gap = config.VOICE_MAX_GAP
+    if sentence_gap is None:
+        sentence_gap = config.VOICE_SENTENCE_GAP
+    sentence_gap = max(sentence_gap, max_gap)
+
+    def allowed(w):
+        if w.get("pause_after"):
+            return max(config.VOICE_PAUSE_MARK, sentence_gap)
+        end = w["text"][-1:]
+        if end in ".?!":
+            return sentence_gap
+        if end in ":":
+            return (max_gap + sentence_gap) / 2
+        return max_gap
     removes = []  # (inicio, fin) en el audio original
     if max_gap > 0 and words:
         if words[0]["start"] > lead + 0.02:
             removes.append((0.0, words[0]["start"] - lead))
         for a, b in zip(words, words[1:]):
-            gap = b["start"] - a["end"]
-            if gap > max_gap + 0.02:
-                mid, cut = (a["end"] + b["start"]) / 2, gap - max_gap
+            gap, keep_gap = b["start"] - a["end"], allowed(a)
+            if gap > keep_gap + 0.02:
+                mid, cut = (a["end"] + b["start"]) / 2, gap - keep_gap
                 removes.append((mid - cut / 2, mid + cut / 2))
     if not removes:
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio_in), "-ar", "44100", "-ac", "1",
@@ -258,6 +350,6 @@ def tighten_gaps(audio_in: Path, words: list[dict], audio_out: Path,
         while ri < len(removes) and removes[ri][1] <= w["start"] + 1e-6:
             removed += removes[ri][1] - removes[ri][0]
             ri += 1
-        out.append({"text": w["text"], "start": max(w["start"] - removed, 0.0), "end": max(w["end"] - removed, 0.0)})
+        out.append(dict(w, start=max(w["start"] - removed, 0.0), end=max(w["end"] - removed, 0.0)))
     print(f"[voz] quité {removed:.2f} s de silencios ({len(removes)} pausas acortadas)")
     return out
