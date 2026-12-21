@@ -200,5 +200,19 @@
       "https://www.ssa.gov/blog/en/posts/2026-12-10.html",
       "https://www.fox4news.com/news/lost-social-security-card-replace-online-every-state"
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "topic": "Seguro Social: un año en blanco te cuesta cada mes",
+    "verdict": "ayuda",
+    "verdict_reason": "Corregir un año faltante en tu historial puede subir tu cheque de jubilación cada mes.",
+    "palabra_clave": "Seguro Social",
+    "formato": "historia",
+    "serie": "Lunes de Seguro Social",
+    "fuentes": [
+      "https://www.ssa.gov/pubs/EN-05-10081.pdf",
+      "https://www.unotv.com/us/actualidad-us/tu-historial-del-seguro-social-tiene-errores-tienes-3-anos-y-3-meses-para-corregirlos/",
+      "https://247wallst.com/personal-finance/2026/12/20/her-social-security-check-is-based-on-the-earnings-record-the-government-keeps-a-missing-year-can-shrink-it-and-she-has-a-time-limit-to-fix-it/"
+    ]
   }
 ]
