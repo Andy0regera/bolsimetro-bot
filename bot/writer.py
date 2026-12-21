@@ -23,6 +23,7 @@ Reglas:
 - Además del gancho, máximo UNA pregunta corta y natural ("¿Y sabes qué?", "¿Te suena?"). Nunca preguntas largas ni formales.
 - Energía de quien cuenta algo que le importa, con ganas, pero natural, sin gritar. Máximo DOS signos de exclamación en todo el guion, solo en las frases clave (¡Ojo!).
 - No uses puntos suspensivos (…) ni punto y coma (;). La voz se lee en voz alta: mezcla frases cortas con otras medianas unidas con comas, "y", "pero" o "porque", como habla la gente. Si todas las frases son cortitas y separadas por punto, la voz suena entrecortada.
+- Marca con [pausa] de DOS a TRES pausas dramáticas, solo en los momentos fuertes: justo antes del dato o la cifra más impactante, justo antes de una frase de re-enganche y justo antes de "Y el Bolsímetro dice:". Ej: "Y el aumento es de [pausa] cuarenta dólares al mes." Nunca más de tres. [pausa] no cuenta como palabra.
 - Escribe los números con palabras, como se dicen en voz alta.
 - Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien.
 - Los consejos de "qué puedes hacer" deben servirle a CUALQUIER persona que vea el video, viva donde viva (no solo a quienes viven en la ciudad de la noticia). No le pidas a la gente que vote de una forma u otra.
@@ -56,6 +57,7 @@ Rules:
 - Besides the hook, at most ONE short natural question ("You know what?", "Sound familiar?"). Never long or formal questions.
 - The energy of someone telling you something that matters, upbeat but natural, never shouting. At most TWO exclamation marks in the whole script, only on key lines (Heads up!).
 - Do not use ellipses (…) or semicolons (;). The script is read aloud: mix short sentences with medium ones joined by commas, "and", "but" or "because", the way people talk. If every sentence is short and ends in a period, the voice sounds choppy.
+- Mark TWO to THREE dramatic pauses with [pause], only at strong moments: right before the most striking number or fact, right before a re-engagement line and right before "And the WalletMeter says:". E.g. "And the increase is [pause] forty dollars a month." Never more than three. [pause] does not count as a word.
 - Write numbers as words, the way they are said aloud.
 - No rapid lists or piled-up data: explain ONE thing well.
 - The "what you can do" tips must help ANY viewer wherever they live (not only people in the city from the news). Never tell people how to vote.

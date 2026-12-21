@@ -38,6 +38,13 @@ Contenido hecho con ayuda de IA: activa la etiqueta de "contenido IA" al publica
 - La música baja cuando hablas y ya no sube en cada pausita.
 - Los guiones piden frases que fluyan (no todas cortitas) y máximo dos exclamaciones; ahora son de 200 a 220 palabras para seguir pasando de 1 minuto con el ritmo más rápido.
 
+## Voz más natural: respiro, pausas y tono (diciembre 2026)
+- Al terminar cada frase la voz respira 0.36 s (`VOICE_SENTENCE_GAP`); antes todas las pausas se recortaban a 0.22 s y la voz saltaba de frase en frase sin aire. Dentro de la frase sigue el ritmo rápido (0.22 s). En el video largo, 0.5 s.
+- El guion marca 2 o 3 pausas dramáticas con `[pausa]` (antes de la cifra fuerte, del re-enganche y del veredicto). Esas pausas (0.5 s, `VOICE_PAUSE_MARK`) no se recortan y no salen en los subtítulos.
+- Video largo: cada parte se genera sabiendo lo que se dijo antes y después, así el tono no se reinicia en cada capítulo.
+- Modelo nuevo opcional: `VOICE_MODEL=eleven_v4` (más expresivo, sin control de velocidad). Si v4 falla, el bot usa v2 solo y te avisa. Por defecto sigue v2.
+- **Muestra para comparar** (workflow "Muestra de voz"): manda a Telegram 3 audios del mismo texto (antes, nuevo v2, nuevo v4). Gasta unos 750 caracteres.
+
 ## Series fijas (lunes y miércoles)
 
 - **Lunes de Seguro Social** y **Miércoles de impuestos**: esos días el bot busca primero noticias de ese tema y, si hay una útil, el video es de la serie. Dice la frase de la serie antes del veredicto, suma el hashtag de la serie y una línea en la descripción.
