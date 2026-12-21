@@ -16,7 +16,11 @@ Reglas:
 - Sin opiniones políticas ni de partidos. Habla del efecto en el bolsillo, no de quién tiene la culpa.
 - No des asesoría financiera personal ("compra esta acción"). Puedes dar consejos generales y prudentes (comparar precios, revisar gastos).
 - El gancho (primera frase) debe atrapar en 2 segundos, con tono de CHISME: como cuando un amigo te dice "¿Sabías que…?" y no puedes dejar de escuchar.
-- Guion hablado de 200 a 220 palabras (el video DEBE pasar de 1 minuto para que TikTok lo monetice, y la voz va a ritmo rápido sin silencios).
+- El guion se entrega en TRES partes, porque del mismo guion salen DOS videos: uno corto para YouTube Shorts (inicio + cierre, de 45 a 55 segundos) y uno largo para TikTok e Instagram (inicio + dato extra + cierre, más de 1 minuto, que es lo que TikTok paga):
+  * script_inicio (115 a 130 palabras): desde el gancho hasta "qué puedes hacer".
+  * dato_extra (50 a 60 palabras): UN dato extra útil y confirmado que no esté en el inicio (a quién más le aplica, una fecha que guardar, el error más común o un ejemplo con otra cifra). Debe entenderse solo, y el cierre NO puede depender de él, porque en el video corto se quita.
+  * script_cierre (25 a 35 palabras): la frase que retoma el gancho, la frase para compartir y "Y el Bolsímetro dice:".
+  El inicio + el cierre deben sonar completos y naturales sin el dato extra.
 - Tono CONVERSACIONAL de latino en Estados Unidos, como un amigo que te cuenta algo importante: relajado, con energía, sin sonar a noticiero ni a lectura.
 - Usa muletillas naturales del habla latina para enlazar ideas: "Mira,", "Fíjate,", "O sea,", "La cosa es esta:", "Y aquí viene lo bueno:", "Ojo con esto:".
 - El GANCHO inicial abre una curiosidad. Usa el TIPO DE GANCHO que te doy en el mensaje y no repitas siempre la misma frase ("¿Sabías que…?" solo de vez en cuando). Después va el dato más sorprendente del titular.
@@ -35,12 +39,13 @@ Reglas:
 - Aporta algo propio que no esté en la noticia: la cuenta, a quién le aplica y a quién no, o el error más común. Nunca leas ni resumas el titular sin más.
 - Termina con: "Y el Bolsímetro dice:" (sin decir el veredicto en voz; el video lo muestra).
 - REGLAS DE ALCANCE (muy importantes):
-  1) El GANCHO (primera frase) le habla DIRECTO a quien le afecta y trae una CIFRA o FECHA concreta. Ej: "Si cobras Seguro Social, ojo: te pueden quitar hasta la mitad de tu cheque." o "Si debes en tu tarjeta, desde enero vas a pagar cuarenta dólares más." Puede llevar el tono de chisme ("Ojo", "Nadie te lo está diciendo"), pero la persona debe pensar en 2 segundos: "esto es para mí".
+  1) El GANCHO (primera frase) le habla DIRECTO a quien le afecta y trae una CIFRA o FECHA concreta dentro de las primeras SEIS palabras (que se oiga en el primer segundo). Ej: "Si cobras Seguro Social, ojo: te pueden quitar hasta la mitad de tu cheque." o "Si debes en tu tarjeta, desde enero vas a pagar cuarenta dólares más." Puede llevar el tono de chisme ("Ojo", "Nadie te lo está diciendo"), pero la persona debe pensar en 2 segundos: "esto es para mí".
   2) Di la PALABRA CLAVE del tema (ej: "Seguro Social", "IRS", "reembolso de impuestos", "tarjeta de crédito", "renta") en la primera frase, tal como la gente la buscaría en TikTok.
   3) Justo antes del cierre, una frase corta para COMPARTIR que nombre a quién mandárselo. Ej: "Mándale este video a alguien que cobra Seguro Social." o "Compártelo con quien todavía no ha declarado sus impuestos."
   4) La frase anterior a la de compartir RESPONDE o retoma el gancho del inicio (cierra el círculo), para que dé ganas de volver a verlo.
   5) Cada video deja algo ÚTIL y concreto (una fecha, a quién le aplica, qué revisar), para que la gente lo guarde.
-- No repitas temas recientes de la lista que te doy.""",
+- No repitas temas recientes de la lista que te doy, y nunca el mismo tema de AYER (te lo digo en el mensaje).
+- Prefiere la noticia más NUEVA que traiga una cifra en dólares o una fecha concreta: esas son las que más se ven.""",
     "en": """You write scripts for "WalletMeter", a short-video channel (TikTok, YouTube Shorts, Reels) for working families in the United States.
 Each video takes ONE money headline of the day and explains, in plain, friendly language, how it affects people's wallets.
 At the end, the "WalletMeter" gives its verdict: "golpea" (costs people money), "neutral", or "ayuda" (saves or gives people money).
@@ -50,7 +55,11 @@ Rules:
 - No political or partisan opinions. Talk about the effect on wallets, not who is to blame.
 - No personal financial advice ("buy this stock"). General, prudent tips are fine (compare prices, review expenses).
 - The hook (first sentence) must grab attention in 2 seconds with a GOSSIP feel, like a friend saying "Did you know...?" so you can't stop listening.
-- Spoken script of 200 to 220 words (the video MUST run over 1 minute to be monetized on TikTok, and the voice is read at a fast pace with no dead air).
+- The script comes in THREE parts, because the same script makes TWO videos: a short one for YouTube Shorts (opening + close, 45 to 55 seconds) and a long one for TikTok and Instagram (opening + extra fact + close, over 1 minute, which is what TikTok pays for):
+  * script_inicio (115 to 130 words): from the hook through "what you can do".
+  * dato_extra (50 to 60 words): ONE extra useful, confirmed fact that is not in the opening (who else it applies to, a date to save, the most common mistake or an example with another figure). It must stand on its own and the close must NOT depend on it, because the short video drops it.
+  * script_cierre (25 to 35 words): the line that echoes the hook, the share line and "And the WalletMeter says:".
+  Opening + close must sound complete and natural without the extra fact.
 - CONVERSATIONAL tone, like a friend telling you something that matters: relaxed but energetic, never like a newscast or someone reading.
 - Use natural spoken connectors: "Look,", "Here's the thing:", "So,", "And this is the part nobody tells you:", "Heads up:".
 - The opening HOOK opens a curiosity gap. Use the HOOK TYPE given in the message and do not always repeat the same phrase ("Did you know...?" only now and then). Then comes the most surprising fact in the headline.
@@ -69,12 +78,13 @@ Rules:
 - Add something of your own that is not in the news: the math, who it applies to and who it doesn't, or the most common mistake. Never just read or summarize the headline.
 - End with: "And the WalletMeter says:" (do not say the verdict aloud; the video shows it).
 - REACH RULES (very important):
-  1) The HOOK (first sentence) speaks DIRECTLY to who is affected and includes a concrete NUMBER or DATE. E.g. "If you get Social Security, heads up: they can take up to half your check."
+  1) The HOOK (first sentence) speaks DIRECTLY to who is affected and includes a concrete NUMBER or DATE within the first SIX words (heard in the first second). E.g. "If you get Social Security, heads up: they can take up to half your check."
   2) Say the topic KEYWORD (e.g. "Social Security", "IRS", "tax refund", "credit card", "rent") in the first sentence, the way people search for it.
   3) Right before the close, a short SHARE line naming who to send it to. E.g. "Send this to someone who gets Social Security."
   4) The sentence before the share line answers or echoes the opening hook (closes the loop) so people want to rewatch.
   5) Every video leaves something USEFUL and concrete (a date, who it applies to, what to check) so people save it.
-- Do not repeat recent topics from the list provided.""",
+- Do not repeat recent topics from the list provided, and never YESTERDAY'S topic (given in the message).
+- Prefer the NEWEST story with a dollar figure or a concrete date: those get the most views.""",
 }
 
 # Formatos que rotan cada día para que los videos no salgan todos iguales
@@ -184,10 +194,12 @@ TOOL = {
         "properties": {
             "headline_index": {"type": "integer", "description": "Número del titular elegido"},
             "hook_title": {"type": "string", "description": "Titular corto para la pantalla, máx 70 caracteres"},
-            "script": {"type": "string", "description": "Guion hablado completo, 200-220 palabras, conversacional, gancho impactante, máximo una pregunta corta"},
+            "script_inicio": {"type": "string", "description": "Parte 1 del guion hablado, 115-130 palabras: del gancho (con la cifra o fecha en las primeras 6 palabras) hasta 'qué puedes hacer'. Conversacional, máximo una pregunta corta."},
+            "dato_extra": {"type": "string", "description": "Parte 2, 50-60 palabras: UN dato extra útil y confirmado que no esté en el inicio. Se entiende solo. Solo va en la versión larga (TikTok e Instagram)."},
+            "script_cierre": {"type": "string", "description": "Parte 3, 25-35 palabras: frase que retoma el gancho, frase para compartir y 'Y el Bolsímetro dice:'. No depende del dato extra."},
             "verdict": {"type": "string", "enum": ["golpea", "neutral", "ayuda"]},
             "verdict_reason": {"type": "string", "description": "Una frase corta que explica el veredicto"},
-            "video_title": {"type": "string", "description": "Título para YouTube/TikTok: máx 60 caracteres ANTES del #shorts, con la palabra clave al principio, y #shorts al final"},
+            "video_title": {"type": "string", "description": "Título para YouTube/TikTok: máx 60 caracteres ANTES del #shorts, con la palabra clave al principio y la cifra o la fecha (ej: 'Salario mínimo 2027: sube el 1 de enero en 16 estados'), y #shorts al final"},
             "description": {"type": "string", "description": "2-3 frases para la descripción. La PRIMERA frase empieza con la palabra clave del tema tal como la gente la busca (ej: 'Seguro Social 2027: ...'). Termina invitando a comentar con una pregunta corta (ej: '¿A ti te golpea o te ayuda? Comenta 🔴 o 🟢')."},
             "hashtags": {"type": "array", "items": {"type": "string"},
                          "description": "4 hashtags ESPECÍFICOS del tema que la gente busca (ej: #segurosocial #cheques #jubilados #ssa), cada uno con # y sin espacios. Nada genérico como #viral o #fyp."},
@@ -203,7 +215,7 @@ TOOL = {
             "scenes": {"type": "array", "items": {"type": "string"},
                        "description": "16 escenas EN INGLÉS, en el orden del guion, para generar video con IA (una cada ~5 segundos). Cada una: 1-2 frases que describan UNA toma cinematográfica realista y concreta (lugar, acción, cámara), por ejemplo 'Close-up of a hand holding a grocery receipt in a supermarket aisle, camera slowly pushes in'. La escena 0 es el GANCHO: la más impactante y visual. Escenas de la vida diaria en Estados Unidos relacionadas con la noticia: casas, tiendas, gasolineras, facturas, billetes, calendarios, oficinas, calles. Personas de espaldas, de lejos o solo manos y objetos (evita caras en primer plano). Evita letreros, carteles, pantallas y papeles con texto legible (la IA los dibuja mal). Nada de texto ni números escritos en pantalla, ni logos, ni personas famosas, ni banderas o símbolos políticos, ni violencia."},
         },
-        "required": ["headline_index", "hook_title", "script", "fuente_corta", "palabra_clave", "verdict", "verdict_reason", "video_title", "description", "hashtags", "broll_query", "broll_queries", "scenes"],
+        "required": ["headline_index", "hook_title", "script_inicio", "dato_extra", "script_cierre", "fuente_corta", "palabra_clave", "verdict", "verdict_reason", "video_title", "description", "hashtags", "broll_query", "broll_queries", "scenes"],
     },
 }
 
@@ -243,9 +255,68 @@ def _ask(client, lang, user, web=True):
         return _ask(client, lang, user, web=False)
 
 
-def write_script(headlines: list[dict], recent_topics: list[str], serie: dict | None = None) -> dict:
+# Familias de temas: para no repetir el mismo tema dos días seguidos aunque cambie la palabra
+# ("tarjeta del Seguro Social" y "SSI" son el mismo tema para quien ve el canal).
+FAMILIAS = [
+    ("Seguro Social", ["seguro social", " ssi", " ssdi", " ssa", "medicare", "jubilad", "jubilaci",
+                       "social security", "retire"]),
+    ("impuestos", [" irs", "impuesto", "itin", "reembolso", "declaraci", "tributari", " tax", "tax "]),
+    ("tarjetas y deudas", ["tarjeta de crédito", "tarjetas de crédito", "deuda", "credit card", "debt"]),
+    ("renta y vivienda", ["renta", "alquiler", "desalojo", "vivienda", " rent", "eviction", "housing"]),
+    ("SNAP y beneficios", ["snap", "cupones", "estímulo", "stimulus", "food stamps"]),
+    ("remesas", ["remesa", "remittance"]),
+]
+
+
+def familia(texto: str) -> str:
+    t = f" {(texto or '').lower()} "
+    for nombre, claves in FAMILIAS:
+        if any(k in t for k in claves):
+            return nombre
+    return (texto or "").strip().lower()[:40]
+
+
+def tema_de_ayer(hist: list[dict]) -> str:
+    """La familia del último video guardado (el de ayer), o "" si no hay."""
+    if not hist:
+        return ""
+    e = hist[-1]
+    return familia(e.get("palabra_clave") or e.get("topic", ""))
+
+
+def armar_versiones(data: dict) -> dict:
+    """Une las 3 partes: script (largo, TikTok/Instagram) y script_corto (YouTube, sin el dato extra)."""
+    ini = (data.get("script_inicio") or "").strip()
+    extra = (data.get("dato_extra") or "").strip()
+    cie = (data.get("script_cierre") or "").strip()
+    if ini and cie:
+        data["script"] = " ".join(x for x in (ini, extra, cie) if x)
+        data["script_corto"] = f"{ini} {cie}" if extra else None
+    else:  # respuesta en el formato viejo: un solo video
+        data["script_corto"] = None
+    return data
+
+
+def _entrega(msg) -> dict:
+    for b in msg.content:
+        if getattr(b, "type", "") == "tool_use":
+            return dict(b.input)
+    text = "".join(getattr(b, "text", "") for b in msg.content)  # respaldo: buscar JSON en el texto
+    print("[writer] respuesta sin tool_use:", msg.stop_reason, text[:500])
+    return _extract_json(text)
+
+
+def write_script(headlines: list[dict], recent_topics: list[str], serie: dict | None = None,
+                 ayer: str = "") -> dict:
+    """ayer: familia del tema del último video. Hoy no se repite, salvo que hoy toque la serie de ese tema."""
     lang = config.LANG
     client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+    serie_fam = familia(serie["tema"]) if serie else ""
+    bloquear = ayer if ayer and ayer != serie_fam else ""
+    if bloquear:  # quitar de la lista los titulares del tema de ayer (si quedan suficientes)
+        otros = [h for h in headlines if familia(h["title"]) != bloquear]
+        if len(otros) >= 5:
+            headlines = otros
     listing = "\n".join(
         f"{i}. {h['title']}" + (f" ({h['source']})" if h["source"] else "")
         for i, h in enumerate(headlines)
@@ -259,7 +330,7 @@ def write_script(headlines: list[dict], recent_topics: list[str], serie: dict | 
             f"SERIE DEL DÍA: hoy es \"{serie['nombre']}\". Elige un titular sobre {serie['tema']} que le sirva "
             "de verdad a quien lo ve y que no repita un tema reciente. Si hay uno, el video es de la serie: "
             f"pon es_de_la_serie en true y, justo antes de \"Y el Bolsímetro dice:\", di esta frase tal cual: "
-            f"\"{serie['cierre']}\" (cuenta dentro de las 200 a 220 palabras). Si hoy no hay ninguna noticia "
+            f"\"{serie['cierre']}\" (va en script_cierre y cuenta dentro de sus palabras). Si hoy no hay ninguna noticia "
             "nueva y útil de ese tema, no la fuerces: elige el mejor titular de los demás, pon es_de_la_serie "
             "en false y no menciones la serie.\n\n"
         )
@@ -267,17 +338,19 @@ def write_script(headlines: list[dict], recent_topics: list[str], serie: dict | 
         serie_txt
         + f"FORMATO DEL DÍA: {nombre}. {estructura}\nTIPO DE GANCHO: {gancho}\n\n"
         f"Titulares de hoy:\n{listing}\n\nTemas recientes (no repetir):\n{recent}\n\n"
-        "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. PRIORIDAD: prefiere noticias que le QUITAN, le DAN o le COBRAN dinero directamente a la persona (Seguro Social, IRS e impuestos, multas, reembolsos, cheques y beneficios, cupones SNAP, Medicare/Medicaid, renta, facturas, cobros y comisiones, tarjetas de crédito, remesas, estafas, fechas límite). Estas son las que más ven nuestros seguidores. Elige noticias de economía general (Reserva Federal, tasas, inflación, informes de empleo) SOLO si es algo muy grande del día o si no hay ninguna de impacto directo. En esos casos, el gancho debe explicar el efecto directo en el bolsillo (ej: lo que pasa con tu tarjeta), no el dato económico. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
+        + (f"TEMA DE AYER: {bloquear}. Hoy NO elijas ese tema: la gente se cansa si sale dos días seguidos.\n\n"
+           if bloquear else "")
+        + "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. PRIORIDAD: prefiere noticias que le QUITAN, le DAN o le COBRAN dinero directamente a la persona (Seguro Social, IRS e impuestos, multas, reembolsos, cheques y beneficios, cupones SNAP, Medicare/Medicaid, renta, facturas, cobros y comisiones, tarjetas de crédito, remesas, estafas, fechas límite). Estas son las que más ven nuestros seguidores. Elige noticias de economía general (Reserva Federal, tasas, inflación, informes de empleo) SOLO si es algo muy grande del día o si no hay ninguna de impacto directo. En esos casos, el gancho debe explicar el efecto directo en el bolsillo (ej: lo que pasa con tu tarjeta), no el dato económico. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
     )
-    msg = _ask(client, lang, user, web=True)
-    data = None
-    for b in msg.content:
-        if getattr(b, "type", "") == "tool_use":
-            data = dict(b.input)
-    if data is None:  # respaldo: buscar JSON en el texto
-        text = "".join(getattr(b, "text", "") for b in msg.content)
-        print("[writer] respuesta sin tool_use:", msg.stop_reason, text[:500])
-        data = _extract_json(text)
+    data = _entrega(_ask(client, lang, user, web=True))
+    if bloquear and familia(data.get("palabra_clave", "")) == bloquear and not data.get("es_de_la_serie"):
+        print(f"[writer] eligió otra vez el tema de ayer ({bloquear}); le pido otro")
+        try:
+            data = _entrega(_ask(client, lang, user + f"\n\nOJO: ayer ya salió un video de {bloquear}. "
+                                 "Elige un titular de OTRO tema.", web=True))
+        except Exception as e:
+            print(f"[writer] el segundo intento falló ({e}); me quedo con el primero")
+    armar_versiones(data)
     idx = int(data.get("headline_index", 0))
     data["source_headline"] = headlines[idx] if 0 <= idx < len(headlines) else headlines[0]
     if data.get("verdict") not in ("golpea", "neutral", "ayuda"):

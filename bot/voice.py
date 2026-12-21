@@ -353,3 +353,48 @@ def tighten_gaps(audio_in: Path, words: list[dict], audio_out: Path,
         out.append(dict(w, start=max(w["start"] - removed, 0.0), end=max(w["end"] - removed, 0.0)))
     print(f"[voz] quité {removed:.2f} s de silencios ({len(removes)} pausas acortadas)")
     return out
+
+
+# --- Dos versiones del mismo audio: corta (YouTube) y larga (TikTok/Instagram) -------
+def _tokens(text: str) -> list[str]:
+    toks = PAUSE_MARK.sub(" ", text).split()
+    return [re.sub(r"[^\wáéíóúüñ]", "", t.lower()) for t in toks if t.strip(".…")]
+
+
+def _norm(w: str) -> str:
+    return re.sub(r"[^\wáéíóúüñ]", "", w.lower())
+
+
+def locate_segment(words: list[dict], before_text: str, segment_text: str) -> tuple[int, int] | None:
+    """Índices [i0, i1) de las palabras del dato extra dentro del audio largo, o None si no se encuentran.
+    Comprueba con las primeras y últimas palabras del dato para no cortar en el lugar equivocado."""
+    seg = _tokens(segment_text)
+    if not seg or not words:
+        return None
+    got = [_norm(w["text"]) for w in words]
+    guess = len(_tokens(before_text))
+    n = len(seg)
+    head, tail = seg[:3], seg[-2:]
+    for delta in sorted(range(-6, 7), key=abs):
+        i0 = guess + delta
+        if i0 <= 0 or i0 + len(head) > len(got) or got[i0:i0 + len(head)] != head:
+            continue
+        for d2 in sorted(range(-4, 5), key=abs):
+            i1 = i0 + n + d2
+            if i0 < i1 < len(got) and got[i1 - len(tail):i1] == tail:
+                return i0, i1
+    return None
+
+
+def cut_segment(audio_in: Path, words: list[dict], i0: int, i1: int, audio_out: Path) -> list[dict]:
+    """Quita del audio las palabras [i0, i1) (el dato extra) y corre los tiempos de las que siguen.
+    Corta en el medio de la pausa antes y después del dato, con un fundido corto para que no se note."""
+    t0 = (words[i0 - 1]["end"] + words[i0]["start"]) / 2
+    t1 = (words[i1 - 1]["end"] + words[i1]["start"]) / 2
+    fc = (f"[0:a]atrim=end={t0:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={max(t0 - 0.02, 0):.3f}:d=0.02[a];"
+          f"[0:a]atrim=start={t1:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02[b];"
+          "[a][b]concat=n=2:v=0:a=1[out]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio_in), "-filter_complex", fc,
+                    "-map", "[out]", "-ar", "44100", "-ac", "1", str(audio_out)], check=True)
+    gap = t1 - t0
+    return words[:i0] + [dict(w, start=w["start"] - gap, end=w["end"] - gap) for w in words[i1:]]
