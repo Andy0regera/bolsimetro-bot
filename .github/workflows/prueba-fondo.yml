@@ -25,4 +25,4 @@ jobs:
       - name: Armar un video largo de prueba con voz y clips falsos
         env:
           BOT_LANG: es
-        run: python -m tools.prueba_fondo 40
+        run: python -u -m tools.prueba_fondo 25

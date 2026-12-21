@@ -36,7 +36,7 @@ voice.add_pauses = same
 
 # clips parecidos a los de Pixabay: distintos tamaños y cuadros por segundo
 srcs = ["testsrc2=s=1920x1080:r=25", "mandelbrot=s=1280x720:r=30",
-        "testsrc=s=3840x2160:r=24", "rgbtestsrc=s=1280x720:r=60"]
+        "testsrc=s=2560x1440:r=24", "rgbtestsrc=s=1280x720:r=60"]
 clips = []
 for i, s in enumerate(srcs):
     p = W / f"clip{i}.mp4"
