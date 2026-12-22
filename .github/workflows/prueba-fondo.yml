@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [arreglo-fondo-video-largo]
-    paths: ["bot/semanal.py", "bot/broll.py", "tools/prueba_fondo.py", "tools/prueba_escenas.py", ".github/workflows/prueba-fondo.yml"]
+    paths: ["bot/semanal.py", "bot/broll.py", "tools/prueba_fondo.py", "tools/prueba_escenas.py", "tools/prueba_clips_reales.py", ".github/workflows/prueba-fondo.yml"]
 
 permissions:
   contents: read
@@ -22,6 +22,11 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
           pip install -r requirements.txt
+      - name: Fondo con clips reales de Pixabay (gratis)
+        timeout-minutes: 10
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python -u -m tools.prueba_clips_reales
       - name: Contar cuadros de cada escena con un clip corto
         timeout-minutes: 5
         run: python -u -m tools.prueba_escenas
