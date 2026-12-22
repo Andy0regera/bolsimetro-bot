@@ -1,10 +1,9 @@
 name: Prueba del fondo del video largo (sin costo)
 
 on:
-  workflow_dispatch:
-  push:
-    branches: [arreglo-fondo-video-largo]
-    paths: ["bot/semanal.py", "bot/broll.py", "tools/prueba_fondo.py", "tools/prueba_escenas.py", "tools/prueba_clips_reales.py", ".github/workflows/prueba-fondo.yml"]
+  workflow_dispatch:         # botón "Run workflow": prueba gratis, sin voz ni Claude
+  pull_request:
+    paths: ["bot/semanal.py", "bot/broll.py", "tools/prueba_*.py", ".github/workflows/prueba-fondo.yml"]
 
 permissions:
   contents: read
