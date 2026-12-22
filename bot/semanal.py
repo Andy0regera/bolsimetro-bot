@@ -20,7 +20,7 @@ import anthropic
 from PIL import Image, ImageDraw, ImageFont
 
 from . import config, voice
-from .broll import build_sequence, download, fetch_candidates
+from .broll import build_sequence, download, fetch_candidates, join_scenes, video_duration
 from .config import C
 from .render import (ANGLES, COLORS, FONT_BOLD, FONT_HEAD, FONT_SEMI, FONT_XB, LOUDNORM, SS, VOICE_CHAIN,
                      audio_duration, draw_gauge, s)
@@ -432,11 +432,11 @@ def build_weekly(script: dict, work: Path, clips_por_parte: list[list[Path]]) ->
     total = t + end_secs
 
     # fondo continuo
-    (work / "bg_list.txt").write_text("".join(f"file '{p.name}'\n" for p in bg_parts))
-    bg = work / "fondo.mp4"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "bg_list.txt",
-                    "-vf", f"setpts=N/{FPS}/TB", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast",
-                    "-crf", "23", "-bf", "0", str(bg)], check=True, cwd=work)
+    bg = join_scenes(bg_parts, work / "fondo.mp4", FPS)
+    largo = video_duration(bg)
+    print(f"   Fondo: {largo:.1f} s de {total:.1f} s")
+    if largo < total - 1:
+        raise RuntimeError(f"el fondo del video quedó de {largo:.0f} s y el video dura {total:.0f} s")
 
     # voz + música de fondo que baja cuando hablas
     inputs = []

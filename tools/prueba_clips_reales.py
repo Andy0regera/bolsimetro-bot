@@ -34,3 +34,8 @@ for p in sorted((W / "seq").glob("s*.mp4")):
     print(f"  {p.name}: {probe(p, 'format=duration:stream=nb_frames')} · variación {flat(p, 1.5)}", flush=True)
 if seq:
     print("variación del fondo cada 5 s:", " ".join(f"{t}:{flat(seq, t)}" for t in range(0, 100, 5)), flush=True)
+    from bot.broll import video_duration
+    largo = video_duration(seq)
+    if largo < 95:
+        raise SystemExit(f"❌ FALLA: el fondo quedó de {largo:.1f} s y debía durar ~100 s")
+    print(f"✅ El fondo con clips reales dura {largo:.1f} s", flush=True)
