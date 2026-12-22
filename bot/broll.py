@@ -109,9 +109,34 @@ def build_sequence(clips: list[Path], box_w: int, box_h: int, total: float, out:
             print(f"[broll] escena {k} falló: {e.stderr[-200:]}")
     if not parts:
         return None
-    lst = work / "list.txt"
-    lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-                    "-vf", f"setpts=N/{fps}/TB", "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast",
-                    "-crf", "23", "-bf", "0", str(out)], check=True, cwd=work)
+    join_scenes(parts, out, fps)
+    got = video_duration(out)
+    if got < min(total, len(parts) * seg) - 1:
+        print(f"[broll] ⚠️ el fondo quedó de {got:.1f} s y se esperaban {total:.1f} s")
+    return out
+
+
+def video_duration(p: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def join_scenes(parts: list[Path], out: Path, fps: int = 30) -> Path:
+    """Une videos con el filtro concat (no con el "concat demuxer").
+
+    Con clips reales de Pixabay (25 y 29.97 cuadros por segundo, con y sin audio) el concat demuxer
+    paraba después de las primeras escenas y el resto del fondo quedaba vacío (pantalla azul).
+    El filtro concat vuelve a numerar cada cuadro, así que no importa de qué clip venga."""
+    inputs, fc = [], ""
+    for k, p in enumerate(parts):
+        inputs += ["-i", str(p)]
+        fc += f"[{k}:v]fps={fps},setpts=N/{fps}/TB,format=yuv420p,setsar=1[v{k}];"
+    fc += "".join(f"[v{k}]" for k in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=0[v]"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", fc, "-map", "[v]",
+                    "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-bf", "0",
+                    "-pix_fmt", "yuv420p", str(out)], check=True)
     return out
