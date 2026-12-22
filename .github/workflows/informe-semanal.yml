@@ -1,0 +1,39 @@
+name: Informe semanal de vistas
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"   # lunes ~8:00 a.m. Nueva York (9:00 en horario de verano)
+  workflow_dispatch:        # botón "Run workflow" para probarlo cuando quieras
+
+permissions:
+  contents: write
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar librerías
+        run: pip install requests
+
+      - name: Leer YouTube y mandar el informe a Telegram
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m bot.informe
+
+      - name: Guardar los números de esta semana (para comparar la próxima)
+        if: success()
+        run: |
+          git config user.name "bolsimetro-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/vistas_youtube.json 2>/dev/null || true
+          git commit -m "Vistas YouTube $(date -u +%F)" || { echo "sin cambios"; exit 0; }
+          git pull --rebase origin main && git push

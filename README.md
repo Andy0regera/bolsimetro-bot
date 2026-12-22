@@ -17,6 +17,7 @@ Cada mañana el bot:
 | `ELEVENLABS_API_KEY` | Después | ElevenLabs → Profile → API Keys |
 | `ELEVENLABS_VOICE_ID` | Después | ElevenLabs → Voices → tu voz → ID |
 | `PEXELS_API_KEY` | Opcional | pexels.com/api (clips de fondo gratis) |
+| `YOUTUBE_API_KEY` | Para el informe semanal | Google Cloud → YouTube Data API v3 (gratis, pasos abajo) |
 
 ## Uso
 - **Automático:** todos los días a las ~6:47 a.m. (hora de Nueva York).
@@ -56,4 +57,20 @@ Contenido hecho con ayuda de IA: activa la etiqueta de "contenido IA" al publica
 - La voz se pide una sola vez: el corto es el mismo audio con el dato extra recortado, así que no gasta más caracteres de ElevenLabs.
 - Si un día no se puede separar el dato extra, el bot avisa por Telegram y el mismo video va a las 3 redes, como antes.
 - El bot no repite el tema de ayer (ej: Seguro Social dos días seguidos), salvo el lunes y el miércoles de las series.
+
+## Informe semanal de vistas (lunes 8 a.m.)
+- Cada lunes a las 8 a.m. de Nueva York el workflow **Informe semanal de vistas** te manda a Telegram: suscriptores de hoy y cuántos subieron, los Shorts de los últimos 7 días del mejor al peor (🟢 ganador = más que el promedio, 🔴 flojo = menos de la mitad), el video largo, los videos viejos que más vistas sumaron y el avance hacia las metas del 18 de enero.
+- Solo lee números públicos de YouTube. TikTok e Instagram se siguen revisando a mano.
+- Guarda los números en `data/vistas_youtube.json` para comparar con la semana siguiente.
+- Probar sin internet: `python -m bot.informe --prueba`.
+
+### Sacar la clave de YouTube (una sola vez, en la computadora)
+1. Abre console.cloud.google.com con tu cuenta de Google.
+2. Arriba, toca **Select a project** → **New project** → ponle de nombre `bolsimetro` → **Create**. Si Google te pide aceptar sus términos, eso lo haces tú.
+3. En el buscador de arriba escribe `YouTube Data API v3`, ábrela y toca **Enable**.
+4. Menú de la izquierda: **APIs & Services** → **Credentials** → **Create credentials** → **API key**. Copia la clave.
+5. Toca **Edit API key** (o el nombre de la clave) → en **API restrictions** elige **Restrict key** → marca **YouTube Data API v3** → **Save**.
+6. En GitHub, en este repositorio: **Settings** → **Secrets and variables** → **Actions** → **New repository secret**. Name: `YOUTUBE_API_KEY`, Secret: pega la clave → **Add secret**.
+7. Para probarlo ya: **Actions** → **Informe semanal de vistas** → **Run workflow**. El informe llega a tu Telegram en un minuto.
+- Es gratis: usa unas 10 unidades de las 10,000 diarias que da Google.
 
