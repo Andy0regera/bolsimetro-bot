@@ -31,6 +31,8 @@ from .writer import WEB_SEARCH, pick_clips
 W, H = 1920, 1080
 FPS = 30
 CARD_SECS = 2.6          # tarjeta de capítulo entre secciones
+CLIPS_POR_NOTICIA = 10   # clips distintos por noticia (antes 5: se veían 3 o 4 repetidos)
+ESCENA_SECS = 4.5        # cuánto dura cada escena de clip
 HISTORY = config.ROOT / "data" / f"history_{config.LANG}.json"
 
 SYSTEM = """Eres el guionista de "Bolsímetro", un canal para hispanos en Estados Unidos que explica cómo las noticias de dinero afectan el bolsillo de una familia trabajadora.
@@ -68,7 +70,7 @@ TOOL = {
                         "texto": {"type": "string", "description": "Texto hablado de la sección, 200-260 palabras."},
                         "veredicto": {"type": "string", "enum": ["golpea", "neutral", "ayuda"]},
                         "broll_queries": {"type": "array", "items": {"type": "string"},
-                                          "description": "3 búsquedas EN INGLÉS de 1-3 palabras con escenas literales y cotidianas del tema (ej: 'paying bills', 'grocery store'). Nada abstracto ni nombres de personas."},
+                                          "description": "6 búsquedas EN INGLÉS de 1-3 palabras con escenas literales, cotidianas y DISTINTAS entre sí del tema (ej: 'paying bills', 'grocery store', 'pharmacy counter', 'mailbox letter'). Variedad de lugares, personas y objetos. Nada abstracto ni nombres de personas."},
                     },
                     "required": ["titulo", "texto", "veredicto", "broll_queries"],
                 },
@@ -414,7 +416,7 @@ def build_weekly(script: dict, work: Path, clips_por_parte: list[list[Path]]) ->
             end = caps[k + 1]["start"] if k + 1 < len(caps) else dur
             add_img(overlay_frame(c["text"], label), max(end - c["start"], 1 / FPS))
         clips = clips_por_parte[i] if i < len(clips_por_parte) else []
-        seq = build_sequence(clips, W, H, dur + 0.5, work / f"bg{i}.mp4") if clips else None
+        seq = build_sequence(clips, W, H, dur + 0.5, work / f"bg{i}.mp4", seg=ESCENA_SECS) if clips else None
         if seq is None:
             seq = _bg_color(dur + 0.5, work / f"bg{i}.mp4")
         cut = work / f"bgcut{i}.mp4"
@@ -504,14 +506,23 @@ def run():
 
     print("2/4 Buscando clips de stock…")
     secciones = script["secciones"]
-    general = [q for sec in secciones[:2] for q in sec["broll_queries"][:1]]
-    queries_por_parte = [general] + [sec["broll_queries"] for sec in secciones] + [["family budget", "calendar planning"]]
-    clips_por_parte = []
+    general = [q for sec in secciones[:3] for q in sec["broll_queries"][:2]]
+    queries_por_parte = ([general] + [sec["broll_queries"] for sec in secciones]
+                         + [["family budget", "calendar planning", "writing notes", "family kitchen table"]])
+    clips_por_parte, usados = [], set()
     for i, qs in enumerate(queries_por_parte):
         texto = script["intro"] if i == 0 else (script["cierre"] if i > len(secciones) else secciones[i - 1]["texto"])
-        cands = fetch_candidates(qs, per_query=5, limit=12)
-        chosen = pick_clips({"hook_title": script["titulo"], "script": texto}, cands, want=5)
+        # más búsquedas y más clips por noticia, sin repetir los que ya salieron en otra parte del video
+        cands = [c for c in fetch_candidates(qs, per_query=6, limit=36) if c["url"] not in usados][:24]
+        want = 5 if i == 0 or i > len(secciones) else CLIPS_POR_NOTICIA
+        chosen = pick_clips({"hook_title": script["titulo"], "script": texto}, cands, want=want)
+        usados.update(c["url"] for c in chosen)
         clips_por_parte.append(download(chosen, work / f"clips{i}"))
+    # si una noticia se quedó sin clips, usa los de la parte anterior en vez de dejar el fondo azul
+    for i in range(1, len(clips_por_parte)):
+        if not clips_por_parte[i]:
+            print(f"   La parte {i} no tiene clips: uso los de la parte anterior.")
+            clips_por_parte[i] = clips_por_parte[i - 1]
 
     print("3/4 Generando voz y video…")
     video, chapters = build_weekly(script, work, clips_por_parte)
