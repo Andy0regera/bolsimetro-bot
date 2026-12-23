@@ -227,5 +227,19 @@
       "https://fintrovert.com/blogs/earned-income-tax-credit/",
       "https://nerdwallet.com/taxes/learn/can-you-take-earned-income-tax-credit"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "topic": "Mito: con Seguro Social, el IRS siempre te devuelve el crédito",
+    "verdict": "golpea",
+    "verdict_reason": "Algunos inmigrantes con Seguro Social y permiso de trabajo perderán el dinero reembolsable de cuatro créditos fiscales desde la declaración de 2027.",
+    "palabra_clave": "reembolso IRS",
+    "formato": "mito o verdad",
+    "serie": "Miércoles de impuestos",
+    "fuentes": [
+      "https://www.univision.com/noticias/inmigracion/irs-y-tesoro-inmigrantes-sin-estatus-migratorio-calificado-perderan-reembolso-de-creditos-fiscales-que-cambia-y-a-quien-afecta",
+      "https://es.qz.com/irs-treasury-refundable-tax-credits-immigrants-122226",
+      "https://www.forbes.com/sites/nathangoldman/2026/12/22/new-tax-credit-limits-raise-stakes-for-form-1040-citizenship-question/"
+    ]
   }
 ]
