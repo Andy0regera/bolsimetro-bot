@@ -254,5 +254,18 @@
       "https://www.yahoo.com/news/politics/articles/trump-sign-first-farm-bill-110933073.html",
       "https://www.washingtontimes.com/news/2026/dec/23/donald-trump-signs-order-making-states-repay-snap-benefits-lost-fraud/"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "topic": "Pagas guardería: pierdes hasta $3,000 si no haces esto",
+    "verdict": "ayuda",
+    "verdict_reason": "El crédito por cuidado de niños sube al 50% en 2026 y puede bajar tus impuestos hasta $1,500 o $3,000 si lo pides.",
+    "palabra_clave": "crédito cuidado de niños IRS",
+    "formato": "el error caro",
+    "fuentes": [
+      "https://www.irs.gov/credits-deductions/individuals/child-and-dependent-care-credit-information",
+      "https://www.cronista.com/usa/economia-y-finanzas/lo-confirmo-el-irs-las-familias-podran-reducir-hasta-us3000-de-sus-impuestos-si-presentan-el-formulario-2441-y-declaran-estos-gastos/",
+      "https://www.irs.gov/instructions/i2441"
+    ]
   }
 ]
