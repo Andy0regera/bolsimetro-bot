@@ -3,6 +3,8 @@ name: Video diario
 on:
   schedule:
     - cron: "47 11 * * *"   # todos los días ~6:47 a.m. Nueva York (7:47 en horario de verano)
+    - cron: "17 13 * * *"   # respaldo ~8:17 a.m. Nueva York: solo corre si hoy todavía no hay video
+    - cron: "17 15 * * *"   # respaldo ~10:17 a.m. Nueva York: solo corre si hoy todavía no hay video
   workflow_dispatch:         # botón "Run workflow" para probar cuando quieras
     inputs:
       idioma:
@@ -17,7 +19,30 @@ permissions:
   actions: read
 
 jobs:
+  revisar:
+    # GitHub a veces se salta o retrasa los horarios. Este paso mira si hoy ya hay
+    # un video (terminado bien, en cola o corriendo). Si ya hay, los horarios no
+    # vuelven a crear otro. El botón "Run workflow" siempre crea el video.
+    runs-on: ubuntu-latest
+    outputs:
+      seguir: ${{ steps.chk.outputs.seguir }}
+    steps:
+      - id: chk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "seguir=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          hoy=$(date -u +%F)
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/video-diario.yml/runs?created=$hoy&per_page=50" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.status != \"completed\" or .conclusion == \"success\")] | length")
+          echo "Videos de hoy ya hechos o en marcha: $n"
+          if [ "$n" = "0" ]; then echo "seguir=true" >> "$GITHUB_OUTPUT"; else echo "seguir=false" >> "$GITHUB_OUTPUT"; fi
+
   video:
+    needs: revisar
+    if: needs.revisar.outputs.seguir == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
