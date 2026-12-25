@@ -1,4 +1,5 @@
 name: Video diario
+run-name: "${{ github.event.inputs.parte2 && format('Parte 2: {0}', github.event.inputs.parte2) || 'Video diario' }}"
 
 on:
   schedule:
@@ -13,10 +14,13 @@ on:
       gancho_hd:
         description: "si = primera escena en alta calidad (Kling, +$0.35)"
         default: "no"
+      parte2:
+        description: "(opcional) tema de un video que funcionó, para hacer su parte 2"
+        default: ""
 
 permissions:
   contents: write
-  actions: read
+  actions: write   # para que el botón "➕ Hacer parte 2" pueda lanzar este mismo workflow
 
 jobs:
   revisar:
@@ -36,7 +40,7 @@ jobs:
           fi
           hoy=$(date -u +%F)
           n=$(gh api "repos/${{ github.repository }}/actions/workflows/video-diario.yml/runs?created=$hoy&per_page=50" \
-            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.status != \"completed\" or .conclusion == \"success\")] | length")
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select((.display_title // \"\") | startswith(\"Parte 2\") | not) | select(.status != \"completed\" or .conclusion == \"success\")] | length")
           echo "Videos de hoy ya hechos o en marcha: $n"
           if [ "$n" = "0" ]; then echo "seguir=true" >> "$GITHUB_OUTPUT"; else echo "seguir=false" >> "$GITHUB_OUTPUT"; fi
 
@@ -69,6 +73,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
           HOOK_HD: ${{ github.event.inputs.gancho_hd || 'no' }}
+          PARTE2_TEMA: ${{ github.event.inputs.parte2 || '' }}
           UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
         run: python -m bot.main
 
@@ -79,6 +84,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/
           git commit -m "Historial $(date -u +%F)" || echo "sin cambios"
+          git pull --rebase origin main || true   # por si una parte 2 guardó su historial al mismo tiempo
           git push
 
       - name: Guardar el video como respaldo

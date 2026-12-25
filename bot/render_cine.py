@@ -113,6 +113,19 @@ class Cine:
             col = C["gold"] if i == 0 else C["text"]
             d.text((s(W / 2), s(y0 + 35 + lh / 2 + i * lh)), line, font=font, fill=col, anchor="mm")
 
+    def _top_title(self, d):
+        """Título fijo arriba, todo el video (después del gancho grande): quien llega a mitad del video
+        sabe de qué trata, y la portada que elige YouTube muestra el tema."""
+        box_w = W - 2 * PAD
+        font, lines, size = fit_text(d, self.hook_title, FONT_XB, 50, box_w - 70, 2, 34)
+        lh = size * 1.15
+        h = lh * len(lines) + 40
+        y0 = 212
+        d.rounded_rectangle([s(PAD), s(y0), s(W - PAD), s(y0 + h)], radius=s(22), fill=(11, 22, 38, 225))
+        d.rectangle([s(PAD), s(y0 + 18), s(PAD + 10), s(y0 + h - 18)], fill=C["gold"])
+        for i, line in enumerate(lines):
+            d.text((s(W / 2 + 5), s(y0 + 20 + lh / 2 + i * lh)), line, font=font, fill=C["text"], anchor="mm")
+
     def _karaoke(self, d, words, active):
         """Subtítulos grandes sin caja: letra blanca con borde negro, la palabra dicha en dorado."""
         max_w = W - 2 * PAD - 40
@@ -159,6 +172,8 @@ class Cine:
         else:
             if show_hook:
                 self._hook(d)
+            elif words:
+                self._top_title(d)
             if words:
                 self._karaoke(d, words, active)
         return img.resize((W, H), Image.LANCZOS)
@@ -185,7 +200,20 @@ class Cine:
             rf, rl, rs = fit_text(d, reason, FONT_BOLD, 44, x1 - x0 - 90, 3, 30)
             for i, line in enumerate(rl):
                 d.text((s(cx), s(py + 110 + i * rs * 1.2)), line, font=rf, fill=C["text"], anchor="mm")
-            _stroke_text(d, (s(W / 2), s(y1 + 90)), self.brand["cta"], f(FONT_BOLD, 40), C["text"], 4, "mm")
+            self._follow(d, y1 + 110)
+
+    def _follow(self, d, cy):
+        """Botón grande para seguir la cuenta, al final de todos los videos."""
+        ff, hf = f(FONT_HEAD, 46), f(FONT_BOLD, 46)
+        a, b = self.brand["follow"], self.brand["handle"]
+        gap = 20
+        wa, wb = d.textlength(a, font=ff) / SS, d.textlength(b, font=hf) / SS
+        total = wa + gap + wb
+        x0 = W / 2 - total / 2
+        d.rounded_rectangle([s(x0 - 40), s(cy - 50), s(x0 + total + 40), s(cy + 50)], radius=s(50), fill=C["gold"])
+        d.text((s(x0), s(cy)), a, font=ff, fill=C["bg"], anchor="lm")
+        d.text((s(x0 + wa + gap), s(cy)), b, font=hf, fill=C["bg"], anchor="lm")
+        _stroke_text(d, (s(W / 2), s(cy + 100)), self.brand["follow_sub"], f(FONT_BOLD, 36), C["text"], 4, "mm")
 
 
 def build_video_cine(script: dict, captions: list[dict], audio: Path, out_mp4: Path, clips: list[Path],
