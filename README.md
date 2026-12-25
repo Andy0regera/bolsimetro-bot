@@ -74,3 +74,12 @@ Contenido hecho con ayuda de IA: activa la etiqueta de "contenido IA" al publica
 7. Para probarlo ya: **Actions** → **Informe semanal de vistas** → **Run workflow**. El informe llega a tu Telegram en un minuto.
 - Es gratis: usa unas 10 unidades de las 10,000 diarias que da Google.
 
+## Más seguidores y más compartidos (desde el 26 dic)
+Cambios sacados de revisar los videos que más gustan en TikTok y YouTube con nuestros mismos temas.
+- **Pedir que te sigan en todos los videos:** el cierre dice qué gana la persona si te sigue, y al final sale el botón "SÍGUENOS @bolsimetro".
+- **Título fijo arriba:** después del titular grande, el título del video queda arriba todo el tiempo.
+- **Listas para guardar (martes y jueves):** formato "la lista" (quién sí y quién no, 3 errores, etc.) que pide guardar el video.
+- **Pregunta abierta y comentario para fijar:** la descripción termina con una pregunta para que la gente cuente su caso, y en Telegram llega un comentario listo para fijar.
+- **Parte 2:** después de publicar llega el botón "➕ Hacer parte 2". También se puede pedir desde Actions → Video diario → Run workflow, escribiendo el tema en el campo "parte2". Cuesta lo mismo que un video diario.
+- **Fechas que vienen:** si no hay noticia útil, el video puede ser de una fecha límite de las próximas 3 semanas.
+- **Semana de prueba:** hasta el 1 de enero de 2027 la versión larga también va a YouTube. Para volver antes a la corta, crea la variable `YT_LARGO_HASTA` con el valor `no`.

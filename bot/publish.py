@@ -47,8 +47,11 @@ def _upload(folder: Path, run_id: str) -> dict:
     """Si la corrida trae versión corta: la larga va a TikTok e Instagram y la corta a YouTube (2 envíos).
     Si no (videos viejos o el video largo de los viernes), un solo envío como antes."""
     largo = json.loads((folder / "post.json").read_text()).get("formato") == "largo"
-    if largo or not (folder / "video_corto.mp4").exists():
-        return _upload_one(folder, run_id)
+    if largo or not (folder / "video_corto.mp4").exists() or config.yt_prueba_larga():
+        # semana de prueba: la versión larga va a las 3 redes, aunque la corrida traiga corta
+        body = _upload_one(folder, run_id)
+        body["_largo"] = largo
+        return body
     hechos, errores = [], []
     for nombre, plats, archivo, sufijo in (("TikTok e Instagram", ["tiktok", "instagram"], "video.mp4", "-tt"),
                                            ("YouTube", ["youtube"], "video_corto.mp4", "-yt")):
@@ -143,9 +146,56 @@ def publish_run(run_id: str):
         send_text(f"✅ Video enviado a {body.get('_donde', 'tus redes')}. En unos minutos aparece en tus cuentas."
                   + (f"\n⚠️ Avisos: {warn}" if warn else ""))
         print("publicado", json.dumps(body)[:500])
+        if not body.get("_largo"):
+            try:
+                send_buttons("🔥 Si este video pasa las 1,000 vistas en TikTok o YouTube, toca aquí y hago la "
+                             "parte 2 (cuesta lo mismo que un video diario).",
+                             [("➕ Hacer parte 2", f"p2:{run_id}")])
+            except Exception as e:
+                print("no pude mandar el botón de parte 2:", e)
     except Exception as e:
         print("error publicando:", e)
         send_text(f"⚠️ No pude publicar el video: {e}\nPuedes subirlo a mano esta vez.")
+
+
+def _tema_de_corrida(run_id: str) -> str:
+    """Busca en el historial el tema del video que salió en esa corrida."""
+    for lang in ("es", "en"):
+        f = config.ROOT / "data" / f"history_{lang}.json"
+        try:
+            hist = json.loads(f.read_text())
+        except Exception:
+            continue
+        for e in reversed(hist):
+            if str(e.get("run_id", "")) == str(run_id):
+                return e.get("topic", "")
+    return ""
+
+
+def pedir_parte2(run_id: str):
+    """Lanza el Video diario con el tema de ese video como parte 2."""
+    tema = _tema_de_corrida(run_id)
+    if not tema:
+        send_text("⚠️ No encontré el tema de ese video en el historial. Puedes pedir la parte 2 desde GitHub: "
+                  "Actions → Video diario → Run workflow, y escribe el tema en el campo \"parte2\".")
+        return
+    titulo = f"Parte 2: {tema}"
+    try:  # si ya la pediste hace poco (dos toques), no la hago dos veces
+        r = subprocess.run(["gh", "run", "list", "--workflow", "video-diario.yml", "-R", os.environ["GITHUB_REPOSITORY"],
+                            "--limit", "20", "--json", "displayTitle"], check=True, capture_output=True, text=True)
+        if any(x.get("displayTitle", "").strip() == titulo.strip() for x in json.loads(r.stdout or "[]")):
+            send_text(f"👌 La parte 2 de \"{tema}\" ya está pedida.")
+            return
+    except Exception as e:
+        print("no pude revisar si la parte 2 ya estaba pedida:", e)
+    try:
+        subprocess.run(["gh", "workflow", "run", "video-diario.yml", "-R", os.environ["GITHUB_REPOSITORY"],
+                        "-f", f"parte2={tema}"], check=True, capture_output=True, text=True)
+        send_text(f"🎬 Listo, estoy haciendo la parte 2 de: {tema}\nTe llega aquí en unos 15 minutos para aprobarla.")
+    except subprocess.CalledProcessError as e:
+        print("no pude lanzar la parte 2:", e.stderr[-300:])
+        send_text("⚠️ No pude empezar la parte 2. Puedes pedirla desde GitHub: Actions → Video diario → "
+                  f"Run workflow, con este tema en el campo \"parte2\": {tema}")
 
 
 def _process(ups) -> set:
@@ -159,6 +209,14 @@ def _process(ups) -> set:
         if str(msg.get("chat", {}).get("id")) != str(config.TELEGRAM_CHAT_ID):
             continue  # solo obedece a tu chat
         action, _, run_id = (cb.get("data") or "").partition(":")
+        if action == "p2" and run_id:  # parte 2: no cuenta como publicar ni descartar
+            try:
+                remove_buttons(msg["chat"]["id"], msg["message_id"])
+            except Exception:
+                pass
+            _answer(cb["id"], "Haciendo la parte 2…")
+            pedir_parte2(run_id)
+            continue
         if not run_id or run_id in done:
             continue
         done.add(run_id)

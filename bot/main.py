@@ -29,9 +29,12 @@ def load_history():
 
 
 def save_history(hist, topic, script=None):
+    import os
     entry = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "topic": topic}
+    if os.getenv("GITHUB_RUN_ID"):  # para encontrar el tema cuando pidas una parte 2 desde Telegram
+        entry["run_id"] = os.environ["GITHUB_RUN_ID"]
     if script:  # datos extra para armar el video largo de los viernes
-        for k in ("verdict", "verdict_reason", "palabra_clave", "formato", "serie"):
+        for k in ("verdict", "verdict_reason", "palabra_clave", "formato", "serie", "parte2"):
             if script.get(k):
                 entry[k] = script[k]
         if script.get("fuentes"):
@@ -102,7 +105,10 @@ def _package_for_publishing(video, script, brand, tags, fuentes, video_corto=Non
     if run_id and config.UPLOADPOST_API_KEY:
         send_buttons(
             ("📤 ¿Publico este video? La versión larga va a TikTok e Instagram y la corta a YouTube.\n"
-             if video_corto else "📤 ¿Publico este video en TikTok, Instagram y YouTube?\n")
+             if video_corto else
+             "📤 ¿Publico este video en TikTok, Instagram y YouTube? (semana de prueba: la versión larga "
+             "también va a YouTube)\n" if config.yt_prueba_larga() else
+             "📤 ¿Publico este video en TikTok, Instagram y YouTube?\n")
             +
             "(Si lo tocas antes del mediodía se publica al instante)",
             [("✅ Publicar", f"pub:{run_id}"), ("❌ Descartar", f"skip:{run_id}")],
@@ -116,16 +122,21 @@ def run():
     out = config.OUTPUT / f"{day}_{config.LANG}"
     out.mkdir(parents=True, exist_ok=True)
 
-    serie = serie_del_dia(config.LANG)
-    print("1/5 Buscando noticias…" + (f" (serie del día: {serie['nombre']})" if serie else ""))
-    headlines = fetch_headlines(config.LANG, extra_queries=serie["queries"] if serie else None)
+    parte2 = config.PARTE2
+    serie = None if parte2 else serie_del_dia(config.LANG)
+    print("1/5 Buscando noticias…" + (f" (serie del día: {serie['nombre']})" if serie else "")
+          + (f" (parte 2 de: {parte2})" if parte2 else ""))
+    if parte2:
+        headlines = fetch_headlines(config.LANG, extra_queries=[parte2]) or [{"title": parte2, "source": ""}]
+    else:
+        headlines = fetch_headlines(config.LANG, extra_queries=serie["queries"] if serie else None)
     if not headlines:
         send_text(f"⚠️ {brand['name']}: no encontré noticias hoy. Intenta de nuevo más tarde.")
         sys.exit("Sin noticias")
 
     print("2/5 Escribiendo guion con Claude…")
     hist = load_history()
-    script = write_script(headlines, [h["topic"] for h in hist], serie, ayer=tema_de_ayer(hist))
+    script = write_script(headlines, [h["topic"] for h in hist], serie, ayer=tema_de_ayer(hist), parte2=parte2)
     if script.get("serie"):
         script["description"] = (script.get("description", "").rstrip()
                                  + f"\n\n📅 {script['serie']}: un video nuevo cada semana.")
@@ -143,7 +154,9 @@ def run():
 
     # Versión corta (YouTube): el mismo audio sin el dato extra. No se paga voz de nuevo.
     audio_corto, captions_corto, aviso_corto = None, None, ""
-    if script.get("script_corto"):
+    if config.yt_prueba_larga():
+        print("   Semana de prueba: la versión larga también va a YouTube (no armo la corta).")
+    elif script.get("script_corto"):
         seg = voice.locate_segment(words, script["script_inicio"], script["dato_extra"])
         if seg:
             audio_corto = out / "voz_corta.wav"
@@ -205,6 +218,9 @@ def run():
         "📋 LISTO PARA COPIAR\n\n"
         f"TÍTULO:\n{script['video_title']}\n\n"
         f"DESCRIPCIÓN:\n{script.get('description', '')}\n\n"
+        + (f"💬 COMENTARIO PARA FIJAR (publícalo como primer comentario y fíjalo arriba):\n"
+           f"{script['comentario_fijado']}\n\n" if script.get("comentario_fijado") else "")
+        +
         f"Fuente: {src.get('source', '')} — {src.get('title', '')}\n"
         + ("Verificado en:\n" + "\n".join(fuentes[:3]) + "\n" if fuentes else "")
         + f"{brand['disclaimer']}\n\n{tags}"

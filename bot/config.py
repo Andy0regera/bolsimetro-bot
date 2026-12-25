@@ -51,6 +51,27 @@ VOICE_PAUSE_MARK = float(os.getenv("VOICE_PAUSE_MARK", "0.5"))
 
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
 
+# Semana de prueba: hasta esta fecha (incluida, hora de Nueva York) la versión LARGA también va a
+# YouTube y no se arma la corta. El informe del lunes 4 de enero compara con las semanas anteriores.
+# Pon YT_LARGO_HASTA=no (o una fecha pasada) para volver a la versión corta en YouTube.
+YT_LARGO_HASTA = os.getenv("YT_LARGO_HASTA", "2027-01-01").strip()
+
+# Parte 2: si viene un tema (botón "➕ Hacer parte 2" o el campo del Run workflow), el video de hoy
+# es la continuación de ese video.
+PARTE2 = os.getenv("PARTE2_TEMA", "").strip()
+
+
+def yt_prueba_larga(now=None) -> bool:
+    """True mientras dure la semana de prueba de la versión larga en YouTube."""
+    from datetime import date, datetime
+    from zoneinfo import ZoneInfo
+    try:
+        hasta = date.fromisoformat(YT_LARGO_HASTA)
+    except ValueError:
+        return False
+    hoy = (now or datetime.now(ZoneInfo("America/New_York"))).date()
+    return hoy <= hasta
+
 # Voz de prueba gratuita mientras no haya voz clonada
 EDGE_VOICE = {"es": "es-US-AlonsoNeural", "en": "en-US-AndrewNeural"}
 
@@ -61,6 +82,9 @@ BRAND = {
         "meter_title": "EL BOLSÍMETRO DICE",
         "measuring": "MIDIENDO…",
         "cta": "Síguenos para la medición de mañana",
+        "follow": "SÍGUENOS",
+        "handle": "@bolsimetro",
+        "follow_sub": "Una noticia de tu bolsillo cada día",
         "labels": {"golpea": "TE GOLPEA", "neutral": "NEUTRAL", "ayuda": "TE AYUDA"},
         "clip_fallback": "Fuente",
         "disclaimer": "Contenido creado con ayuda de IA. Solo informativo, no es asesoría financiera.",
@@ -71,6 +95,9 @@ BRAND = {
         "meter_title": "WALLETMETER SAYS",
         "measuring": "MEASURING…",
         "cta": "Follow for tomorrow's reading",
+        "follow": "FOLLOW",
+        "handle": "@walletmeter",
+        "follow_sub": "A money story every day",
         "labels": {"golpea": "HURTS YOU", "neutral": "NEUTRAL", "ayuda": "HELPS YOU"},
         "clip_fallback": "Source",
         "disclaimer": "Made with the help of AI. For information only, not financial advice.",

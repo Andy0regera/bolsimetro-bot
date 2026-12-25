@@ -10,7 +10,7 @@ on:
         default: ""
 
 permissions:
-  actions: read
+  actions: write   # para que el botón "➕ Hacer parte 2" pueda lanzar el Video diario
   contents: read
 
 jobs:

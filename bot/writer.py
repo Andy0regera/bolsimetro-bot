@@ -19,7 +19,7 @@ Reglas:
 - El guion se entrega en TRES partes, porque del mismo guion salen DOS videos: uno corto para YouTube Shorts (inicio + cierre, de 45 a 55 segundos) y uno largo para TikTok e Instagram (inicio + dato extra + cierre, más de 1 minuto, que es lo que TikTok paga):
   * script_inicio (115 a 130 palabras): desde el gancho hasta "qué puedes hacer".
   * dato_extra (50 a 60 palabras): UN dato extra útil y confirmado que no esté en el inicio (a quién más le aplica, una fecha que guardar, el error más común o un ejemplo con otra cifra). Debe entenderse solo, y el cierre NO puede depender de él, porque en el video corto se quita.
-  * script_cierre (25 a 35 palabras): la frase que retoma el gancho, la frase para compartir y "Y el Bolsímetro dice:".
+  * script_cierre (30 a 40 palabras): la frase que retoma el gancho, la frase para compartir, la frase para que te sigan y "Y el Bolsímetro dice:".
   El inicio + el cierre deben sonar completos y naturales sin el dato extra.
 - Tono CONVERSACIONAL de latino en Estados Unidos, como un amigo que te cuenta algo importante: relajado, con energía, sin sonar a noticiero ni a lectura.
 - Usa muletillas naturales del habla latina para enlazar ideas: "Mira,", "Fíjate,", "O sea,", "La cosa es esta:", "Y aquí viene lo bueno:", "Ojo con esto:".
@@ -29,7 +29,7 @@ Reglas:
 - No uses puntos suspensivos (…) ni punto y coma (;). La voz se lee en voz alta: mezcla frases cortas con otras medianas unidas con comas, "y", "pero" o "porque", como habla la gente. Si todas las frases son cortitas y separadas por punto, la voz suena entrecortada.
 - Marca con [pausa] de DOS a TRES pausas dramáticas, solo en los momentos fuertes: justo antes del dato o la cifra más impactante, justo antes de una frase de re-enganche y justo antes de "Y el Bolsímetro dice:". Ej: "Y el aumento es de [pausa] cuarenta dólares al mes." Nunca más de tres. [pausa] no cuenta como palabra.
 - Escribe los números con palabras, como se dicen en voz alta.
-- Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien.
+- Nada de listas rápidas ni datos amontonados: mejor explicar UNA cosa bien. La única excepción es el formato "la lista": ahí van de 2 a 4 puntos, cada uno con su dato y explicado con calma.
 - Los consejos de "qué puedes hacer" deben servirle a CUALQUIER persona que vea el video, viva donde viva (no solo a quienes viven en la ciudad de la noticia). No le pidas a la gente que vote de una forma u otra.
 - Incluye DOS frases cortas de re-enganche para que la gente no se vaya: una después del "qué pasó" y otra antes de "qué puedes hacer" (ej: "Pero espera, que lo peor viene ahora.", "Y aquí está lo que casi nadie sabe.").
 - Cuando el FORMATO DEL DÍA lleve personaje, cuéntalo como un MINI CHISME CON HISTORIA: usa un personaje inventado y cotidiano, presentado claramente como ejemplo ("Imagina a Carlos, que maneja Uber en Queens…", "Piensa en doña Rosa, que paga renta en el Bronx…"), con UNA o DOS frases cortas de diálogo entre comillas (lo que dice el personaje, su casero, su jefe o el banco). Ej: Y el casero le dice: "Este mes sube la renta."
@@ -44,6 +44,7 @@ Reglas:
   3) Justo antes del cierre, una frase corta para COMPARTIR que nombre a quién mandárselo. Ej: "Mándale este video a alguien que cobra Seguro Social." o "Compártelo con quien todavía no ha declarado sus impuestos."
   4) La frase anterior a la de compartir RESPONDE o retoma el gancho del inicio (cierra el círculo), para que dé ganas de volver a verlo.
   5) Cada video deja algo ÚTIL y concreto (una fecha, a quién le aplica, qué revisar), para que la gente lo guarde.
+  6) TODOS los videos piden que te sigan: después de la frase para compartir y antes de "Y el Bolsímetro dice:", una frase corta (6 a 10 palabras) que diga QUÉ gana la persona si te sigue, ligada al tema. Ej: "Síguenos y te avisamos antes de que te cobren." o "Síguenos para saber cuándo llega tu cheque." Cambia la frase cada día. Si hoy hay SERIE DEL DÍA, esa frase es la de la serie.
 - No repitas temas recientes de la lista que te doy, y nunca el mismo tema de AYER (te lo digo en el mensaje).
 - Prefiere la noticia más NUEVA que traiga una cifra en dólares o una fecha concreta: esas son las que más se ven.""",
     "en": """You write scripts for "WalletMeter", a short-video channel (TikTok, YouTube Shorts, Reels) for working families in the United States.
@@ -58,7 +59,7 @@ Rules:
 - The script comes in THREE parts, because the same script makes TWO videos: a short one for YouTube Shorts (opening + close, 45 to 55 seconds) and a long one for TikTok and Instagram (opening + extra fact + close, over 1 minute, which is what TikTok pays for):
   * script_inicio (115 to 130 words): from the hook through "what you can do".
   * dato_extra (50 to 60 words): ONE extra useful, confirmed fact that is not in the opening (who else it applies to, a date to save, the most common mistake or an example with another figure). It must stand on its own and the close must NOT depend on it, because the short video drops it.
-  * script_cierre (25 to 35 words): the line that echoes the hook, the share line and "And the WalletMeter says:".
+  * script_cierre (30 to 40 words): the line that echoes the hook, the share line, the follow line and "And the WalletMeter says:".
   Opening + close must sound complete and natural without the extra fact.
 - CONVERSATIONAL tone, like a friend telling you something that matters: relaxed but energetic, never like a newscast or someone reading.
 - Use natural spoken connectors: "Look,", "Here's the thing:", "So,", "And this is the part nobody tells you:", "Heads up:".
@@ -83,6 +84,7 @@ Rules:
   3) Right before the close, a short SHARE line naming who to send it to. E.g. "Send this to someone who gets Social Security."
   4) The sentence before the share line answers or echoes the opening hook (closes the loop) so people want to rewatch.
   5) Every video leaves something USEFUL and concrete (a date, who it applies to, what to check) so people save it.
+  6) EVERY video asks people to follow: after the share line and before "And the WalletMeter says:", a short line (6 to 10 words) saying WHAT they get by following, tied to the topic. E.g. "Follow us and we'll warn you before they charge you." Change the line every day.
 - Do not repeat recent topics from the list provided, and never YESTERDAY'S topic (given in the message).
 - Prefer the NEWEST story with a dollar figure or a concrete date: those get the most views.""",
 }
@@ -101,6 +103,8 @@ FORMATOS = {
          "advertencia: 'Si haces esto, pierdes…' o 'Ojo con este error'"),
         ("antes y después", "Antes y después: gancho con la fecha del cambio → cómo era antes → cómo queda ahora → re-enganche → lo que significa para ti (la cuenta en dólares) → qué hacer antes de la fecha → compartir → cierre. Sin personaje.",
          "fecha: empieza con la fecha en que cambia algo"),
+        ("la lista", "Lista para guardar: gancho que promete un número concreto de cosas útiles → de 2 a 4 puntos (quién sí y quién no, documentos, errores o fechas), cada uno con su dato y explicado con calma → re-enganche antes del último punto → lo que significa para ti (la cuenta en dólares) → una frase que pida GUARDAR el video para cuando lo necesite (ej: 'Guarda este video para cuando hagas tus impuestos.') → compartir → cierre. Sin personaje.",
+         "lista: 'Tres cosas que…', 'Quién sí cobra y quién no…' o 'Los dos errores que…'"),
     ],
     "en": [
         ("story", "Mini story: hook → what happened → re-engagement → made-up character with 1-2 lines of dialogue → what it means for you (the dollar math) → what to do → line echoing the hook → share → close.",
@@ -113,22 +117,35 @@ FORMATOS = {
          "warning: 'If you do this, you lose...' or 'Watch out for this mistake'"),
         ("before and after", "Before and after: hook with the date of the change → how it was → how it is now → re-engagement → what it means for you (the dollar math) → what to do before the date → share → close. No character.",
          "date: open with the date something changes"),
+        ("the list", "Save-this list: hook promising a concrete number of useful things → 2 to 4 points (who qualifies and who doesn't, documents, mistakes or dates), each with its fact and explained calmly → re-engagement before the last point → what it means for you (the dollar math) → a line asking people to SAVE the video for when they need it → share → close. No character.",
+         "list: 'Three things that...', 'Who gets it and who doesn't...'"),
     ],
 }
 
 
-def formato_del_dia(lang: str, day_index: int | None = None):
-    """Elige el formato según el día del año (o FORMATO=nombre para forzarlo)."""
+# Días con lista para guardar (hora de Nueva York): 1 = martes, 3 = jueves.
+# Las listas útiles son lo que más se guarda y se comparte en TikTok.
+DIAS_LISTA = (1, 3)
+
+
+def formato_del_dia(lang: str, day_index: int | None = None, now=None):
+    """Martes y jueves: "la lista". Los demás días rota entre los otros formatos según el día del año.
+    FORMATO=nombre lo fuerza."""
     import os
-    from datetime import datetime, timezone
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
     opts = FORMATOS.get(lang, FORMATOS["es"])
     forced = os.getenv("FORMATO", "").strip().lower()
     for o in opts:
         if forced and o[0] == forced:
             return o
+    now = now or datetime.now(ZoneInfo("America/New_York"))
+    lista, otros = opts[-1], opts[:-1]
+    if now.weekday() in DIAS_LISTA:
+        return lista
     if day_index is None:
-        day_index = datetime.now(timezone.utc).timetuple().tm_yday
-    return opts[day_index % len(opts)]
+        day_index = now.timetuple().tm_yday
+    return otros[day_index % len(otros)]
 
 
 # Series fijas: días en que el video del día sale de un tema fijo, para crear hábito.
@@ -196,11 +213,12 @@ TOOL = {
             "hook_title": {"type": "string", "description": "Titular corto para la pantalla, máx 70 caracteres"},
             "script_inicio": {"type": "string", "description": "Parte 1 del guion hablado, 115-130 palabras: del gancho (con la cifra o fecha en las primeras 6 palabras) hasta 'qué puedes hacer'. Conversacional, máximo una pregunta corta."},
             "dato_extra": {"type": "string", "description": "Parte 2, 50-60 palabras: UN dato extra útil y confirmado que no esté en el inicio. Se entiende solo. Solo va en la versión larga (TikTok e Instagram)."},
-            "script_cierre": {"type": "string", "description": "Parte 3, 25-35 palabras: frase que retoma el gancho, frase para compartir y 'Y el Bolsímetro dice:'. No depende del dato extra."},
+            "script_cierre": {"type": "string", "description": "Parte 3, 30-40 palabras: frase que retoma el gancho, frase para compartir, frase para que te sigan (qué gana si te sigue) y 'Y el Bolsímetro dice:'. No depende del dato extra."},
             "verdict": {"type": "string", "enum": ["golpea", "neutral", "ayuda"]},
             "verdict_reason": {"type": "string", "description": "Una frase corta que explica el veredicto"},
             "video_title": {"type": "string", "description": "Título para YouTube/TikTok: máx 60 caracteres ANTES del #shorts, con la palabra clave al principio y la cifra o la fecha (ej: 'Salario mínimo 2027: sube el 1 de enero en 16 estados'), y #shorts al final"},
-            "description": {"type": "string", "description": "2-3 frases para la descripción. La PRIMERA frase empieza con la palabra clave del tema tal como la gente la busca (ej: 'Seguro Social 2027: ...'). Termina invitando a comentar con una pregunta corta (ej: '¿A ti te golpea o te ayuda? Comenta 🔴 o 🟢')."},
+            "description": {"type": "string", "description": "2-3 frases para la descripción. La PRIMERA frase empieza con la palabra clave del tema tal como la gente la busca (ej: 'Seguro Social 2027: ...'). Termina con una pregunta ABIERTA que invite a contar su caso o su duda (ej: '¿Qué duda tienes sobre tu reembolso? Te respondemos en los comentarios.'), no con elegir un emoji."},
+            "comentario_fijado": {"type": "string", "description": "Una pregunta corta (máx 120 caracteres) para fijar como primer comentario, distinta a la de la descripción, que invite a responder con su caso (ej: '¿A ti ya te llegó la carta del IRS? Cuéntanos qué decía 👇')."},
             "hashtags": {"type": "array", "items": {"type": "string"},
                          "description": "4 hashtags ESPECÍFICOS del tema que la gente busca (ej: #segurosocial #cheques #jubilados #ssa), cada uno con # y sin espacios. Nada genérico como #viral o #fyp."},
             "palabra_clave": {"type": "string", "description": "La palabra clave del tema, 1-3 palabras, como se busca (ej: 'Seguro Social', 'reembolso IRS')."},
@@ -307,10 +325,13 @@ def _entrega(msg) -> dict:
 
 
 def write_script(headlines: list[dict], recent_topics: list[str], serie: dict | None = None,
-                 ayer: str = "") -> dict:
-    """ayer: familia del tema del último video. Hoy no se repite, salvo que hoy toque la serie de ese tema."""
+                 ayer: str = "", parte2: str = "") -> dict:
+    """ayer: familia del tema del último video. Hoy no se repite, salvo que hoy toque la serie de ese tema.
+    parte2: tema de un video que funcionó bien; el video de hoy es su continuación."""
     lang = config.LANG
     client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+    if parte2:
+        serie, ayer = None, ""
     serie_fam = familia(serie["tema"]) if serie else ""
     bloquear = ayer if ayer and ayer != serie_fam else ""
     if bloquear:  # quitar de la lista los titulares del tema de ayer (si quedan suficientes)
@@ -334,13 +355,24 @@ def write_script(headlines: list[dict], recent_topics: list[str], serie: dict | 
             "nueva y útil de ese tema, no la fuerces: elige el mejor titular de los demás, pon es_de_la_serie "
             "en false y no menciones la serie.\n\n"
         )
+    parte2_txt = ""
+    if parte2:
+        parte2_txt = (
+            f"PARTE 2: hoy NO es una noticia nueva. El video es la continuación de este video nuestro que tuvo "
+            f"muchas vistas: \"{parte2}\". Busca en la web lo más útil que quedó pendiente sobre ese mismo tema "
+            "(las dudas más comunes, los pasos para hacerlo, a quién más le aplica, la fecha que hay que guardar) y "
+            "confírmalo en 2 fuentes. El gancho empieza con \"Parte dos:\" y en una frase recuerda de qué iba la "
+            "parte uno. El video_title termina en \"(Parte 2)\" antes del #shorts. Si ningún titular de abajo es "
+            "de ese tema, pon headline_index en 0.\n\n"
+        )
     user = (
-        serie_txt
+        parte2_txt
+        + serie_txt
         + f"FORMATO DEL DÍA: {nombre}. {estructura}\nTIPO DE GANCHO: {gancho}\n\n"
         f"Titulares de hoy:\n{listing}\n\nTemas recientes (no repetir):\n{recent}\n\n"
         + (f"TEMA DE AYER: {bloquear}. Hoy NO elijas ese tema: la gente se cansa si sale dos días seguidos.\n\n"
            if bloquear else "")
-        + "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. PRIORIDAD: prefiere noticias que le QUITAN, le DAN o le COBRAN dinero directamente a la persona (Seguro Social, IRS e impuestos, multas, reembolsos, cheques y beneficios, cupones SNAP, Medicare/Medicaid, renta, facturas, cobros y comisiones, tarjetas de crédito, remesas, estafas, fechas límite). Estas son las que más ven nuestros seguidores. Elige noticias de economía general (Reserva Federal, tasas, inflación, informes de empleo) SOLO si es algo muy grande del día o si no hay ninguna de impacto directo. En esos casos, el gancho debe explicar el efecto directo en el bolsillo (ej: lo que pasa con tu tarjeta), no el dato económico. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
+        + "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. PRIORIDAD: prefiere noticias que le QUITAN, le DAN o le COBRAN dinero directamente a la persona (Seguro Social, IRS e impuestos, multas, reembolsos, cheques y beneficios, cupones SNAP, Medicare/Medicaid, renta, facturas, cobros y comisiones, tarjetas de crédito, remesas, estafas, fechas límite). Estas son las que más ven nuestros seguidores. Elige noticias de economía general (Reserva Federal, tasas, inflación, informes de empleo) SOLO si es algo muy grande del día o si no hay ninguna de impacto directo. En esos casos, el gancho debe explicar el efecto directo en el bolsillo (ej: lo que pasa con tu tarjeta), no el dato económico. Si ningún titular de hoy trae algo nuevo y útil, haz el video de una FECHA LÍMITE de dinero que viene en las próximas 3 semanas (por ejemplo un pago al IRS, el inicio de la temporada de impuestos o la llegada del W-2), confirmada en un sitio oficial y que no esté en los temas recientes: la gente busca esas fechas durante semanas. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
     )
     data = _entrega(_ask(client, lang, user, web=True))
     if bloquear and familia(data.get("palabra_clave", "")) == bloquear and not data.get("es_de_la_serie"):
@@ -351,6 +383,8 @@ def write_script(headlines: list[dict], recent_topics: list[str], serie: dict | 
         except Exception as e:
             print(f"[writer] el segundo intento falló ({e}); me quedo con el primero")
     armar_versiones(data)
+    if parte2:
+        data["parte2"] = parte2
     idx = int(data.get("headline_index", 0))
     data["source_headline"] = headlines[idx] if 0 <= idx < len(headlines) else headlines[0]
     if data.get("verdict") not in ("golpea", "neutral", "ayuda"):
