@@ -267,5 +267,18 @@
       "https://www.cronista.com/usa/economia-y-finanzas/lo-confirmo-el-irs-las-familias-podran-reducir-hasta-us3000-de-sus-impuestos-si-presentan-el-formulario-2441-y-declaran-estos-gastos/",
       "https://www.irs.gov/instructions/i2441"
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "topic": "1 de febrero: se acaba Medicare para TPS, asilo y refugio",
+    "verdict": "golpea",
+    "verdict_reason": "Quienes tienen Medicare con TPS, asilo o refugio pierden la cobertura el 1 de febrero de 2027.",
+    "palabra_clave": "Medicare",
+    "formato": "antes y después",
+    "fuentes": [
+      "https://www.univision.com/noticias/inmigracion/recibiste-una-carta-de-medicare-el-seguro-social-puede-dejar-sin-cobertura-a-miles-de-inmigrantes-en-2027",
+      "https://immigration-analytics.com/2026/11/29/immigrant-medicare-eligibility-ssa-letters/",
+      "https://www.kff.org/faqs/medicare-open-enrollment-faqs/enrollment-information-for-people-new-to-medicare/can-immigrants-enroll-in-medicare/"
+    ]
   }
 ]
