@@ -294,5 +294,20 @@
       "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
       "https://thetonicedit.com/snap-maximum-benefit-2027/"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "topic": "Parte 2: Medicare se corta el 1 de febrero, pero puedes evitarlo",
+    "run_id": "51981654139",
+    "verdict": "golpea",
+    "verdict_reason": "Quien no pruebe su estatus a tiempo pierde Medicare el 1 de febrero y paga la atención médica de su bolsillo.",
+    "palabra_clave": "Medicare",
+    "formato": "historia",
+    "parte2": "Medicare 1 de febrero: lo pierden TPS, asilo y refugio",
+    "fuentes": [
+      "https://immigration-analytics.com/2026/11/29/immigrant-medicare-eligibility-ssa-letters/",
+      "https://medicareadvocacy.org/cms-releases-final-rule-some-immigrants-will-lose-medicare-in-2027/",
+      "https://laopinion.com/2026/12/26/300000-inmigrantes-podrian-perder-medicare-a-partir-del-1-de-febrero/"
+    ]
   }
 ]
