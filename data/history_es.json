@@ -280,5 +280,19 @@
       "https://immigration-analytics.com/2026/11/29/immigrant-medicare-eligibility-ssa-letters/",
       "https://www.kff.org/faqs/medicare-open-enrollment-faqs/enrollment-information-for-people-new-to-medicare/can-immigrants-enroll-in-medicare/"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "topic": "SNAP subió $29 al mes: ¿te toca a ti?",
+    "run_id": "51979074334",
+    "verdict": "ayuda",
+    "verdict_reason": "El USDA subió los máximos de SNAP: $29 más al mes para una familia de cuatro, aunque el beneficio real depende del ingreso.",
+    "palabra_clave": "SNAP",
+    "formato": "historia",
+    "fuentes": [
+      "https://www.fna.usda.gov/snap/allotment/cola",
+      "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+      "https://thetonicedit.com/snap-maximum-benefit-2027/"
+    ]
   }
 ]
