@@ -309,5 +309,19 @@
       "https://medicareadvocacy.org/cms-releases-final-rule-some-immigrants-will-lose-medicare-in-2027/",
       "https://laopinion.com/2026/12/26/300000-inmigrantes-podrian-perder-medicare-a-partir-del-1-de-febrero/"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "topic": "Impuestos 2027: $68 menos si ganas $60,000",
+    "run_id": "52145499565",
+    "verdict": "ayuda",
+    "verdict_reason": "La deducción estándar sube y bajaría tu impuesto federal unos $68 a $136 al año, pero hasta 2028.",
+    "palabra_clave": "impuestos 2027",
+    "formato": "la cuenta",
+    "fuentes": [
+      "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "https://www.usnews.com/news/us/articles/2026-11-10/irs-raises-2027-standard-deduction-and-child-tax-credit-in-its-annual-inflation-adjustments",
+      "https://www.journalofaccountancy.com/news/2026/nov/irs-announces-inflation-adjustments-for-tax-year-2027/"
+    ]
   }
 ]
