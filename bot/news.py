@@ -6,6 +6,7 @@ import feedparser
 QUERIES = {
     "es": [
         "seguro social OR SSI OR medicare OR medicaid",
+        "TPS OR asilo OR DACA OR refugiados OR permiso de trabajo OR inmigrantes beneficios",
         "IRS OR impuestos OR reembolso OR multa OR crédito tributario",
         "cupones de alimentos OR SNAP OR cheque de estímulo OR beneficios",
         "renta OR alquiler OR desalojo OR vivienda OR facturas luz",
