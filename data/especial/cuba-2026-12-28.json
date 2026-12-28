@@ -1,0 +1,38 @@
+{
+  "formato": "la lista",
+  "hook_title": "Cuba rompe relaciones con EE. UU.: 4 cosas que cambian para ti",
+  "script_inicio": "Hoy, 28 de diciembre, Cuba rompió relaciones con Estados Unidos tras el ataque en el puerto de La Habana. Si tienes familia allá, esto cambia para ti. Uno, los vuelos. American y Southwest cancelaron vuelos a Cuba, y el gobierno cubano dice que corta los vuelos entre los dos países. [pausa] Si pagaste 400 dólares por un pasaje cancelado y no quieres otro vuelo, te deben los 400 en dinero, no un crédito. Dos, las remesas. Hasta hoy no hay una prohibición nueva: las remesas familiares siguen permitidas, pero cada empresa decide si las manda. Antes de enviar, confirma por videollamada que de verdad es tu familiar. Tres, Cuba dice que ya no recibirá vuelos de deportados. Y cuatro, si tenías cita en la embajada en La Habana, todavía no se sabe qué pasa con ella.",
+  "dato_extra": "Un dato aparte, con fecha: el parole de reunificación familiar para cubanos terminó el 11 de diciembre. Si llegaste con ese permiso, se te acaba sesenta días después de la carta que te mande el gobierno. Pero si USCIS recibió tu solicitud de residencia, el formulario I-485, a más tardar el 11 de diciembre, a ti no te lo quitan.",
+  "script_cierre": "Esto puede cambiar en horas, así que guarda este video y revisa siempre la fuente oficial. Mándaselo a alguien que tenga familia en Cuba. Síguenos para saber cada día qué pasa con tu bolsillo. Y el Bolsímetro dice:",
+  "verdict": "golpea",
+  "verdict_reason": "Vuelos cortados y trámites en pausa. Las remesas familiares, por ahora, siguen permitidas.",
+  "video_title": "Cubanos en EE. UU.: 4 cambios tras la ruptura con Cuba #shorts",
+  "description": "Cubanos en EE. UU.: qué cambia con los vuelos, las remesas, las deportaciones y las citas consulares tras la ruptura de relaciones del 28 de diciembre de 2026. Solo datos confirmados; no es asesoría legal y puede cambiar rápido. ¿Tienes familia en Cuba? Cuéntanos tu duda en los comentarios.",
+  "comentario_fijado": "¿Te cancelaron un vuelo a Cuba? Cuéntanos qué te ofreció la aerolínea 👇",
+  "hashtags": [
+    "#cubanos",
+    "#cuba",
+    "#remesas",
+    "#vuelosacuba"
+  ],
+  "palabra_clave": "cubanos en EE. UU.",
+  "fuente_corta": "DOT.gov · Federal Register",
+  "source_headline": {
+    "title": "Cuba rompe relaciones con EE. UU. tras el ataque en La Habana",
+    "source": "Univision"
+  },
+  "fuentes": [
+    "https://www.univision.com/local/miami-wltv/cancelan-vuelos-de-miami-y-tampa-a-cuba-tras-ataques-de-eeuu-que-opciones-hay",
+    "https://www.transportation.gov/briefing-room/what-airline-passengers-need-know-about-dots-automatic-refund-rule",
+    "https://laopinion.com/2026/12/28/estados-unidos-ataco-cuba-pueden-bloquear-los-envios-de-dinero-a-familiares-en-la-isla/",
+    "https://www.diariolasamericas.com/america-latina/regimen-cubano-rompe-relaciones-diplomaticas-eeuu-y-suspende-vuelos-deportacion-n5407409",
+    "https://www.govinfo.gov/content/pkg/FR-2026-12-11/html/2026-25224.htm"
+  ],
+  "script": "Hoy, 28 de diciembre, Cuba rompió relaciones con Estados Unidos tras el ataque en el puerto de La Habana. Si tienes familia allá, esto cambia para ti. Uno, los vuelos. American y Southwest cancelaron vuelos a Cuba, y el gobierno cubano dice que corta los vuelos entre los dos países. [pausa] Si pagaste 400 dólares por un pasaje cancelado y no quieres otro vuelo, te deben los 400 en dinero, no un crédito. Dos, las remesas. Hasta hoy no hay una prohibición nueva: las remesas familiares siguen permitidas, pero cada empresa decide si las manda. Antes de enviar, confirma por videollamada que de verdad es tu familiar. Tres, Cuba dice que ya no recibirá vuelos de deportados. Y cuatro, si tenías cita en la embajada en La Habana, todavía no se sabe qué pasa con ella. Un dato aparte, con fecha: el parole de reunificación familiar para cubanos terminó el 11 de diciembre. Si llegaste con ese permiso, se te acaba sesenta días después de la carta que te mande el gobierno. Pero si USCIS recibió tu solicitud de residencia, el formulario I-485, a más tardar el 11 de diciembre, a ti no te lo quitan. Esto puede cambiar en horas, así que guarda este video y revisa siempre la fuente oficial. Mándaselo a alguien que tenga familia en Cuba. Síguenos para saber cada día qué pasa con tu bolsillo. Y el Bolsímetro dice:",
+  "broll_queries": [
+    "airport travelers",
+    "airport departures board",
+    "family video call",
+    "phone money transfer"
+  ]
+}
