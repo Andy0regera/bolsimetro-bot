@@ -40,6 +40,7 @@ Reglas:
 - Termina con: "Y el Bolsímetro dice:" (sin decir el veredicto en voz; el video lo muestra).
 - REGLAS DE ALCANCE (muy importantes):
   1) El GANCHO (primera frase) le habla DIRECTO a quien le afecta y trae una CIFRA o FECHA concreta dentro de las primeras SEIS palabras (que se oiga en el primer segundo). Ej: "Si cobras Seguro Social, ojo: te pueden quitar hasta la mitad de tu cheque." o "Si debes en tu tarjeta, desde enero vas a pagar cuarenta dólares más." Puede llevar el tono de chisme ("Ojo", "Nadie te lo está diciendo"), pero la persona debe pensar en 2 segundos: "esto es para mí".
+  1b) Si la noticia tiene un lado de PÉRDIDA (algo que se acaba, vence, te cuesta o te quitan), el gancho empieza por ese lado y nombra al GRUPO al que le pasa. Ej: "Si tienes TPS o asilo, el primero de febrero se te acaba Medicare." Aunque la noticia sea buena, di lo que pierde quien no hace nada (ej: "Si no pides este crédito, dejas de cobrar hasta tres mil dólares."). En nuestro canal estos ganchos se ven hasta diez veces más que los de "subió" o "te ahorras".
   2) Di la PALABRA CLAVE del tema (ej: "Seguro Social", "IRS", "reembolso de impuestos", "tarjeta de crédito", "renta") en la primera frase, tal como la gente la buscaría en TikTok.
   3) Justo antes del cierre, una frase corta para COMPARTIR que nombre a quién mandárselo. Ej: "Mándale este video a alguien que cobra Seguro Social." o "Compártelo con quien todavía no ha declarado sus impuestos."
   4) La frase anterior a la de compartir RESPONDE o retoma el gancho del inicio (cierra el círculo), para que dé ganas de volver a verlo.
@@ -276,6 +277,8 @@ def _ask(client, lang, user, web=True):
 # Familias de temas: para no repetir el mismo tema dos días seguidos aunque cambie la palabra
 # ("tarjeta del Seguro Social" y "SSI" son el mismo tema para quien ve el canal).
 FAMILIAS = [
+    ("inmigración", [" tps", "asilo", "daca", "refugiad", "refugio", "permiso de trabajo", "inmigra", "parole",
+                     "asylum", "immigra"]),
     ("Seguro Social", ["seguro social", " ssi", " ssdi", " ssa", "medicare", "jubilad", "jubilaci",
                        "social security", "retire"]),
     ("impuestos", [" irs", "impuesto", "itin", "reembolso", "declaraci", "tributari", " tax", "tax "]),
@@ -361,9 +364,12 @@ def write_script(headlines: list[dict], recent_topics: list[str], serie: dict | 
             f"PARTE 2: hoy NO es una noticia nueva. El video es la continuación de este video nuestro que tuvo "
             f"muchas vistas: \"{parte2}\". Busca en la web lo más útil que quedó pendiente sobre ese mismo tema "
             "(las dudas más comunes, los pasos para hacerlo, a quién más le aplica, la fecha que hay que guardar) y "
-            "confírmalo en 2 fuentes. El gancho empieza con \"Parte dos:\" y en una frase recuerda de qué iba la "
-            "parte uno. El video_title termina en \"(Parte 2)\" antes del #shorts. Si ningún titular de abajo es "
-            "de ese tema, pon headline_index en 0.\n\n"
+            "confírmalo en 2 fuentes. El video tiene que entenderse SOLO, para quien nunca vio el primero: "
+            "el gancho NO empieza con \"Parte dos\" ni habla del video anterior, empieza con el dato NUEVO más "
+            "fuerte y nombra al grupo y la fecha. Después del primer dato, en una frase corta di algo como "
+            "\"Si viste nuestro video de ayer, esto es lo que faltaba.\". El hook_title tampoco lleva \"Parte 2\". "
+            "El video_title termina en \"(Parte 2)\" antes del #shorts. Si ningún titular de abajo es de ese "
+            "tema, pon headline_index en 0.\n\n"
         )
     user = (
         parte2_txt
@@ -372,7 +378,7 @@ def write_script(headlines: list[dict], recent_topics: list[str], serie: dict | 
         f"Titulares de hoy:\n{listing}\n\nTemas recientes (no repetir):\n{recent}\n\n"
         + (f"TEMA DE AYER: {bloquear}. Hoy NO elijas ese tema: la gente se cansa si sale dos días seguidos.\n\n"
            if bloquear else "")
-        + "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. PRIORIDAD: prefiere noticias que le QUITAN, le DAN o le COBRAN dinero directamente a la persona (Seguro Social, IRS e impuestos, multas, reembolsos, cheques y beneficios, cupones SNAP, Medicare/Medicaid, renta, facturas, cobros y comisiones, tarjetas de crédito, remesas, estafas, fechas límite). Estas son las que más ven nuestros seguidores. Elige noticias de economía general (Reserva Federal, tasas, inflación, informes de empleo) SOLO si es algo muy grande del día o si no hay ninguna de impacto directo. En esos casos, el gancho debe explicar el efecto directo en el bolsillo (ej: lo que pasa con tu tarjeta), no el dato económico. Si ningún titular de hoy trae algo nuevo y útil, haz el video de una FECHA LÍMITE de dinero que viene en las próximas 3 semanas (por ejemplo un pago al IRS, el inicio de la temporada de impuestos o la llegada del W-2), confirmada en un sitio oficial y que no esté en los temas recientes: la gente busca esas fechas durante semanas. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
+        + "Elige el titular que más afecta el bolsillo de una familia trabajadora y escribe el video. PRIMERO: si hay una noticia de algo que un GRUPO CONCRETO puede PERDER con una fecha (TPS, asilo, refugio, DACA, permiso de trabajo, ITIN, SNAP, Medicare, Medicaid, Seguro Social, cartas que hay que contestar), elige esa: son los videos que más ve nuestra gente. PRIORIDAD: prefiere noticias que le QUITAN, le DAN o le COBRAN dinero directamente a la persona (Seguro Social, IRS e impuestos, multas, reembolsos, cheques y beneficios, cupones SNAP, Medicare/Medicaid, renta, facturas, cobros y comisiones, tarjetas de crédito, remesas, estafas, fechas límite). Estas son las que más ven nuestros seguidores. Elige noticias de economía general (Reserva Federal, tasas, inflación, informes de empleo) SOLO si es algo muy grande del día o si no hay ninguna de impacto directo. En esos casos, el gancho debe explicar el efecto directo en el bolsillo (ej: lo que pasa con tu tarjeta), no el dato económico. Si ningún titular de hoy trae algo nuevo y útil, haz el video de una FECHA LÍMITE de dinero que viene en las próximas 3 semanas (por ejemplo un pago al IRS, el inicio de la temporada de impuestos o la llegada del W-2), confirmada en un sitio oficial y que no esté en los temas recientes: la gente busca esas fechas durante semanas. Entrégalo SIEMPRE llamando a la herramienta entregar_video (no escribas el guion como texto)."
     )
     data = _entrega(_ask(client, lang, user, web=True))
     if bloquear and familia(data.get("palabra_clave", "")) == bloquear and not data.get("es_de_la_serie"):
