@@ -323,5 +323,20 @@
       "https://www.usnews.com/news/us/articles/2026-11-10/irs-raises-2027-standard-deduction-and-child-tax-credit-in-its-annual-inflation-adjustments",
       "https://www.journalofaccountancy.com/news/2026/nov/irs-announces-inflation-adjustments-for-tax-year-2027/"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "topic": "SSI 31 de diciembre: NO es un bono extra",
+    "run_id": "52391697893",
+    "verdict": "ayuda",
+    "verdict_reason": "El pago del 31 de diciembre ya trae el aumento del 3.6%: hasta $35 más al mes en SSI individual.",
+    "palabra_clave": "SSI",
+    "formato": "mito o verdad",
+    "serie": "Lunes de Seguro Social",
+    "fuentes": [
+      "https://laopinion.com/2026/12/22/quienes-reciben-los-ultimos-pagos-del-ano-del-seguro-social-fechas-y-beneficiarios/",
+      "https://www.aarp.org/espanol/jubilacion/seguro-social/preguntas-respuestas/programa-de-pagos-de-beneficios.html",
+      "https://elcomercio.pe/mag/usa/local-us/hasta-tres-pagos-del-seguro-social-en-diciembre-de-2026-quienes-los-recibiran-y-en-que-fechas-estados-unidos-nnda-nnlt-noticia/"
+    ]
   }
 ]
