@@ -12,7 +12,7 @@ from pathlib import Path
 from bot import config, voice
 from bot.broll import download, fetch_candidates
 from bot.render import audio_duration, build_video
-from bot.telegram import send_text, send_video
+from bot.telegram import send_buttons, send_text, send_video
 from bot.voice import caption_chunks, synthesize
 
 
@@ -64,8 +64,19 @@ def run(path: str):
         send_text("⚠️ " + voice.LAST_WARNING)
     final = config.OUTPUT / "final"
     final.mkdir(parents=True, exist_ok=True)
+    import os
     import shutil
     shutil.copy(video, final / "video.mp4")
+    # Textos para publicar, igual que el video diario (el workflow "Publicar" los usa si tocas ✅).
+    tags = " ".join(script.get("hashtags", []) + [brand["handle"].replace("@", "#")])
+    post = {"lang": config.LANG, "title": script["video_title"], "description": script.get("description", ""),
+            "disclaimer": brand["disclaimer"], "hashtags": tags, "fuentes": fuentes}
+    (final / "post.json").write_text(json.dumps(post, ensure_ascii=False, indent=1))
+    run_id = os.getenv("GITHUB_RUN_ID")
+    if os.getenv("PUBLICAR", "").strip().lower() in ("si", "sí", "yes") and run_id and config.UPLOADPOST_API_KEY:
+        send_buttons("📤 ¿Publico este video especial en TikTok, Instagram y YouTube?\n"
+                     "No sale nada hasta que toques ✅ Publicar.",
+                     [("✅ Publicar", f"pub:{run_id}"), ("❌ Descartar", f"skip:{run_id}")])
     print("✅ Listo:", video)
 
 

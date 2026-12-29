@@ -1,13 +1,17 @@
 name: Video especial
 
 # Arma un video con un guion ya escrito (data/especial/*.json) y lo manda a Telegram solo para revisar.
-# No tiene horario, no guarda historial y no publica nada. El video diario no cambia.
+# No tiene horario y no guarda historial. Solo se publica si escribes "si" en publicar y luego tocas ✅ Publicar
+# en Telegram (lo sube el workflow "Publicar"). El video diario no cambia.
 on:
   workflow_dispatch:
     inputs:
       guion:
         description: "Archivo del guion en data/especial/"
         default: "data/especial/estafas-2026-12-29.json"
+      publicar:
+        description: "Escribe si para que llegue con el botón ✅ Publicar (no sale nada hasta que lo toques)"
+        default: "no"
 
 permissions:
   contents: read
@@ -32,6 +36,8 @@ jobs:
         env:
           BOT_LANG: es
           GUION: ${{ github.event.inputs.guion }}
+          PUBLICAR: ${{ github.event.inputs.publicar }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
