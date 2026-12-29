@@ -338,5 +338,20 @@
       "https://www.aarp.org/espanol/jubilacion/seguro-social/preguntas-respuestas/programa-de-pagos-de-beneficios.html",
       "https://elcomercio.pe/mag/usa/local-us/hasta-tres-pagos-del-seguro-social-en-diciembre-de-2026-quienes-los-recibiran-y-en-que-fechas-estados-unidos-nnda-nnlt-noticia/"
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "topic": "Cambiar apellido en el Seguro Social: gratis y en línea",
+    "run_id": "52414669841",
+    "verdict": "ayuda",
+    "verdict_reason": "El cambio de apellido y la tarjeta nueva son gratis y se hacen en línea, sin ir a una oficina.",
+    "palabra_clave": "Seguro Social",
+    "formato": "mito o verdad",
+    "serie": "Lunes de Seguro Social",
+    "fuentes": [
+      "https://www.telemundo31.com/noticias/eeuu/gobierno-trump-herramienta-internet-cambiar-apellido-matrimonio/2449529/",
+      "https://www.cronista.com/en/today/white-house-confirms-it-newlyweds-with-marriage-certificates-from-these-21-states-can-now-change-their-last-name-online-with-social-security-without-going-to-an-office/",
+      "https://es.qz.com/married-americans-change-last-names-america-gov-chatbot-122226"
+    ]
   }
 ]
