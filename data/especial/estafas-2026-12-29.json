@@ -1,0 +1,37 @@
+{
+  "formato": "la lista",
+  "hook_title": "Te llaman con tus datos: 3 señales de que es estafa",
+  "script_inicio": "Si te llaman con tu nombre y tu número de Seguro Social, ojo: puede ser una estafa. En dos mil veinticinco, los que se hacen pasar por el gobierno le sacaron a la gente [pausa] novecientos veinte millones de dólares, ciento treinta y un millones más que el año anterior, según la FTC. Y que sepan tus datos no prueba nada, porque esos datos se compran y se roban. Fíjate en estas tres señales. Uno, te amenazan: que te van a suspender el número del Seguro Social, que te van a arrestar o que te quitan la cuenta del banco. Dos, te piden pagar ya, con tarjetas de regalo, criptomonedas, transferencias o efectivo. El IRS dice que nunca acepta tarjetas de regalo para pagar impuestos. Tres, te piden secreto, que no cuelgues y que no le cuentes a nadie. Pero espera, que aquí está lo que casi nadie sabe.",
+  "dato_extra": "El Seguro Social casi nunca te llama si tú no lo pediste. Solo llama si hace poco pediste un beneficio, si hay que actualizar tu registro o si tú pediste la llamada. Y el IRS, cuando debes algo, primero te manda una carta por correo. Así que si te llaman de la nada, [pausa] cuelga, y llama tú al número que aparece en la página oficial.",
+  "script_cierre": "Que sepan tu nombre no los hace del gobierno, así que cuelga y llama tú. Mándale este video a tus papás o a alguien que cobra Seguro Social. Síguenos y te avisamos antes de que te quieran estafar. Y el Bolsímetro dice:",
+  "verdict": "golpea",
+  "verdict_reason": "Las estafas que se hacen pasar por el gobierno sacaron 920 millones de dólares en 2025, más que el año anterior.",
+  "video_title": "Seguro Social e IRS: 3 señales de que la llamada es estafa #shorts",
+  "description": "Estafa del Seguro Social e IRS: si te llaman con tu nombre y tus datos, revisa estas 3 señales antes de dar información o pagar. Datos de la FTC, el Seguro Social y el IRS; no es asesoría legal. ¿Te ha llamado alguien así? Cuéntanos qué te dijeron en los comentarios.",
+  "comentario_fijado": "¿Te han llamado diciendo que son del Seguro Social o del IRS? Cuéntanos qué te pidieron 👇",
+  "hashtags": [
+    "#estafas",
+    "#segurosocial",
+    "#fraude",
+    "#irs"
+  ],
+  "palabra_clave": "estafa Seguro Social",
+  "fuente_corta": "FTC · SSA OIG · IRS",
+  "source_headline": {
+    "title": "FTC: la gente reportó perder 3,500 millones de dólares en estafas de impostores en 2025",
+    "source": "FTC"
+  },
+  "fuentes": [
+    "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025",
+    "https://oig.ssa.gov/scam-awareness/identify-the-scam/",
+    "https://ssa.gov/scam",
+    "https://www.irs.gov/newsroom/holiday-scam-reminder-gift-cards-are-never-used-to-make-tax-payments"
+  ],
+  "broll_queries": [
+    "woman phone call worried",
+    "elderly man phone call",
+    "gift cards store",
+    "hang up phone"
+  ],
+  "script": "Si te llaman con tu nombre y tu número de Seguro Social, ojo: puede ser una estafa. En dos mil veinticinco, los que se hacen pasar por el gobierno le sacaron a la gente [pausa] novecientos veinte millones de dólares, ciento treinta y un millones más que el año anterior, según la FTC. Y que sepan tus datos no prueba nada, porque esos datos se compran y se roban. Fíjate en estas tres señales. Uno, te amenazan: que te van a suspender el número del Seguro Social, que te van a arrestar o que te quitan la cuenta del banco. Dos, te piden pagar ya, con tarjetas de regalo, criptomonedas, transferencias o efectivo. El IRS dice que nunca acepta tarjetas de regalo para pagar impuestos. Tres, te piden secreto, que no cuelgues y que no le cuentes a nadie. Pero espera, que aquí está lo que casi nadie sabe. El Seguro Social casi nunca te llama si tú no lo pediste. Solo llama si hace poco pediste un beneficio, si hay que actualizar tu registro o si tú pediste la llamada. Y el IRS, cuando debes algo, primero te manda una carta por correo. Así que si te llaman de la nada, [pausa] cuelga, y llama tú al número que aparece en la página oficial. Que sepan tu nombre no los hace del gobierno, así que cuelga y llama tú. Mándale este video a tus papás o a alguien que cobra Seguro Social. Síguenos y te avisamos antes de que te quieran estafar. Y el Bolsímetro dice:"
+}
