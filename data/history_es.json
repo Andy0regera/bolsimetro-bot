@@ -353,5 +353,20 @@
       "https://www.cronista.com/en/today/white-house-confirms-it-newlyweds-with-marriage-certificates-from-these-21-states-can-now-change-their-last-name-online-with-social-security-without-going-to-an-office/",
       "https://es.qz.com/married-americans-change-last-names-america-gov-chatbot-122226"
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "topic": "1 de enero: el IRS te cobra más si le debes",
+    "run_id": "52816052298",
+    "verdict": "golpea",
+    "verdict_reason": "El interés del IRS sobre impuestos sin pagar sube de 7% a 8% anual desde el 1 de enero.",
+    "palabra_clave": "IRS",
+    "formato": "antes y después",
+    "serie": "Miércoles de impuestos",
+    "fuentes": [
+      "https://www.irs.gov/newsroom/interest-rates-increase-for-the-first-quarter-of-2027",
+      "https://turbotax.intuit.com/tax-tips/tax-payments/what-are-the-irs-interest-rates-for-late-tax-payments-or-refunds/c9GT7oBcN",
+      "https://www.irs.gov/pub/irs-pdf/f1040es.pdf"
+    ]
   }
 ]
