@@ -368,5 +368,19 @@
       "https://turbotax.intuit.com/tax-tips/tax-payments/what-are-the-irs-interest-rates-for-late-tax-payments-or-refunds/c9GT7oBcN",
       "https://www.irs.gov/pub/irs-pdf/f1040es.pdf"
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "topic": "Seguro Social enero: 3 cosas de tu cheque",
+    "run_id": "53022185634",
+    "verdict": "ayuda",
+    "verdict_reason": "El aumento de 3.6% sube tu cheque, aunque Medicare Parte B se lleva $6.50 al mes.",
+    "palabra_clave": "Seguro Social",
+    "formato": "la lista",
+    "fuentes": [
+      "https://finance.yahoo.com/healthcare/articles/january-2027-social-security-payment-151309375.html",
+      "https://eldiariony.com/2026/12/31/seguro-social-enviara-pagos-de-hasta-5358-el-13-de-enero/",
+      "https://laopinion.com/2026/12/23/seguro-social-en-enero-de-2027-estas-son-las-fechas-de-pago-y-quienes-cobraran-antes-de-ano-nuevo/"
+    ]
   }
 ]
