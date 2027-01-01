@@ -382,5 +382,19 @@
       "https://eldiariony.com/2026/12/31/seguro-social-enviara-pagos-de-hasta-5358-el-13-de-enero/",
       "https://laopinion.com/2026/12/23/seguro-social-en-enero-de-2027-estas-son-las-fechas-de-pago-y-quienes-cobraran-antes-de-ano-nuevo/"
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "topic": "$580 al mes deciden si conservas tu Medicaid",
+    "run_id": "53198284045",
+    "verdict": "golpea",
+    "verdict_reason": "Muchos adultos de Medicaid de expansión pueden perder la cobertura si no prueban 80 horas o $580 al mes.",
+    "palabra_clave": "Medicaid",
+    "formato": "la cuenta",
+    "fuentes": [
+      "https://www.unotv.com/us/actualidad-us/medicaid-los-requisitos-de-trabajo-desde-el-1-de-enero-2027/",
+      "https://coveredusa.org/es/qa/medicaid-work-requirements",
+      "https://la-neta.mx/requisito-de-trabajo-en-medicaid-2027/"
+    ]
   }
 ]
